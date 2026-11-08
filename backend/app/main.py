@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from . import __version__
 from . import calendar
-from .api import admin, auth, channels, notifications, profile, setup, stats, stickers, telegram
+from .api import admin, auth, channels, notifications, profile, setup, stats, stickers, telegram, updates as admin_updates
 from .config import get_settings
 from .db import get_engine, sessionmaker
 
@@ -53,16 +53,19 @@ async def lifespan(app: FastAPI):
 
 
 def start_workers() -> list[asyncio.Task]:
-    from . import digest, dispatch, live
+    from . import digest, dispatch, live, updates
     from .db import sessionmaker
     from .telegram import runner
 
-    return [
+    tasks = [
         asyncio.create_task(scheduler()),
         asyncio.create_task(dispatch.loop(sessionmaker(), live.wakeup)),
         asyncio.create_task(runner.run(sessionmaker())),
         asyncio.create_task(digest.loop(sessionmaker())),
     ]
+    if updates.should_start_loop():
+        tasks.append(asyncio.create_task(updates.loop(sessionmaker())))
+    return tasks
 
 
 async def worker_guard() -> None:
@@ -116,7 +119,8 @@ def create_app() -> FastAPI:
     docs = st.api_docs  # the API schema is a map for attackers: off unless the operator wants it
     app = FastAPI(title="Alexandria Planner", version=__version__, lifespan=lifespan, docs_url="/api/docs" if docs else None,
                   openapi_url="/api/openapi.json" if docs else None, redoc_url=None)
-    for r in (setup.router, auth.router, profile.router, admin.router, stickers.router, notifications.router, telegram.router, stats.router, channels.router, calendar.router):
+    for r in (setup.router, auth.router, profile.router, admin.router, stickers.router, notifications.router, telegram.router,
+              stats.router, channels.router, admin_updates.router, calendar.router):
         app.include_router(r)
 
     @app.get("/api/health")

@@ -573,7 +573,35 @@
     "hint": "Moves and rollbacks apply immediately, no downtime: the next request goes to the chosen version.",
     "hintOff": "The test version is not running. How to start it: docs/updates.md. Everyone is on the main version.",
     "inherit": "as team",
-    "usersHint": "a personal choice overrides the team"
+    "usersHint": "a personal choice overrides the team",
+    "updatesOff": "Update checks are off (PLANNER_UPDATE_CHECK=false)",
+    "available": "Available: {{version}}",
+    "betaMark": "beta",
+    "releaseNotes": "release notes",
+    "updateHintBeta": "For beta: start the app-beta service from deploy/synology/compose.yaml and move users to the beta channel below.",
+    "updateHintStable": "For stable: pull the new image (docker compose pull && docker compose up -d).",
+    "lastChecked": "Last checked: {{time}}",
+    "neverChecked": "Not checked yet.",
+    "checkNow": "Check now",
+    "checking": "Checking…",
+    "openUpdates": "Open updates",
+    "updateNow": "Update now",
+    "updateConfirmInline": "Are you sure? The Planner restarts for about 1 minute.",
+    "updateConfirmYes": "Confirm update",
+    "updateState": {
+      "pending": "Update queued. Waiting for updater…",
+      "running": "Update in progress…"
+    },
+    "updaterHintOff": "One-click updates are off. Enable the `updater` compose service.",
+    "updatedTo": "Updated to {{version}}.",
+    "reload": "Reload",
+    "updateFailed": "Update failed. Details:"
+  },
+  "updates": {
+    "too_soon": "Please wait a minute before checking again.",
+    "not_available": "No update is available for this channel.",
+    "apply_in_progress": "Another update is already queued or running.",
+    "updater_unavailable": "Updater service is unavailable. Check the `updater` compose service and `/updater/heartbeat`."
   },
   "telegram": {
     "bad_token": "Telegram rejected the token. Copy it from BotFather in full.",

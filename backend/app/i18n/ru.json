@@ -21,6 +21,8 @@
   "woken": "Отложенный стикер вернулся",
   "deadline": "Новый срок: {deadline}",
   "test": "Уведомления работают",
+  "update_stable": "Доступна новая версия Alexandria Планер {version}",
+  "update_beta": "Доступна бета-версия Alexandria Планер {version}",
   "q.do": "срочно и важно",
   "q.plan": "важно, не срочно",
   "q.delegate": "срочно, не важно",

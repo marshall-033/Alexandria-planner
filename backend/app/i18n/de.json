@@ -21,6 +21,8 @@
   "woken": "Zurückgestellter Sticker ist wieder da",
   "deadline": "Neue Frist: {deadline}",
   "test": "Benachrichtigungen funktionieren",
+  "update_stable": "Eine neue Alexandria-Planer-Version ist verfügbar: {version}",
+  "update_beta": "Eine neue Alexandria-Planer-Betaversion ist verfügbar: {version}",
   "q.do": "dringend und wichtig",
   "q.plan": "wichtig, nicht dringend",
   "q.delegate": "dringend, nicht wichtig",

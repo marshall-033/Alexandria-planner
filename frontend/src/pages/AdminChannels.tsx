@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api } from '../api'
+import AdminUpdateNotice from '../components/AdminUpdateNotice'
 import { errorText } from '../session'
 import { initials } from '../stickers'
 
@@ -44,6 +45,7 @@ export default function AdminChannels() {
   const betaState = !d.beta.configured ? 'off' : d.beta.reachable ? 'up' : 'down'
   return (
     <div className="channels">
+      <AdminUpdateNotice />
       <div className="card stack">
         <div className="vers">
           <div><small>{t('ch.stable')}</small><b>{d.this.channel === 'stable' ? `v${d.this.version}` : '—'}</b></div>

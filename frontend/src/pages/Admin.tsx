@@ -7,6 +7,7 @@ import { errorText, useMe, useSolo } from '../session'
 import { Avatar } from '../Shell'
 import AdminTelegram from './AdminTelegram'
 import AdminChannels from './AdminChannels'
+import AdminUpdateNotice from '../components/AdminUpdateNotice'
 import { stamp } from '../dates'
 
 export default function AdminPage({ me }: { me: User }) {
@@ -15,6 +16,7 @@ export default function AdminPage({ me }: { me: User }) {
   return (
     <>
       <h1>{t('nav.admin')}</h1>
+      <AdminUpdateNotice compact />
       <div className="tabs">
         {!solo && <NavLink to="/admin" end>{t('admin.users')}</NavLink>}
         {!solo && <NavLink to="/admin/departments">{t('admin.departments')}</NavLink>}

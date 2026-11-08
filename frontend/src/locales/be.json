@@ -573,7 +573,35 @@
     "hint": "Перавод і адкат спрацоўваюць адразу, без прастою: наступны запыт чалавека ідзе на выбраную версію.",
     "hintOff": "Тэставая версія не запушчана. Як яе падняць: docs/updates.md. Пакуль усе працуюць на асноўнай.",
     "inherit": "як каманда",
-    "usersHint": "асабісты выбар важнейшы за выбар каманды"
+    "usersHint": "асабісты выбар важнейшы за выбар каманды",
+    "updatesOff": "Праверкі абнаўленняў выключаны (PLANNER_UPDATE_CHECK=false)",
+    "available": "Даступна: {{version}}",
+    "betaMark": "бэта",
+    "releaseNotes": "нататкі да рэлізу",
+    "updateHintBeta": "Для бэты: запусціце сэрвіс app-beta з deploy/synology/compose.yaml і ніжэй перавядзіце карыстальнікаў на beta-канал.",
+    "updateHintStable": "Для stable: падцягніце новы вобраз (docker compose pull && docker compose up -d).",
+    "lastChecked": "Апошняя праверка: {{time}}",
+    "neverChecked": "Яшчэ не правяралі.",
+    "checkNow": "Праверыць цяпер",
+    "checking": "Правяраем…",
+    "openUpdates": "Адкрыць абнаўленні",
+    "updateNow": "Абнавіць зараз",
+    "updateConfirmInline": "Вы ўпэўнены? Планер перазапусціцца прыкладна на 1 хвіліну.",
+    "updateConfirmYes": "Пацвердзіць абнаўленне",
+    "updateState": {
+      "pending": "Запыт на абнаўленне ў чарзе…",
+      "running": "Абнаўленне выконваецца…"
+    },
+    "updaterHintOff": "Абнаўленне ў адзін клік выключана. Уключыце сэрвіс `updater` у compose.",
+    "updatedTo": "Абноўлена да {{version}}.",
+    "reload": "Перазагрузіць",
+    "updateFailed": "Абнаўленне завершылася з памылкай. Падрабязнасці:"
+  },
+  "updates": {
+    "too_soon": "Паўтарыце праверку праз хвіліну.",
+    "not_available": "Для выбранага канала няма даступнага абнаўлення.",
+    "apply_in_progress": "Іншае абнаўленне ўжо ў чарзе або выконваецца.",
+    "updater_unavailable": "Сэрвіс updater недаступны. Праверце сэрвіс `updater` і файл `/updater/heartbeat`."
   },
   "telegram": {
     "bad_token": "Telegram не прыняў токен. Скапіруйце яго з BotFather цалкам.",

@@ -573,7 +573,35 @@
     "hint": "Ауыстыру мен қайтару бірден, тоқтаусыз іске асады: адамның келесі сұрауы таңдалған нұсқаға кетеді.",
     "hintOff": "Сынақ нұсқасы іске қосылмаған. Қалай қосу керек: docs/updates.md. Әзірге бәрі негізгі нұсқада жұмыс істейді.",
     "inherit": "команда сияқты",
-    "usersHint": "жеке таңдау команданың таңдауынан маңызды"
+    "usersHint": "жеке таңдау команданың таңдауынан маңызды",
+    "updatesOff": "Жаңарту тексеруі өшірулі (PLANNER_UPDATE_CHECK=false)",
+    "available": "Қолжетімді: {{version}}",
+    "betaMark": "бета",
+    "releaseNotes": "шығарылым жазбалары",
+    "updateHintBeta": "Бета үшін: deploy/synology/compose.yaml ішіндегі app-beta сервисін іске қосып, төменде пайдаланушыларды beta арнасына ауыстырыңыз.",
+    "updateHintStable": "Stable үшін: жаңа image алыңыз (docker compose pull && docker compose up -d).",
+    "lastChecked": "Соңғы тексеріс: {{time}}",
+    "neverChecked": "Әлі тексерілмеген.",
+    "checkNow": "Қазір тексеру",
+    "checking": "Тексеріп жатырмыз…",
+    "openUpdates": "Жаңартуларды ашу",
+    "updateNow": "Қазір жаңарту",
+    "updateConfirmInline": "Сенімдісіз бе? Планер шамамен 1 минутқа қайта іске қосылады.",
+    "updateConfirmYes": "Жаңартуды растау",
+    "updateState": {
+      "pending": "Жаңарту сұрауы кезекке қойылды…",
+      "running": "Жаңарту жүріп жатыр…"
+    },
+    "updaterHintOff": "Бір батырмалы жаңарту өшірулі. Compose-та `updater` сервисін қосыңыз.",
+    "updatedTo": "{{version}} нұсқасына жаңартылды.",
+    "reload": "Қайта жүктеу",
+    "updateFailed": "Жаңарту сәтсіз аяқталды. Толығырақ:"
+  },
+  "updates": {
+    "too_soon": "Келесі тексерісті бір минуттан кейін қайталаңыз.",
+    "not_available": "Таңдалған арна үшін қолжетімді жаңарту жоқ.",
+    "apply_in_progress": "Басқа жаңарту кезекте тұр немесе орындалып жатыр.",
+    "updater_unavailable": "Updater сервисі қолжетімсіз. `updater` сервисін және `/updater/heartbeat` файлын тексеріңіз."
   },
   "telegram": {
     "bad_token": "Telegram токенді қабылдамады. Оны BotFather-дан толық көшіріңіз.",

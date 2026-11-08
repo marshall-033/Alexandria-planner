@@ -464,6 +464,20 @@ input.token { flex: 1 1 320px; font-family: ui-monospace, monospace; font-size: 
 
 /* ---------- admin: update channels */
 .channels { display: grid; gap: 16px; max-width: 980px; }
+.update-wrap { display: grid; gap: 10px; }
+.update-card { background: color-mix(in srgb, var(--q-plan) 20%, var(--surface)); }
+.update-row + .update-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.update-row p { margin: 0; }
+.update-row b { font-size: 15px; }
+.update-confirm { margin-top: 8px; gap: 8px; flex-wrap: wrap; align-items: center; }
+.update-progress { gap: 8px; align-items: center; margin-top: 8px; }
+.update-done { margin-top: 8px; gap: 8px; flex-wrap: wrap; }
+.update-log { white-space: pre-wrap; margin: 0; padding: 10px; border-radius: 10px; background: color-mix(in srgb, var(--line) 30%, transparent); }
+.soft-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--line) 60%, transparent);
+  border-top-color: color-mix(in srgb, var(--ink) 55%, transparent); animation: spin 1s linear infinite; }
+.update-compact { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--q-plan) 20%, var(--surface)); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.update-compact a { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .vers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .vers small { display: block; font-size: 12.5px; color: var(--muted); }
 .vers b { display: block; margin: 6px 0 4px; font-family: var(--display); font-size: 22px; font-weight: 500; }
@@ -480,6 +494,8 @@ input.token { flex: 1 1 320px; font-family: ui-monospace, monospace; font-size: 
   button.sticker, button.more, .zone, .slot, .kpi, .sky svg, .scrim, .sheet { transition: none !important; animation: none !important; }
   button.sticker:hover { transform: rotate(var(--r)); }
 }
+
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------------------------------------------------------------- triage: one inbox sticker at a time */
 .tray .sec .tr-start { margin-left: auto; min-height: 36px; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; }

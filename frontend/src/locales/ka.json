@@ -573,7 +573,35 @@
     "hint": "გადაყვანა და დაბრუნება მაშინვე მოქმედებს, შეფერხების გარეშე: ადამიანის შემდეგი მოთხოვნა არჩეულ ვერსიაზე წავა.",
     "hintOff": "სატესტო ვერსია არ არის გაშვებული. როგორ გავუშვათ: docs/updates.md. მანამდე ყველა ძირითად ვერსიაზე მუშაობს.",
     "inherit": "როგორც გუნდი",
-    "usersHint": "პირადი არჩევანი გუნდის არჩევანზე მაღლა დგას"
+    "usersHint": "პირადი არჩევანი გუნდის არჩევანზე მაღლა დგას",
+    "updatesOff": "განახლებების შემოწმება გამორთულია (PLANNER_UPDATE_CHECK=false)",
+    "available": "ხელმისაწვდომია: {{version}}",
+    "betaMark": "ბეტა",
+    "releaseNotes": "რელიზის ჩანაწერები",
+    "updateHintBeta": "ბეტასთვის: გაუშვით app-beta სერვისი deploy/synology/compose.yaml-იდან და ქვემოთ მომხმარებლები გადაიყვანეთ beta არხზე.",
+    "updateHintStable": "Stable-სთვის: ჩამოტვირთეთ ახალი image (docker compose pull && docker compose up -d).",
+    "lastChecked": "ბოლოს შემოწმდა: {{time}}",
+    "neverChecked": "ჯერ არ შემოწმებულა.",
+    "checkNow": "ახლავე შემოწმება",
+    "checking": "მოწმდება…",
+    "openUpdates": "განახლებების გახსნა",
+    "updateNow": "ახლავე განახლება",
+    "updateConfirmInline": "დარწმუნებული ხართ? პლანერი დაახლოებით 1 წუთით გადაიტვირთება.",
+    "updateConfirmYes": "განახლების დადასტურება",
+    "updateState": {
+      "pending": "განახლების მოთხოვნა რიგშია…",
+      "running": "მიმდინარეობს განახლება…"
+    },
+    "updaterHintOff": "ერთი დაწკაპებით განახლება გამორთულია. ჩართეთ compose სერვისი `updater`.",
+    "updatedTo": "განახლდა {{version}}-მდე.",
+    "reload": "ხელახლა ჩატვირთვა",
+    "updateFailed": "განახლება შეცდომით დასრულდა. დეტალები:"
+  },
+  "updates": {
+    "too_soon": "შემდეგი შემოწმება ერთ წუთში სცადეთ.",
+    "not_available": "ამ არხისთვის ხელმისაწვდომი განახლება არ არის.",
+    "apply_in_progress": "სხვა განახლება უკვე რიგშია ან ამჟამად მიმდინარეობს.",
+    "updater_unavailable": "Updater სერვისი მიუწვდომელია. შეამოწმეთ `updater` სერვისი და `/updater/heartbeat` ფაილი."
   },
   "telegram": {
     "bad_token": "Telegram-მა ტოკენი არ მიიღო. დააკოპირეთ ის BotFather-დან სრულად.",

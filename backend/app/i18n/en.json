@@ -21,6 +21,8 @@
   "woken": "A snoozed sticker is back",
   "deadline": "New deadline: {deadline}",
   "test": "Notifications work",
+  "update_stable": "A new Alexandria Planner version is available: {version}",
+  "update_beta": "A new Alexandria Planner beta version is available: {version}",
   "q.do": "urgent and important",
   "q.plan": "important, not urgent",
   "q.delegate": "urgent, not important",

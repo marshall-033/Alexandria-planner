@@ -573,7 +573,35 @@
     "hint": "Umstellen und Zurückrollen wirken sofort, ohne Ausfall: die nächste Anfrage geht an die gewählte Version.",
     "hintOff": "Die Testversion läuft nicht. Wie man sie startet: docs/updates.md. Bis dahin arbeiten alle mit der Hauptversion.",
     "inherit": "wie Team",
-    "usersHint": "persönliche Wahl geht vor dem Team"
+    "usersHint": "persönliche Wahl geht vor dem Team",
+    "updatesOff": "Update-Prüfungen sind aus (PLANNER_UPDATE_CHECK=false)",
+    "available": "Verfügbar: {{version}}",
+    "betaMark": "Beta",
+    "releaseNotes": "Release Notes",
+    "updateHintBeta": "Für Beta: Starten Sie den Dienst app-beta aus deploy/synology/compose.yaml und verschieben Sie unten Benutzer in den Beta-Kanal.",
+    "updateHintStable": "Für stable: Neues Image ziehen (docker compose pull && docker compose up -d).",
+    "lastChecked": "Zuletzt geprüft: {{time}}",
+    "neverChecked": "Noch nicht geprüft.",
+    "checkNow": "Jetzt prüfen",
+    "checking": "Prüfung läuft…",
+    "openUpdates": "Updates öffnen",
+    "updateNow": "Jetzt aktualisieren",
+    "updateConfirmInline": "Sind Sie sicher? Der Planer startet für etwa 1 Minute neu.",
+    "updateConfirmYes": "Update bestätigen",
+    "updateState": {
+      "pending": "Update-Anfrage ist in der Warteschlange…",
+      "running": "Update läuft…"
+    },
+    "updaterHintOff": "Ein-Klick-Updates sind aus. Aktivieren Sie den Compose-Dienst `updater`.",
+    "updatedTo": "Aktualisiert auf {{version}}.",
+    "reload": "Neu laden",
+    "updateFailed": "Update fehlgeschlagen. Details:"
+  },
+  "updates": {
+    "too_soon": "Bitte warten Sie eine Minute bis zur nächsten Prüfung.",
+    "not_available": "Für diesen Kanal ist kein Update verfügbar.",
+    "apply_in_progress": "Ein anderes Update ist bereits in der Warteschlange oder läuft.",
+    "updater_unavailable": "Der Updater-Dienst ist nicht verfügbar. Prüfen Sie den Compose-Dienst `updater` und `/updater/heartbeat`."
   },
   "telegram": {
     "bad_token": "Telegram hat das Token nicht akzeptiert. Kopieren Sie es vollständig aus BotFather.",

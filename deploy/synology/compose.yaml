@@ -1,7 +1,8 @@
 # Alexandria Planner as a Synology Container Manager project (e.g. /volume1/docker/alexandria-planner).
 # Container Manager → Project → Create → this file as compose.yaml; put a .env next to it with
-# POSTGRES_PASSWORD (openssl rand -hex 24) and PLANNER_BASE_URL. Create ./data and ./db first and give ./data
-# to uid 1000 (`chown 1000:1000 data`): the app does not run as root.
+# POSTGRES_PASSWORD (openssl rand -hex 24) and PLANNER_BASE_URL. Create ./data, ./db and ./updater first; give
+# ./data and ./updater to uid 1000 (`chown 1000:1000 data updater`): the app does not run as root.
+# Copy deploy/updater/updater.sh from this repository next to this compose.yaml as ./updater.sh.
 # Data lives in the project folder: ./db (PostgreSQL), ./data (attachments, backups before migrations).
 services:
   app:
@@ -14,11 +15,17 @@ services:
       PLANNER_CHANNEL: stable
       # users on the beta channel are forwarded here; if beta is not running they simply stay on stable
       PLANNER_BETA_URL: http://app-beta:8000
+      # optional: release checks (set false in air-gapped installs)
+      # PLANNER_UPDATE_CHECK: "true"
+      # PLANNER_UPDATE_REPO: marshall-033/Alexandria-planner
+      # PLANNER_UPDATE_CHECK_HOURS: "6"
       TZ: Europe/Moscow
     ports:
       - "${PLANNER_PORT:-3085}:8000"
     volumes:
       - ./data:/data
+      # Optional in-app updates: remove this mount and the updater service to disable.
+      - ./updater:/updater
     depends_on:
       db:
         condition: service_healthy
@@ -39,10 +46,26 @@ services:
       TZ: Europe/Moscow
     volumes:
       - ./data:/data
+      - ./updater:/updater
     depends_on:
       db:
         condition: service_healthy
     mem_limit: 384m
+
+  # Optional in-app updates: remove this service to disable updates from the admin UI.
+  # WARNING: Docker socket access is root-equivalent on the host, so updater stays a tiny separate container
+  # and only reacts to request files from /updater.
+  updater:
+    image: docker:27-cli
+    container_name: alexandria-planner-updater
+    restart: unless-stopped
+    entrypoint: ["sh", "/updater.sh"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/project:ro
+      - ./updater:/updater
+      - ./updater.sh:/updater.sh:ro
+    mem_limit: 64m
 
   db:
     image: postgres:16-alpine

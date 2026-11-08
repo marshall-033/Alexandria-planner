@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     channel: str = "stable"              # stable | beta (update channel this container serves)
     # stable only: where the beta container listens; beta users' requests are forwarded there
     beta_url: str | None = None
+    update_check: bool = True
+    update_repo: str = "marshall-033/Alexandria-planner"
+    update_check_hours: int = 6
+    updater_dir: Path = Path("/updater")
     # background work (scheduler, notifications, Telegram, digests). Off on beta: one Telegram token, one poller
     worker: bool = True
     backup_keep: int = 10                # pre-migration backups kept in /data/backups

@@ -21,6 +21,8 @@
   "woken": "Odložený štítek je zpět",
   "deadline": "Nový termín: {deadline}",
   "test": "Oznámení fungují",
+  "update_stable": "Je dostupná nová verze Alexandria Plánovač {version}",
+  "update_beta": "Je dostupná beta verze Alexandria Plánovač {version}",
   "q.do": "naléhavé a důležité",
   "q.plan": "důležité, nenaléhavé",
   "q.delegate": "naléhavé, nedůležité",

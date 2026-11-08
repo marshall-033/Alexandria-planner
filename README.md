@@ -96,6 +96,10 @@ All settings are environment variables with the `PLANNER_` prefix:
 | `PLANNER_LOGIN_MAX_ATTEMPTS` | `5` | Failed logins before a temporary lock |
 | `PLANNER_PASSWORD_MIN_LENGTH` | `10` | Minimum password length |
 | `PLANNER_BACKUP_KEEP` | `10` | Database backups kept before migrations |
+| `PLANNER_UPDATE_CHECK` | `true` | Check GitHub releases for updates (disable in air-gapped installs) |
+| `PLANNER_UPDATE_REPO` | `marshall-033/Alexandria-planner` | Repository to check for releases |
+| `PLANNER_UPDATE_CHECK_HOURS` | `6` | Hours between automatic update checks |
+| `PLANNER_UPDATER_DIR` | `/updater` | Shared directory for app ↔ updater request/status/heartbeat files |
 
 ### Telegram
 
@@ -107,7 +111,7 @@ If your server cannot reach Telegram, upload a WireGuard config (`.conf` or `.zi
 It runs inside the container in user space (no extra privileges) and is used only for Telegram:
 as a fallback when the direct route fails, or always. AmneziaWG configs are not supported.
 
-### Updates
+### Updating
 
 ```sh
 docker compose pull && docker compose up -d
@@ -115,6 +119,17 @@ docker compose pull && docker compose up -d
 
 The database is backed up automatically before every migration (`/data/backups`).
 To try a new version on a few people first, see [docs/updates.md](docs/updates.md) (stable / beta channels).
+
+One-click updating from **Administration → Updates** is optional and uses a separate `updater` sidecar.
+It has Docker socket access (host-root equivalent), so it is intentionally isolated from the app container.
+
+```sh
+mkdir -p updater
+docker compose up -d updater app
+```
+
+With Synology `deploy/synology/compose.yaml`, create `./updater` with uid `1000`, and copy
+`deploy/updater/updater.sh` next to `compose.yaml` as `./updater.sh` before starting the project.
 
 ## User guide
 

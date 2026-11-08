@@ -76,6 +76,7 @@ def render(n: Notification, locale: str) -> tuple[str, str]:
         outcome=tx.get(f"o.{d.get('outcome')}", ""),
         until=d.get("until", ""),
         deadline=d.get("deadline") or tx["none"],
+        version=d.get("version", ""),
     )
     body = f"№{n.sticker.id} {n.sticker.title}" if n.sticker else ""
     if d.get("text"):

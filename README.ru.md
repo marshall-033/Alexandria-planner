@@ -102,6 +102,17 @@ docker compose pull && docker compose up -d
 Перед каждой миграцией база сохраняется автоматически (`/data/backups`).
 Как сначала дать новую версию нескольким людям: [docs/updates.md](docs/updates.md) (каналы stable и beta).
 
+Обновление в один клик из **Администрирование → Обновления** опционально и работает через отдельный sidecar `updater`.
+У него есть доступ к Docker socket (по сути root-доступ к хосту), поэтому он вынесен в минимальный отдельный контейнер.
+
+```sh
+mkdir -p updater
+docker compose up -d updater app
+```
+
+Для Synology (`deploy/synology/compose.yaml`): создайте `./updater` и назначьте владельца uid `1000`,
+а скрипт `deploy/updater/updater.sh` скопируйте рядом с `compose.yaml` как `./updater.sh`.
+
 ## Руководство пользователя
 
 Пошаговое руководство со скриншотами для сотрудника, руководителя и администратора встроено в программу

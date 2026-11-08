@@ -573,7 +573,35 @@
     "hint": "Перевод и откат срабатывают сразу, без простоя: следующий запрос человека уходит на выбранную версию.",
     "hintOff": "Тестовая версия не запущена. Как её поднять: docs/updates.md. Пока все работают на основной.",
     "inherit": "как команда",
-    "usersHint": "личный выбор важнее выбора команды"
+    "usersHint": "личный выбор важнее выбора команды",
+    "updatesOff": "Проверка обновлений отключена (PLANNER_UPDATE_CHECK=false)",
+    "available": "Доступно: {{version}}",
+    "betaMark": "бета",
+    "releaseNotes": "релиз-ноты",
+    "updateHintBeta": "Для беты: запустите сервис app-beta из deploy/synology/compose.yaml и переведите пользователей на канал beta ниже.",
+    "updateHintStable": "Для stable: подтяните новый образ (docker compose pull && docker compose up -d).",
+    "lastChecked": "Последняя проверка: {{time}}",
+    "neverChecked": "Ещё не проверяли.",
+    "checkNow": "Проверить сейчас",
+    "checking": "Проверяем…",
+    "openUpdates": "Открыть обновления",
+    "updateNow": "Обновить сейчас",
+    "updateConfirmInline": "Вы уверены? Планер перезапустится примерно на 1 минуту.",
+    "updateConfirmYes": "Подтвердить обновление",
+    "updateState": {
+      "pending": "Запрос поставлен в очередь. Ждём updater…",
+      "running": "Идёт обновление…"
+    },
+    "updaterHintOff": "Обновление в один клик отключено. Включите сервис `updater` в compose.",
+    "updatedTo": "Обновлено до {{version}}.",
+    "reload": "Перезагрузить",
+    "updateFailed": "Обновление завершилось ошибкой. Подробности:"
+  },
+  "updates": {
+    "too_soon": "Повторите проверку через минуту.",
+    "not_available": "Для выбранного канала нет доступного обновления.",
+    "apply_in_progress": "Другое обновление уже в очереди или выполняется.",
+    "updater_unavailable": "Сервис updater недоступен. Проверьте сервис `updater` и файл `/updater/heartbeat`."
   },
   "telegram": {
     "bad_token": "Telegram не принял токен. Скопируйте его из BotFather целиком.",

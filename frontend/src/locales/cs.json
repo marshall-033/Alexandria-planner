@@ -573,7 +573,35 @@
     "hint": "Převod i návrat platí hned, bez výpadku: další požadavek člověka jde na zvolenou verzi.",
     "hintOff": "Testovací verze neběží. Jak ji spustit: docs/updates.md. Zatím všichni pracují na hlavní verzi.",
     "inherit": "jako tým",
-    "usersHint": "osobní volba má přednost před týmem"
+    "usersHint": "osobní volba má přednost před týmem",
+    "updatesOff": "Kontrola aktualizací je vypnutá (PLANNER_UPDATE_CHECK=false)",
+    "available": "Dostupné: {{version}}",
+    "betaMark": "beta",
+    "releaseNotes": "poznámky k vydání",
+    "updateHintBeta": "Pro betu: spusťte službu app-beta z deploy/synology/compose.yaml a níže přesuňte uživatele na beta kanál.",
+    "updateHintStable": "Pro stable: stáhněte nový image (docker compose pull && docker compose up -d).",
+    "lastChecked": "Naposledy zkontrolováno: {{time}}",
+    "neverChecked": "Ještě nezkontrolováno.",
+    "checkNow": "Zkontrolovat teď",
+    "checking": "Kontroluji…",
+    "openUpdates": "Otevřít aktualizace",
+    "updateNow": "Aktualizovat teď",
+    "updateConfirmInline": "Jste si jistí? Plánovač se na asi 1 minutu restartuje.",
+    "updateConfirmYes": "Potvrdit aktualizaci",
+    "updateState": {
+      "pending": "Požadavek na aktualizaci je ve frontě…",
+      "running": "Aktualizace probíhá…"
+    },
+    "updaterHintOff": "Aktualizace na jedno kliknutí jsou vypnuté. Zapněte službu `updater` v compose.",
+    "updatedTo": "Aktualizováno na {{version}}.",
+    "reload": "Načíst znovu",
+    "updateFailed": "Aktualizace selhala. Podrobnosti:"
+  },
+  "updates": {
+    "too_soon": "Další kontrolu zkuste za minutu.",
+    "not_available": "Pro tento kanál není dostupná aktualizace.",
+    "apply_in_progress": "Jiná aktualizace už je ve frontě nebo právě běží.",
+    "updater_unavailable": "Služba updater není dostupná. Zkontrolujte službu `updater` a soubor `/updater/heartbeat`."
   },
   "telegram": {
     "bad_token": "Telegram token nepřijal. Zkopírujte ho z BotFather celý.",
