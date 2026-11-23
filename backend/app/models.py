@@ -159,7 +159,7 @@ class User(Base):
 
     locale: Mapped[str] = mapped_column(String(8), default="ru")
     timezone: Mapped[str] = mapped_column(String(64), default="Europe/Moscow")
-    theme: Mapped[str] = mapped_column(String(8), default="system")  # system | light | dark
+    theme: Mapped[str] = mapped_column(String(8), default="system")  # system | light | dark | ember
     update_channel: Mapped[str | None] = mapped_column(String(8))     # None = inherit department/default
 
     totp_secret: Mapped[str | None] = mapped_column(String(64))

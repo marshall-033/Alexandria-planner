@@ -1,0 +1,175 @@
+/* «Коралл» (data-theme='ember'): optional per-user theme. Dark glass cards, coral gradients, soft glow.
+   Everything is scoped to :root[data-theme='ember'], so the default light/dark themes are untouched.
+   Glass is faked with layered translucent gradients, no backdrop-filter: blur re-renders on every scroll
+   and is very slow in Chrome without a GPU (RDP), see the note on button.sticker in board.css. */
+:root[data-theme='ember'] {
+  --bg: #0e0a12;
+  --surface: rgba(255, 255, 255, 0.04);
+  --raised: rgba(255, 255, 255, 0.065);
+  --paper: #1b141f;
+  --ink: #fff3ef;
+  --muted: rgba(255, 232, 226, 0.58);
+  --line: rgba(255, 255, 255, 0.085);
+  --dots: rgba(255, 255, 255, 0.035);
+  --btn: rgba(255, 255, 255, 0.055);
+  --btnline: rgba(255, 255, 255, 0.11);
+  --accent: #ff6b57;
+  --accent-ink: #ffffff;
+  --late: #ff8f8f;
+  --ok: #3ddba0;
+  --q-do: #ff6b57;
+  --q-plan: #34d399;
+  --q-delegate: #fbbf24;
+  --q-drop: #8b9cf7;
+  --tape: rgba(255, 255, 255, 0.14);
+  --glow: rgba(255, 107, 87, 0.12);
+  --grad: linear-gradient(135deg, #ff8a5b 0%, #ff5e62 55%, #ff3d77 100%);
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.022));
+  --glass-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --coral-glow: 0 10px 26px -10px rgba(255, 94, 98, 0.75);
+  --lift: 0 3px 8px rgba(0, 0, 0, 0.5), 0 34px 60px -18px rgba(0, 0, 0, 0.95);
+  --shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 16px 30px -14px rgba(0, 0, 0, 0.9);
+  --soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 26px -12px rgba(0, 0, 0, 0.8);
+  --radius: 18px;
+  color-scheme: dark;
+}
+
+/* ---------- backdrop: deep plum with coral and rose light, painted once on a fixed layer */
+:root[data-theme='ember'] body { background: var(--bg); background-image: none; }
+:root[data-theme='ember'] body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(760px 520px at 92% -6%, rgba(255, 110, 84, 0.22), transparent 62%),
+    radial-gradient(620px 520px at 4% 104%, rgba(255, 61, 119, 0.15), transparent 60%),
+    radial-gradient(520px 380px at 46% 42%, rgba(255, 170, 110, 0.05), transparent 70%),
+    radial-gradient(var(--dots) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--bg);
+}
+:root[data-theme='ember'] ::selection { background: rgba(255, 107, 87, 0.45); color: #fff; }
+:root[data-theme='ember'] h1 { background: linear-gradient(100deg, #ffffff 30%, #ffc2ae 75%, #ff8f7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme='ember'] .tag h1, :root[data-theme='ember'] .sheet-paper h1 { background: none; color: var(--ink); }
+
+/* ---------- glass surfaces */
+:root[data-theme='ember'] .card,
+:root[data-theme='ember'] .kpi,
+:root[data-theme='ember'] .tray,
+:root[data-theme='ember'] .ring,
+:root[data-theme='ember'] .sky,
+:root[data-theme='ember'] .lane,
+:root[data-theme='ember'] .seg,
+:root[data-theme='ember'] a.guide-card,
+:root[data-theme='ember'] .empty-desk {
+  background: var(--glass); box-shadow: var(--glass-edge), var(--soft);
+}
+:root[data-theme='ember'] .empty-desk { border-color: rgba(255, 255, 255, 0.1); }
+:root[data-theme='ember'] .kpi { position: relative; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+:root[data-theme='ember'] .kpi::after { content: ''; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 87, 0.22), transparent 70%); pointer-events: none; }
+:root[data-theme='ember'] a.kpi:hover, :root[data-theme='ember'] a.guide-card:hover { transform: translateY(-4px); box-shadow: var(--glass-edge), 0 22px 40px -18px rgba(255, 94, 98, 0.45); }
+:root[data-theme='ember'] .kpi b { font-weight: 600; }
+:root[data-theme='ember'] .ring-v { stroke: #ff6b57; filter: drop-shadow(0 0 4px rgba(255, 107, 87, 0.6)); }
+:root[data-theme='ember'] .ring-bg { stroke: rgba(255, 255, 255, 0.1); }
+
+/* ---------- sidebar */
+:root[data-theme='ember'] .side { background: linear-gradient(180deg, rgba(28, 19, 30, 0.86), rgba(16, 11, 19, 0.92)); border-right-color: rgba(255, 255, 255, 0.06); }
+:root[data-theme='ember'] .side nav a { position: relative; }
+:root[data-theme='ember'] .side nav a:hover { background: rgba(255, 255, 255, 0.05); }
+:root[data-theme='ember'] .side nav a.active {
+  background: linear-gradient(90deg, rgba(255, 107, 87, 0.2), rgba(255, 61, 119, 0.06));
+  box-shadow: inset 0 0 0 1px rgba(255, 120, 100, 0.22); color: #fff;
+}
+:root[data-theme='ember'] .side nav a.active::before { content: ''; position: absolute; left: -14px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--grad); box-shadow: 0 0 12px rgba(255, 94, 98, 0.8); }
+:root[data-theme='ember'] .side .me { border-top-color: rgba(255, 255, 255, 0.07); }
+:root[data-theme='ember'] .beta-badge { background: var(--grad); color: #fff; }
+
+/* ---------- controls */
+:root[data-theme='ember'] button:hover { box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.9); }
+:root[data-theme='ember'] button.primary, :root[data-theme='ember'] .btn.primary,
+:root[data-theme='ember'] button.create,
+:root[data-theme='ember'] .sheet .btn.primary,
+:root[data-theme='ember'] button.tgl.on,
+:root[data-theme='ember'] .seg button.on {
+  background: var(--grad); color: #fff; border-color: transparent; box-shadow: var(--coral-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+:root[data-theme='ember'] button.primary:hover, :root[data-theme='ember'] button.create:hover, :root[data-theme='ember'] .sheet .btn.primary:hover {
+  transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(255, 94, 98, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+:root[data-theme='ember'] button.primary.big { box-shadow: var(--coral-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+:root[data-theme='ember'] .count { background: var(--grad); color: #fff; box-shadow: 0 4px 12px -4px rgba(255, 94, 98, 0.8); }
+:root[data-theme='ember'] input, :root[data-theme='ember'] select, :root[data-theme='ember'] textarea { background: rgba(255, 255, 255, 0.045); border-color: rgba(255, 255, 255, 0.1); }
+:root[data-theme='ember'] select option { background: #1b141f; color: var(--ink); }
+:root[data-theme='ember'] input:focus, :root[data-theme='ember'] select:focus, :root[data-theme='ember'] textarea:focus {
+  border-color: #ff7a63; box-shadow: 0 0 0 3px rgba(255, 107, 87, 0.22);
+}
+:root[data-theme='ember'] .search { background: rgba(255, 255, 255, 0.045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+:root[data-theme='ember'] .search:focus-within { box-shadow: inset 0 0 0 1px #ff7a63, 0 0 0 3px rgba(255, 107, 87, 0.18); }
+:root[data-theme='ember'] .tabs a { border-color: rgba(255, 255, 255, 0.1); }
+:root[data-theme='ember'] .tabs a.active { background: linear-gradient(135deg, rgba(255, 107, 87, 0.22), rgba(255, 61, 119, 0.1)); box-shadow: inset 0 0 0 1px rgba(255, 120, 100, 0.3); }
+:root[data-theme='ember'] .pill, :root[data-theme='ember'] .chip { background: rgba(255, 255, 255, 0.05); }
+:root[data-theme='ember'] .qr { background: #fff; }
+
+/* ---------- board: quadrants are tinted glass, stickers are glowing glass tiles */
+:root[data-theme='ember'] .board.p-morning { --glow: rgba(255, 170, 100, 0.1); }
+:root[data-theme='ember'] .board.p-evening { --glow: rgba(255, 94, 140, 0.1); }
+:root[data-theme='ember'] .board.p-night { --glow: rgba(150, 120, 255, 0.1); }
+:root[data-theme='ember'] .zone {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--tone) 11%, rgba(255, 255, 255, 0.03)), rgba(255, 255, 255, 0.015) 70%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 24%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+:root[data-theme='ember'] .zone.over { background: color-mix(in srgb, var(--tone) 18%, rgba(255, 255, 255, 0.03)); box-shadow: inset 0 0 0 2px var(--tone), 0 0 30px -8px var(--tone); }
+:root[data-theme='ember'] .num { opacity: .06; }
+:root[data-theme='ember'] .qicon { background: linear-gradient(140deg, color-mix(in srgb, var(--tone) 42%, #1b141f), color-mix(in srgb, var(--tone) 16%, #1b141f));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 50%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--tone) 70%, transparent); color: #fff; }
+:root[data-theme='ember'] .ax { color: rgba(255, 232, 226, 0.42); }
+
+:root[data-theme='ember'] button.sticker,
+:root[data-theme='ember'] .deco,
+:root[data-theme='ember'] .pile-btn .sheets i {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tone) 36%, #1c141f) 0%, color-mix(in srgb, var(--tone) 13%, #150f18) 100%);
+  color: var(--ink); border-radius: 14px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 42%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 30px -16px color-mix(in srgb, var(--tone) 55%, transparent), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme='ember'] .tone-inbox { --tone: #c9b6c4; }
+:root[data-theme='ember'] button.sticker::after, :root[data-theme='ember'] .deco::after { display: none; }
+:root[data-theme='ember'] button.sticker:hover { transform: rotate(var(--r)) translateY(-5px); }
+:root[data-theme='ember'] button.sticker.lifted { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 60%, transparent), var(--lift); }
+:root[data-theme='ember'] button.sticker:focus-visible { outline-color: #ff7a63; }
+:root[data-theme='ember'] .s-top { color: color-mix(in srgb, var(--tone) 55%, #ffffff); opacity: 1; }
+:root[data-theme='ember'] .ava { box-shadow: 0 0 0 2px #1b141f; }
+:root[data-theme='ember'] .slot { border-radius: 14px; border-color: color-mix(in srgb, var(--tone) 55%, transparent); background: color-mix(in srgb, var(--tone) 10%, transparent); }
+:root[data-theme='ember'] button.more {
+  border-radius: 14px; color: var(--ink);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tone) 30%, #1c141f), color-mix(in srgb, var(--tone) 12%, #150f18));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 40%, transparent), 6px 6px 0 -1px color-mix(in srgb, var(--tone) 14%, #150f18), 12px 12px 0 -2px color-mix(in srgb, var(--tone) 8%, #120d15), var(--shadow);
+}
+:root[data-theme='ember'] button.more:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 40%, transparent), 6px 6px 0 -1px color-mix(in srgb, var(--tone) 14%, #150f18), 12px 12px 0 -2px color-mix(in srgb, var(--tone) 8%, #120d15), var(--shadow); }
+:root[data-theme='ember'] .stamp { background: rgba(14, 10, 18, 0.55); }
+
+/* ---------- opened sticker, forms, sheets of paper */
+:root[data-theme='ember'] .scrim, :root[data-theme='ember'] .modal-back { background: rgba(8, 5, 11, 0.72); }
+:root[data-theme='ember'] .sheet { background: linear-gradient(165deg, #1e1622, #140f18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--lift); }
+:root[data-theme='ember'] .paperwrap { background: radial-gradient(500px 300px at 20% 0%, color-mix(in srgb, var(--tone, #ff6b57) 18%, transparent), transparent 70%); }
+:root[data-theme='ember'] .paper {
+  border-radius: 16px; background: linear-gradient(150deg, color-mix(in srgb, var(--tone, #c9b6c4) 30%, #1e1622), color-mix(in srgb, var(--tone, #c9b6c4) 10%, #161019));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone, #c9b6c4) 40%, transparent), 0 24px 40px -20px color-mix(in srgb, var(--tone, #c9b6c4) 50%, transparent);
+}
+:root[data-theme='ember'] .panel { border-left-color: rgba(255, 255, 255, 0.07); }
+:root[data-theme='ember'] .msg .bubble { background: rgba(255, 255, 255, 0.05); }
+:root[data-theme='ember'] .msg.k-question .bubble, :root[data-theme='ember'] .msg.k-resolution .bubble { box-shadow: inset 3px 0 0 #ff6b57, inset 0 0 0 1px var(--line); }
+:root[data-theme='ember'] .step.done i, :root[data-theme='ember'] .step.done::before, :root[data-theme='ember'] .step.cur::before { background: #ff6b57; border-color: #ff6b57; }
+:root[data-theme='ember'] .step.cur i { border-color: #ff6b57; box-shadow: 0 0 0 4px rgba(255, 107, 87, 0.2); }
+:root[data-theme='ember'] .step i { background: #1b141f; }
+:root[data-theme='ember'] button.qbtn { background: color-mix(in srgb, var(--tone) 12%, rgba(255, 255, 255, 0.03)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 35%, transparent); }
+:root[data-theme='ember'] button.qbtn:hover { background: color-mix(in srgb, var(--tone) 22%, rgba(255, 255, 255, 0.03)); }
+:root[data-theme='ember'] button.qbtn.on { background: color-mix(in srgb, var(--tone) 34%, #1b141f); box-shadow: inset 0 0 0 2px var(--tone), 0 0 22px -8px var(--tone); }
+:root[data-theme='ember'] .sheet-paper, :root[data-theme='ember'] .ask, :root[data-theme='ember'] .tag {
+  border-radius: 22px; background: linear-gradient(160deg, #221826, #151018); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--lift);
+}
+:root[data-theme='ember'] .sheet-paper input:not([type='checkbox']) { background: rgba(255, 255, 255, 0.05); }
+:root[data-theme='ember'] .desk { --glow-desk: rgba(255, 107, 87, 0.16); }
+:root[data-theme='ember'] .banner { background: linear-gradient(90deg, rgba(255, 107, 87, 0.22), rgba(255, 61, 119, 0.08)); box-shadow: inset 0 0 0 1px rgba(255, 120, 100, 0.25); }
+:root[data-theme='ember'] button.srow:hover { background: rgba(255, 255, 255, 0.05); }
+:root[data-theme='ember'] a.guide-card .gi { background: linear-gradient(140deg, rgba(52, 211, 153, 0.35), rgba(52, 211, 153, 0.1)); }
+:root[data-theme='ember'] .th.on .mini { box-shadow: inset 0 0 0 2px #ff6b57, 0 0 0 4px rgba(255, 107, 87, 0.22); }
+:root[data-theme='ember'] .table th { color: rgba(255, 232, 226, 0.5); }

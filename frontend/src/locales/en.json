@@ -378,7 +378,8 @@
     "themes": {
       "system": "System",
       "light": "Light",
-      "dark": "Dark"
+      "dark": "Dark",
+      "ember": "Coral"
     },
     "save": "Save",
     "saved": "Saved",

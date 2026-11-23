@@ -235,6 +235,9 @@ button.close-m { display: none; }
   .panel { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
+  .sec { flex-wrap: wrap; }
+  .sec span.m { order: 3; flex-basis: 100%; }
+  .sec .tr-start { margin-left: auto; }
   .matrix { grid-template-columns: minmax(0, 1fr); grid-template-areas: "q1" "q2" "q3" "q4"; }
   .ax { display: none; }
   button.sticker, .slot { width: 150px; height: 150px; }

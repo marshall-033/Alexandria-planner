@@ -378,7 +378,8 @@
     "themes": {
       "system": "Podle systému",
       "light": "Světlý",
-      "dark": "Tmavý"
+      "dark": "Tmavý",
+      "ember": "Korál"
     },
     "save": "Uložit",
     "saved": "Uloženo",

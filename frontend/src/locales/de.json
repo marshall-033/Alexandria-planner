@@ -378,7 +378,8 @@
     "themes": {
       "system": "Wie im System",
       "light": "Hell",
-      "dark": "Dunkel"
+      "dark": "Dunkel",
+      "ember": "Koralle"
     },
     "save": "Speichern",
     "saved": "Gespeichert",

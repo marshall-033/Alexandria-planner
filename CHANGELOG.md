@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### English
+
+- New optional theme **Coral** (Profile → Appearance): dark glass cards, coral gradients and soft glow.
+  Each user picks it for themselves; the default theme does not change.
+- Phone layout: the inbox hint no longer squeezes into a narrow column.
+
+### Русский
+
+- Новая тема оформления **«Коралл»** (Профиль → Внешний вид): тёмные «стеклянные» карточки, коралловые градиенты и мягкая подсветка.
+  Каждый выбирает её сам для себя, тема по умолчанию не меняется.
+- На телефоне подсказка у входящих больше не сжимается в узкую колонку.
+
 ## 0.2.1 - 2026-11-08
 
 ### English

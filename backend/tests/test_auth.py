@@ -62,6 +62,8 @@ async def test_employee_without_2fa_and_permissions(app, client, admin):
     assert r.json()["verified"] is True
     assert (await c.get("/api/admin/users")).status_code == 403
     assert (await c.patch("/api/profile", json={"theme": "dark"})).json()["theme"] == "dark"
+    assert (await c.patch("/api/profile", json={"theme": "ember"})).json()["theme"] == "ember"
+    assert (await c.patch("/api/profile", json={"theme": "neon"})).status_code == 422
     # deactivation kills the session
     await client.patch("/api/admin/users/2", json={"is_active": False})
     assert (await c.get("/api/auth/me")).status_code == 401
