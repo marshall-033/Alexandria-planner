@@ -5,6 +5,8 @@
     "beta": "Beta version"
   },
   "nav": {
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
     "board": "Board",
     "sent": "Sent",
     "archive": "Archive",
@@ -380,7 +382,7 @@
       "light": "Light",
       "dark": "Dark",
       "ember": "Coral",
-      "lavender": "Lavender"
+      "emerald": "Emerald"
     },
     "save": "Save",
     "saved": "Saved",
@@ -731,5 +733,8 @@
     "toSoloBtn": "Make it a diary",
     "has_people": "There are other active users. Deactivate them to switch to a diary.",
     "solo_no_people": "A diary has no colleagues. Switch to team mode to add people."
+  },
+  "wallpaper": {
+    "credit": "Photo of the day: place, author and licence"
   }
 }

@@ -6,7 +6,7 @@ import './i18n'
 import './styles.css'
 import './board.css'
 import './ember.css'
-import './lavender.css'
+import './emerald.css'
 import App from './App'
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: true, staleTime: 5_000 } } })

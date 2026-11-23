@@ -6,14 +6,18 @@
 
 - New optional theme **Coral** (Profile → Appearance): dark glass cards, coral gradients and soft glow.
   Each user picks it for themselves; the default theme does not change.
-- New optional light theme **Lavender**: pastel sky backdrop, frosted white cards and violet accents.
+- New optional theme **Emerald**: deep green and gold over a real photo of the Caucasus that changes every day
+  (seven photos, new one at 5:00 local time, smooth cross-fade). Photo credits are shown in the corner.
+- The sidebar can be collapsed to icons with the round button on its edge; the choice is remembered on each device.
 - Phone layout: the inbox hint no longer squeezes into a narrow column.
 
 ### Русский
 
 - Новая тема оформления **«Коралл»** (Профиль → Внешний вид): тёмные «стеклянные» карточки, коралловые градиенты и мягкая подсветка.
   Каждый выбирает её сам для себя, тема по умолчанию не меняется.
-- Новая светлая тема **«Лаванда»**: пастельный небесный фон, «матовые» белые карточки и фиолетовые акценты.
+- Новая тема **«Изумруд»**: тёмно-зелёный с золотом поверх настоящей фотографии Кавказа, которая меняется каждый день
+  (семь фото, новое — в 5:00 по местному времени, с плавным переходом). Автор фото указан в углу экрана.
+- Боковое меню можно свернуть до иконок круглой кнопкой на его краю; выбор запоминается на каждом устройстве.
 - На телефоне подсказка у входящих больше не сжимается в узкую колонку.
 
 ## 0.2.1 - 2026-11-08

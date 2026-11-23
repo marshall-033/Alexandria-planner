@@ -5,6 +5,8 @@
     "beta": "Testversion"
   },
   "nav": {
+    "collapse": "Menü einklappen",
+    "expand": "Menü ausklappen",
     "board": "Board",
     "sent": "Gesendet",
     "archive": "Archiv",
@@ -380,7 +382,7 @@
       "light": "Hell",
       "dark": "Dunkel",
       "ember": "Koralle",
-      "lavender": "Lavendel"
+      "emerald": "Smaragd"
     },
     "save": "Speichern",
     "saved": "Gespeichert",
@@ -731,5 +733,8 @@
     "toSoloBtn": "Zum Tagebuch machen",
     "has_people": "Es gibt andere aktive Benutzer. Deaktivieren Sie sie, um zum Tagebuch zu wechseln.",
     "solo_no_people": "Ein Tagebuch hat keine Kollegen. Wechseln Sie zum Team-Modus, um Personen hinzuzufügen."
+  },
+  "wallpaper": {
+    "credit": "Foto des Tages: Ort, Autor und Lizenz"
   }
 }

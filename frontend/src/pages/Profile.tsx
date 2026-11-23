@@ -51,7 +51,7 @@ const THEME_PREVIEW: Record<User['theme'], { bg: string; tones: string[] }> = {
   light: { bg: '#e9ecf0', tones: ['#f4b6a7', '#b7dcc2', '#f6d887', '#c5d1e3'] },
   dark: { bg: '#0f1114', tones: ['#5e3530', '#2b4a38', '#5a4a1e', '#2f3a4d'] },
   system: { bg: 'linear-gradient(135deg, #e9ecf0 50%, #0f1114 50%)', tones: ['#f4b6a7', '#b7dcc2', '#5a4a1e', '#2f3a4d'] },
-  lavender: { bg: 'radial-gradient(90px 70px at 100% 0%, rgba(176, 156, 255, .7), transparent 70%), radial-gradient(80px 70px at 0% 100%, rgba(150, 210, 255, .7), transparent 70%), #f1effa', tones: ['#ffb8c9', '#a6e6cf', '#ffe08f', '#c5cdfa'] },
+  emerald: { bg: 'linear-gradient(160deg, rgba(4, 16, 11, .25), rgba(4, 16, 11, .6)), url("wallpapers/dombay.webp") center / cover', tones: ['#5a3a2e', '#1f5a40', '#5e5226', '#34465e'] },
   ember: { bg: 'radial-gradient(90px 70px at 100% 0%, rgba(255, 110, 84, .45), transparent 70%), #0e0a12', tones: ['#6a2f2c', '#1f5642', '#6a5420', '#3d4378'] },
 }
 
@@ -452,7 +452,7 @@ export default function ProfilePage({ me }: { me: Me }) {
       <div className="psecs">
         <Section id="p-look" title={t('profile.look')}>
           <div className="themes" role="radiogroup" aria-label={t('profile.theme')}>
-            {(['light', 'dark', 'system', 'lavender', 'ember'] as const).map((k) => (
+            {(['light', 'dark', 'system', 'ember', 'emerald'] as const).map((k) => (
               <button key={k} type="button" role="radio" aria-checked={u.theme === k} className={`th ${u.theme === k ? 'on' : ''}`} onClick={() => save({ theme: k })}>
                 <span className="mini" style={{ background: THEME_PREVIEW[k].bg }}>{THEME_PREVIEW[k].tones.map((c) => <i key={c} style={{ background: c }} />)}</span>
                 {t(`profile.themes.${k}`)}

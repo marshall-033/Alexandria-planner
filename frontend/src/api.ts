@@ -45,7 +45,7 @@ export interface User {
   avatar_color: string
   locale: Lang
   timezone: string
-  theme: 'system' | 'light' | 'dark' | 'ember' | 'lavender'
+  theme: 'system' | 'light' | 'dark' | 'ember' | 'emerald'
   totp_enabled: boolean
   needs_2fa: boolean
   notify_push: boolean

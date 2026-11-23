@@ -5,6 +5,8 @@
     "beta": "Testovací verze"
   },
   "nav": {
+    "collapse": "Sbalit menu",
+    "expand": "Rozbalit menu",
     "board": "Nástěnka",
     "sent": "Odeslané",
     "archive": "Archiv",
@@ -380,7 +382,7 @@
       "light": "Světlý",
       "dark": "Tmavý",
       "ember": "Korál",
-      "lavender": "Levandule"
+      "emerald": "Smaragd"
     },
     "save": "Uložit",
     "saved": "Uloženo",
@@ -731,5 +733,8 @@
     "toSoloBtn": "Udělat diář",
     "has_people": "Jsou tu další aktivní uživatelé. Deaktivujte je, abyste mohli přejít na diář.",
     "solo_no_people": "Diář nemá kolegy. Pro přidávání lidí přejděte na týmový režim."
+  },
+  "wallpaper": {
+    "credit": "Fotka dne: místo, autor a licence"
   }
 }

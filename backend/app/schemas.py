@@ -142,7 +142,7 @@ class ProfileUpdateIn(BaseModel):
     email: str | None = Field(default=None, max_length=254)
     locale: str | None = Field(default=None, pattern=LOCALE_PATTERN)
     timezone: str | None = Field(default=None, max_length=64)
-    theme: str | None = Field(default=None, pattern=r"^(system|light|dark|ember|lavender)$")
+    theme: str | None = Field(default=None, pattern=r"^(system|light|dark|ember|emerald)$")
     notify_push: bool | None = None
     notify_telegram: bool | None = None
     digest_morning: bool | None = None

@@ -174,8 +174,29 @@ button.iconbtn:hover { color: var(--ink); }
 .modal { width: min(480px, 100%); max-height: calc(100vh - 32px); overflow: auto; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
+/* ---------- compact sidebar: icons only, toggled by the round button on the sidebar edge (desktop only) */
+.shell { transition: grid-template-columns .28s cubic-bezier(.2, .8, .2, 1); }
+button.side-toggle { position: absolute; top: 76px; right: -14px; z-index: 31; width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%;
+  background: var(--raised); color: var(--muted); box-shadow: var(--soft), inset 0 0 0 1px var(--line); border: 0; opacity: 0; transition: opacity .2s, color .2s; }
+.side:hover button.side-toggle, button.side-toggle:focus-visible, .shell.compact button.side-toggle { opacity: 1; }
+button.side-toggle:hover { color: var(--ink); }
+button.side-toggle svg { width: 16px; height: 16px; }
+.shell.compact { grid-template-columns: 76px 1fr; }
+.shell.compact .side { padding: 20px 12px; align-items: center; }
+.shell.compact .side .brand { flex-direction: column; padding: 0 0 16px; gap: 10px; }
+.shell.compact .side .brand > div:not(.bellbox), .shell.compact .side .brand .spacer, .shell.compact .beta-badge { display: none; }
+.shell.compact .side nav { width: 100%; }
+.shell.compact .side nav a { position: relative; justify-content: center; padding: 0; }
+.shell.compact .side nav .lbl { display: none; }
+.shell.compact .side nav .n { position: absolute; top: 3px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; margin: 0; border-radius: 9px; display: grid; place-items: center;
+  font-size: 10.5px; background: var(--ink); color: var(--bg); }
+.shell.compact .side nav .n.late { background: var(--late); color: #fff; }
+.shell.compact .side .me { flex-direction: column; padding: 14px 0 0; width: 100%; }
+.shell.compact .side .me .who, .shell.compact .side .author { display: none; }
+
 @media (max-width: 860px) {
-  .shell { grid-template-columns: minmax(0, 1fr); }
+  .shell, .shell.compact { grid-template-columns: minmax(0, 1fr); }
+  button.side-toggle { display: none; }
   .side { min-width: 0; }
   .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-right: none; border-bottom: 1px solid var(--line); }
   .side .brand { padding: 0; }
