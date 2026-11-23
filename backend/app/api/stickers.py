@@ -7,12 +7,14 @@ from typing import Annotated
 from fastapi import APIRouter, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import func, or_, select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import selectinload
 
 from ..deps import DB, CurrentUser
 from ..models import (
     Attachment,
+    ChecklistItem,
+    Recurrence,
     AuditEvent,
     Comment,
     CommentKind,
@@ -27,6 +29,7 @@ from ..models import (
 )
 from ..schemas import ORM, UserBrief
 from .. import notify
+from .. import repeat as rp
 from .. import stickers as lc
 
 router = APIRouter(prefix="/api", tags=["stickers"])
@@ -45,6 +48,7 @@ class StickerIn(BaseModel):
     deadline: date | None = None
     personal: bool = False
     recipient_ids: list[int] = Field(default_factory=list, max_length=20)
+    checklist: list[str] = Field(default_factory=list, max_length=50)
 
 
 class StickerPatch(BaseModel):
@@ -98,6 +102,13 @@ class AuditOut(ORM):
     data: dict
 
 
+class ChecklistItemOut(ORM):
+    id: int
+    text: str
+    done: bool
+    position: int
+
+
 class StickerOut(BaseModel):
     id: int
     kind: Kind
@@ -121,6 +132,9 @@ class StickerOut(BaseModel):
     my_quadrant: Quadrant | None
     comments: int = 0
     attachments: int = 0
+    checklist_total: int = 0
+    checklist_done: int = 0
+    repeat_id: int | None = None
 
 
 class StickerDetail(StickerOut):
@@ -131,6 +145,9 @@ class StickerDetail(StickerOut):
     actions: list[str]
     can_edit: bool
     can_edit_deadline: bool
+    checklist: list[ChecklistItemOut]
+    can_check: bool
+    repeat: dict | None  # the schedule, shown to the owner of the series only
 
 
 # ---------------------------------------------------------------- helpers
@@ -149,6 +166,7 @@ def out(s: Sticker, user: User, counts: dict | None = None) -> dict:
         recipients=[r.user for r in lc.recipients(s)],
         my_role=my_role(s, user, p),
         my_quadrant=p.quadrant if p else None,
+        repeat_id=s.recurrence_id,
         **(counts or {}),
     )
 
@@ -160,13 +178,16 @@ def my_role(s: Sticker, user: User, p: Placement | None) -> str:
 
 
 async def counts_for(db: DB, ids: list[int]) -> dict[int, dict]:
-    res = {i: {"comments": 0, "attachments": 0} for i in ids}
+    res = {i: {"comments": 0, "attachments": 0, "checklist_total": 0, "checklist_done": 0} for i in ids}
     if not ids:
         return res
     for sid, n in await db.execute(select(Comment.sticker_id, func.count()).where(Comment.sticker_id.in_(ids)).group_by(Comment.sticker_id)):
         res[sid]["comments"] = n
     for sid, n in await db.execute(select(Attachment.sticker_id, func.count()).where(Attachment.sticker_id.in_(ids)).group_by(Attachment.sticker_id)):
         res[sid]["attachments"] = n
+    done = func.sum(case((ChecklistItem.done.is_(True), 1), else_=0))
+    for sid, n, d in await db.execute(select(ChecklistItem.sticker_id, func.count(), done).where(ChecklistItem.sticker_id.in_(ids)).group_by(ChecklistItem.sticker_id)):
+        res[sid]["checklist_total"], res[sid]["checklist_done"] = n, int(d or 0)
     return res
 
 
@@ -187,7 +208,11 @@ async def detail(db: DB, s: Sticker, user: User) -> dict:
     thread = list(await db.scalars(select(Comment).where(Comment.sticker_id == s.id).order_by(Comment.id).execution_options(populate_existing=True)))
     files = list(await db.scalars(select(Attachment).where(Attachment.sticker_id == s.id).order_by(Attachment.id).execution_options(populate_existing=True)))
     history = list(await db.scalars(select(AuditEvent).where(AuditEvent.sticker_id == s.id).order_by(AuditEvent.id).execution_options(populate_existing=True)))
-    base = out(s, user, {"comments": len(thread), "attachments": len(files)})
+    items = list(await db.scalars(select(ChecklistItem).where(ChecklistItem.sticker_id == s.id).order_by(ChecklistItem.position, ChecklistItem.id).execution_options(populate_existing=True)))
+    base = out(s, user, {"comments": len(thread), "attachments": len(files),
+                         "checklist_total": len(items), "checklist_done": sum(1 for i in items if i.done)})
+    from .extras import can_check  # noqa: PLC0415 - extras imports this module
+    rec = await db.get(Recurrence, s.recurrence_id) if s.recurrence_id else None
     return dict(
         base,
         placements=[p for p in s.placements],
@@ -195,6 +220,10 @@ async def detail(db: DB, s: Sticker, user: User) -> dict:
         actions=lc.allowed_actions(s, user),
         can_edit=s.author_id == user.id and (s.status == Status.new or s.kind == Kind.personal) and s.status not in lc.ARCHIVED,
         can_edit_deadline=lc.can_edit_deadline(s, user),
+        checklist=items,
+        can_check=can_check(s, user),
+        repeat=({"id": rec.id, "active": rec.active, "next_date": rec.next_date.isoformat(), **rp.describe(rec)}
+                if rec is not None and rec.owner_id == user.id else None),
     )
 
 
@@ -213,14 +242,14 @@ async def create_sticker(data: StickerIn, db: DB, user: CurrentUser) -> dict:
         db, user, title=data.title, body=data.body, urgent=data.urgent, important=data.important,
         deadline=data.deadline, personal=data.personal, recipient_ids=data.recipient_ids,
     )
+    for i, text in enumerate(t.strip()[:300] for t in data.checklist if t.strip()):
+        db.add(ChecklistItem(sticker_id=s.id, text=text, position=i))
     await db.commit()
     s = await db.get(Sticker, s.id, populate_existing=True, options=[selectinload(Sticker.placements)])
     return await detail(db, s, user)
 
 
-@router.get("/board", response_model=list[StickerOut])
-async def board(db: DB, user: CurrentUser) -> list[dict]:
-    """Everything on my board: inbox (my_quadrant = null) and the four quadrants."""
+async def board_stickers(db: DB, user: User) -> list[Sticker]:
     q = (
         select(Sticker).join(Placement, Placement.sticker_id == Sticker.id)
         .where(
@@ -231,7 +260,13 @@ async def board(db: DB, user: CurrentUser) -> list[dict]:
         )
         .order_by(Sticker.deadline.is_(None), Sticker.deadline, Sticker.id.desc())
     )
-    return await listing(db, user, list((await db.scalars(q)).unique()))
+    return list((await db.scalars(q)).unique())
+
+
+@router.get("/board", response_model=list[StickerOut])
+async def board(db: DB, user: CurrentUser) -> list[dict]:
+    """Everything on my board: inbox (my_quadrant = null) and the four quadrants."""
+    return await listing(db, user, await board_stickers(db, user))
 
 
 @router.get("/stickers/sent", response_model=list[StickerOut])

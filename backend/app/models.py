@@ -191,6 +191,11 @@ class User(Base):
     # secret part of the personal calendar feed URL (deadlines as ICS); None = feed off
     calendar_token: Mapped[str | None] = mapped_column(String(64), unique=True)
 
+    # «день без хвостов»: inbox empty and nothing overdue, counted on the user's working days (digest_days)
+    streak_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    streak_best: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    streak_last: Mapped[date | None] = mapped_column(Date)
+
     failed_logins: Mapped[int] = mapped_column(Integer, default=0)
     locked_until: Mapped[datetime | None] = mapped_column(UTCDateTime())
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
@@ -296,6 +301,7 @@ class Sticker(Base):
     triaged_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     closed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    recurrence_id: Mapped[int | None] = mapped_column(ForeignKey("recurrences.id", ondelete="SET NULL", use_alter=True), index=True)
 
     author: Mapped[User] = relationship(lazy="joined")
     placements: Mapped[list["Placement"]] = relationship(
@@ -397,4 +403,69 @@ class PushSubscription(Base):
     p256dh: Mapped[str] = mapped_column(String(200))
     auth: Mapped[str] = mapped_column(String(100))
     user_agent: Mapped[str | None] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+
+# ---------------------------------------------------------------- checklists, repeats, templates
+
+
+class ChecklistItem(Base):
+    """A step inside a sticker. Ticked by the author or by whoever handles the sticker."""
+
+    __tablename__ = "checklist_items"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sticker_id: Mapped[int] = mapped_column(ForeignKey("stickers.id", ondelete="CASCADE"), index=True)
+    text: Mapped[str] = mapped_column(String(300))
+    done: Mapped[bool] = mapped_column(Boolean, default=False)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    done_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    done_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+
+
+class Recurrence(Base):
+    """A sticker that appears again on a schedule. The owner's time zone decides what "today" is."""
+
+    __tablename__ = "recurrences"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # what to create
+    title: Mapped[str] = mapped_column(String(200))
+    body: Mapped[str] = mapped_column(Text, default="")
+    urgent: Mapped[bool] = mapped_column(Boolean, default=False)
+    important: Mapped[bool] = mapped_column(Boolean, default=False)
+    personal: Mapped[bool] = mapped_column(Boolean, default=True)
+    recipient_ids: Mapped[list] = mapped_column(JSON, default=list)
+    checklist: Mapped[list] = mapped_column(JSON, default=list)
+    deadline_days: Mapped[int | None] = mapped_column(Integer)  # deadline = day of creation + N
+    # when: daily | weekdays | weekly (weekdays = ISO digits) | monthly (monthday, clamped to the month's end)
+    freq: Mapped[str] = mapped_column(String(10))
+    every: Mapped[int] = mapped_column(Integer, default=1)
+    weekdays: Mapped[str] = mapped_column(String(7), default="")
+    monthday: Mapped[int | None] = mapped_column(Integer)
+    start_date: Mapped[date] = mapped_column(Date)
+    next_date: Mapped[date] = mapped_column(Date, index=True)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    error: Mapped[str | None] = mapped_column(String(64))  # why it stopped by itself (recipient gone, ...)
+    last_sticker_id: Mapped[int | None] = mapped_column(ForeignKey("stickers.id", ondelete="SET NULL", use_alter=True))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+
+class StickerTemplate(Base):
+    """A personal blank for stickers one writes often."""
+
+    __tablename__ = "sticker_templates"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(80))
+    title: Mapped[str] = mapped_column(String(200))
+    body: Mapped[str] = mapped_column(Text, default="")
+    urgent: Mapped[bool] = mapped_column(Boolean, default=False)
+    important: Mapped[bool] = mapped_column(Boolean, default=False)
+    personal: Mapped[bool] = mapped_column(Boolean, default=False)
+    recipient_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    checklist: Mapped[list] = mapped_column(JSON, default=list)
+    deadline_days: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)

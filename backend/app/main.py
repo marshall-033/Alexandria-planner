@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from . import __version__
 from . import calendar
-from .api import admin, auth, channels, notifications, profile, setup, stats, stickers, telegram, updates as admin_updates
+from .api import admin, auth, channels, extras, notifications, profile, setup, stats, stickers, telegram, updates as admin_updates
 from .config import get_settings
 from .db import get_engine, sessionmaker
 
@@ -16,6 +16,7 @@ log = logging.getLogger("planner")
 
 async def scheduler() -> None:
     """Escalation by deadline, waking snoozed stickers, auto-close. Runs inside the app process."""
+    from . import repeat
     from . import stickers as lc
     from .db import sessionmaker
 
@@ -23,6 +24,8 @@ async def scheduler() -> None:
         try:
             async with sessionmaker()() as db:
                 await lc.tick(db)
+            async with sessionmaker()() as db:
+                await repeat.tick(db)
         except Exception:  # noqa: BLE001 - a failed pass must not kill the loop
             log.exception("scheduler pass failed")
         await asyncio.sleep(get_settings().scheduler_minutes * 60)
@@ -119,7 +122,7 @@ def create_app() -> FastAPI:
     docs = st.api_docs  # the API schema is a map for attackers: off unless the operator wants it
     app = FastAPI(title="Alexandria Planner", version=__version__, lifespan=lifespan, docs_url="/api/docs" if docs else None,
                   openapi_url="/api/openapi.json" if docs else None, redoc_url=None)
-    for r in (setup.router, auth.router, profile.router, admin.router, stickers.router, notifications.router, telegram.router,
+    for r in (setup.router, auth.router, profile.router, admin.router, stickers.router, extras.router, notifications.router, telegram.router,
               stats.router, channels.router, admin_updates.router, calendar.router):
         app.include_router(r)
 

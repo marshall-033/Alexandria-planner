@@ -371,14 +371,7 @@ async def create(db: AsyncSession, user: User, *, title: str, body: str = "", ur
         s.decided_quadrant = q
         s.placements = [Placement(user_id=user.id, role=PlacementRole.recipient, quadrant=q)]
     else:
-        ids = list(dict.fromkeys(recipient_ids or []))
-        if not ids:
-            dept = await db.get(Department, user.department_id) if user.department_id else None
-            if dept is None or dept.manager_id is None or dept.manager_id == user.id:
-                raise HTTPException(422, "sticker.no_recipient")
-            ids = [dept.manager_id]
-        if user.id in ids:
-            raise HTTPException(422, "sticker.self_recipient")
+        ids = await resolve_recipients(db, user, recipient_ids)
         subs: list[tuple[User, User]] = []  # (away recipient, deputy who stands in)
         for uid in list(ids):
             r = await active_user(db, uid)
@@ -395,6 +388,21 @@ async def create(db: AsyncSession, user: User, *, title: str, body: str = "", ur
             audit(db, s, None, "deputy", user_id=away.id, deputy_id=dep.id, user=away.display_name, deputy=dep.display_name)
     notify.emit(db, s, user, "created", text=snippet(s.body))
     return s
+
+
+async def resolve_recipients(db: AsyncSession, user: User, recipient_ids: list[int] | None) -> list[int]:
+    """Who a team sticker goes to: the chosen people, else the author's department manager. Refuses before any write."""
+    ids = list(dict.fromkeys(recipient_ids or []))
+    if not ids:
+        dept = await db.get(Department, user.department_id) if user.department_id else None
+        if dept is None or dept.manager_id is None or dept.manager_id == user.id:
+            raise HTTPException(422, "sticker.no_recipient")
+        ids = [dept.manager_id]
+    if user.id in ids:
+        raise HTTPException(422, "sticker.self_recipient")
+    for uid in ids:
+        await active_user(db, uid)
+    return ids
 
 
 async def deputy_for(db: AsyncSession, u: User) -> User | None:
