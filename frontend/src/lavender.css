@@ -1,0 +1,149 @@
+/* «Лаванда» (data-theme='lavender'): optional per-user light theme. Pastel sky backdrop, frosted white cards,
+   violet gradients, sticker tones in soft pastels. Scoped to :root[data-theme='lavender'].
+   As in ember.css, the frost is translucent white over a fixed backdrop, no backdrop-filter (slow without a GPU). */
+:root[data-theme='lavender'] {
+  --bg: #f1effa;
+  --surface: rgba(255, 255, 255, 0.55);
+  --raised: rgba(255, 255, 255, 0.78);
+  --paper: #ffffff;
+  --ink: #241d3f;
+  --muted: #6a6487;
+  --line: rgba(70, 50, 140, 0.11);
+  --dots: rgba(70, 50, 140, 0.07);
+  --btn: rgba(255, 255, 255, 0.66);
+  --btnline: rgba(70, 50, 140, 0.15);
+  --accent: #6d5cff;
+  --accent-ink: #ffffff;
+  --late: #d9344f;
+  --ok: #1f9d74;
+  --q-do: #ffb8c9;
+  --q-plan: #a6e6cf;
+  --q-delegate: #ffe08f;
+  --q-drop: #c5cdfa;
+  --tape: rgba(255, 255, 255, 0.72);
+  --glow: rgba(190, 170, 255, 0.35);
+  --grad: linear-gradient(135deg, #8f7bff 0%, #6d5cff 50%, #b15cf0 100%);
+  --frost: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58));
+  --frost-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(70, 50, 140, 0.06);
+  --violet-glow: 0 10px 24px -10px rgba(109, 92, 255, 0.7);
+  --lift: 0 3px 8px rgba(60, 40, 130, 0.1), 0 32px 50px -18px rgba(60, 40, 130, 0.45);
+  --shadow: 0 1px 2px rgba(60, 40, 130, 0.08), 0 14px 26px -12px rgba(60, 40, 130, 0.35);
+  --soft: 0 1px 2px rgba(60, 40, 130, 0.05), 0 12px 28px -14px rgba(60, 40, 130, 0.28);
+  --radius: 18px;
+  color-scheme: light;
+}
+
+/* ---------- backdrop: lavender, sky and rose light, painted once on a fixed layer */
+:root[data-theme='lavender'] body { background: var(--bg); background-image: none; }
+:root[data-theme='lavender'] body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(820px 560px at 96% -8%, rgba(176, 156, 255, 0.55), transparent 62%),
+    radial-gradient(700px 520px at -4% 22%, rgba(150, 210, 255, 0.5), transparent 62%),
+    radial-gradient(640px 520px at 60% 112%, rgba(255, 190, 225, 0.5), transparent 62%),
+    radial-gradient(var(--dots) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--bg);
+}
+:root[data-theme='lavender'] ::selection { background: rgba(109, 92, 255, 0.25); }
+:root[data-theme='lavender'] h1 { background: linear-gradient(100deg, #241d3f 25%, #5b46d9 70%, #a14fe0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme='lavender'] .tag h1, :root[data-theme='lavender'] .sheet-paper h1 { background: none; color: var(--ink); }
+
+/* ---------- frosted surfaces */
+:root[data-theme='lavender'] .card,
+:root[data-theme='lavender'] .kpi,
+:root[data-theme='lavender'] .tray,
+:root[data-theme='lavender'] .ring,
+:root[data-theme='lavender'] .sky,
+:root[data-theme='lavender'] .lane,
+:root[data-theme='lavender'] .seg,
+:root[data-theme='lavender'] a.guide-card,
+:root[data-theme='lavender'] .search {
+  background: var(--frost); box-shadow: var(--frost-edge), var(--soft);
+}
+:root[data-theme='lavender'] .empty-desk { background: rgba(255, 255, 255, 0.45); border-color: rgba(109, 92, 255, 0.25); }
+:root[data-theme='lavender'] .kpi { position: relative; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+:root[data-theme='lavender'] .kpi::after { content: ''; position: absolute; right: -34px; top: -34px; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 123, 255, 0.22), transparent 70%); pointer-events: none; }
+:root[data-theme='lavender'] a.kpi:hover, :root[data-theme='lavender'] a.guide-card:hover { transform: translateY(-4px); box-shadow: var(--frost-edge), 0 22px 40px -18px rgba(109, 92, 255, 0.45); }
+:root[data-theme='lavender'] .kpi b { font-weight: 600; }
+:root[data-theme='lavender'] .ring-v { stroke: #6d5cff; }
+:root[data-theme='lavender'] .ring-bg { stroke: rgba(109, 92, 255, 0.14); }
+:root[data-theme='lavender'] .search:focus-within { box-shadow: inset 0 0 0 1px #8f7bff, 0 0 0 3px rgba(109, 92, 255, 0.16); }
+
+/* ---------- sidebar */
+:root[data-theme='lavender'] .side { background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5)); border-right-color: rgba(255, 255, 255, 0.9); box-shadow: 1px 0 0 rgba(70, 50, 140, 0.07); }
+:root[data-theme='lavender'] .side nav a { position: relative; }
+:root[data-theme='lavender'] .side nav a:hover { background: rgba(255, 255, 255, 0.7); }
+:root[data-theme='lavender'] .side nav a.active { background: linear-gradient(90deg, rgba(143, 123, 255, 0.2), rgba(177, 92, 240, 0.06)); box-shadow: inset 0 0 0 1px rgba(109, 92, 255, 0.18); color: #3b2c9e; }
+:root[data-theme='lavender'] .side nav a.active::before { content: ''; position: absolute; left: -14px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--grad); }
+:root[data-theme='lavender'] .side .me { border-top-color: rgba(70, 50, 140, 0.09); }
+:root[data-theme='lavender'] .beta-badge { background: var(--grad); color: #fff; }
+
+/* ---------- controls */
+:root[data-theme='lavender'] button.primary, :root[data-theme='lavender'] .btn.primary,
+:root[data-theme='lavender'] button.create,
+:root[data-theme='lavender'] .sheet .btn.primary,
+:root[data-theme='lavender'] button.tgl.on,
+:root[data-theme='lavender'] .seg button.on {
+  background: var(--grad); color: #fff; border-color: transparent; box-shadow: var(--violet-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+:root[data-theme='lavender'] button.primary:hover, :root[data-theme='lavender'] button.create:hover, :root[data-theme='lavender'] .sheet .btn.primary:hover {
+  transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(109, 92, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+:root[data-theme='lavender'] button.primary.big { box-shadow: var(--violet-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+:root[data-theme='lavender'] .count { background: var(--grad); color: #fff; box-shadow: 0 4px 12px -4px rgba(109, 92, 255, 0.7); }
+:root[data-theme='lavender'] input, :root[data-theme='lavender'] select, :root[data-theme='lavender'] textarea { background: rgba(255, 255, 255, 0.8); border-color: rgba(70, 50, 140, 0.14); }
+:root[data-theme='lavender'] input:focus, :root[data-theme='lavender'] select:focus, :root[data-theme='lavender'] textarea:focus { border-color: #8f7bff; box-shadow: 0 0 0 3px rgba(109, 92, 255, 0.16); }
+:root[data-theme='lavender'] .search input { background: transparent; }
+:root[data-theme='lavender'] .tabs a { border-color: rgba(70, 50, 140, 0.14); }
+:root[data-theme='lavender'] .tabs a.active { background: linear-gradient(135deg, rgba(143, 123, 255, 0.2), rgba(177, 92, 240, 0.08)); box-shadow: inset 0 0 0 1px rgba(109, 92, 255, 0.25); }
+
+/* ---------- board: frosted quadrants, pastel stickers with a soft tinted glow */
+:root[data-theme='lavender'] .board.p-morning { --glow: rgba(255, 214, 140, 0.4); }
+:root[data-theme='lavender'] .board.p-evening { --glow: rgba(200, 160, 255, 0.4); }
+:root[data-theme='lavender'] .board.p-night { --glow: rgba(150, 170, 255, 0.35); }
+:root[data-theme='lavender'] .zone {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--tone) 22%, rgba(255, 255, 255, 0.7)), rgba(255, 255, 255, 0.5) 75%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 1px color-mix(in srgb, var(--tone) 40%, transparent), var(--soft);
+}
+:root[data-theme='lavender'] .zone.over { background: color-mix(in srgb, var(--tone) 38%, rgba(255, 255, 255, 0.7)); box-shadow: inset 0 0 0 2px #6d5cff; }
+:root[data-theme='lavender'] .num { color: #6d5cff; opacity: .08; }
+:root[data-theme='lavender'] .qicon { background: linear-gradient(140deg, #ffffff, var(--tone)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 8px 18px -8px color-mix(in srgb, var(--tone) 90%, #6d5cff); }
+:root[data-theme='lavender'] button.sticker,
+:root[data-theme='lavender'] .deco,
+:root[data-theme='lavender'] .pile-btn .sheets i {
+  border-radius: 14px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--tone) 55%, #ffffff) 0%, var(--tone) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 16px 28px -14px color-mix(in srgb, var(--tone) 80%, #4a35c9), 0 2px 5px rgba(60, 40, 130, 0.08);
+}
+:root[data-theme='lavender'] .tone-inbox { --tone: #e7e3f6; }
+:root[data-theme='lavender'] button.sticker::after, :root[data-theme='lavender'] .deco::after { display: none; }
+:root[data-theme='lavender'] button.sticker:hover { transform: rotate(var(--r)) translateY(-5px); }
+:root[data-theme='lavender'] button.sticker.lifted { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), var(--lift); }
+:root[data-theme='lavender'] button.sticker:focus-visible { outline-color: #6d5cff; }
+:root[data-theme='lavender'] .slot { border-radius: 14px; border-color: rgba(109, 92, 255, 0.4); background: color-mix(in srgb, var(--tone) 30%, transparent); }
+:root[data-theme='lavender'] button.more { border-radius: 14px; background: linear-gradient(155deg, color-mix(in srgb, var(--tone) 55%, #ffffff), var(--tone)); }
+:root[data-theme='lavender'] .ava { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
+
+/* ---------- opened sticker, forms, sheets of paper */
+:root[data-theme='lavender'] .scrim, :root[data-theme='lavender'] .modal-back { background: rgba(40, 30, 80, 0.32); }
+:root[data-theme='lavender'] .sheet { background: linear-gradient(165deg, #ffffff, #f6f3ff); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), var(--lift); }
+:root[data-theme='lavender'] .paperwrap { background: radial-gradient(520px 320px at 20% 0%, color-mix(in srgb, var(--tone, #c5cdfa) 45%, transparent), transparent 72%); }
+:root[data-theme='lavender'] .paper { border-radius: 16px; background: linear-gradient(155deg, color-mix(in srgb, var(--tone, #ffffff) 50%, #ffffff), var(--tone, #ffffff));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 22px 40px -20px color-mix(in srgb, var(--tone, #c5cdfa) 90%, #4a35c9); }
+:root[data-theme='lavender'] .panel { border-left-color: rgba(70, 50, 140, 0.08); }
+:root[data-theme='lavender'] .msg .bubble { background: rgba(255, 255, 255, 0.85); }
+:root[data-theme='lavender'] .msg.k-question .bubble, :root[data-theme='lavender'] .msg.k-resolution .bubble { box-shadow: inset 3px 0 0 #6d5cff, inset 0 0 0 1px var(--line); }
+:root[data-theme='lavender'] .step.done i, :root[data-theme='lavender'] .step.done::before, :root[data-theme='lavender'] .step.cur::before { background: #6d5cff; border-color: #6d5cff; }
+:root[data-theme='lavender'] .step.cur i { border-color: #6d5cff; box-shadow: 0 0 0 4px rgba(109, 92, 255, 0.18); }
+:root[data-theme='lavender'] .step i { background: #ffffff; }
+:root[data-theme='lavender'] button.qbtn.on { box-shadow: inset 0 0 0 2px #6d5cff; }
+:root[data-theme='lavender'] .sheet-paper, :root[data-theme='lavender'] .ask, :root[data-theme='lavender'] .tag {
+  border-radius: 22px; background: linear-gradient(160deg, #ffffff, #f7f4ff); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), var(--lift);
+}
+:root[data-theme='lavender'] .desk { --glow-desk: rgba(176, 156, 255, 0.4); }
+:root[data-theme='lavender'] .banner { background: linear-gradient(90deg, rgba(255, 184, 201, 0.6), rgba(255, 255, 255, 0.5)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9); }
+:root[data-theme='lavender'] button.srow:hover { background: rgba(255, 255, 255, 0.7); }
+:root[data-theme='lavender'] a.guide-card .gi { background: linear-gradient(140deg, #ffffff, #a6e6cf); }
+:root[data-theme='lavender'] .th.on .mini { box-shadow: inset 0 0 0 2px #6d5cff, 0 0 0 4px rgba(109, 92, 255, 0.18); }
