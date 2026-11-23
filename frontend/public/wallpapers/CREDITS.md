@@ -11,4 +11,4 @@ of the code; each keeps its own licence below. The app shows the credit of the c
 | acheshbok.webp | Перевал Ачешбок с юга, Адыгея, Acheshbok, Adygea, Western Caucasus.jpg | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B5%D0%B2%D0%B0%D0%BB_%D0%90%D1%87%D0%B5%D1%88%D0%B1%D0%BE%D0%BA_%D1%81_%D1%8E%D0%B3%D0%B0,_%D0%90%D0%B4%D1%8B%D0%B3%D0%B5%D1%8F,_Acheshbok,_Adygea,_Western_Caucasus.jpg |
 | elbrus.webp | Эльбрус с севера.jpg | Lev Kalmykov | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D1%81_%D1%81%D0%B5%D0%B2%D0%B5%D1%80%D0%B0.jpg |
 | waterfall.webp | Nature, Oguz ( 1090525).jpg | Matti Blume | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nature,_Oguz_(_1090525).jpg |
-| plateau-storm.webp | Elbrus region Приэльбрусье.jpg | NiaPol | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Elbrus_region_%D0%9F%D1%80%D0%B8%D1%8D%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81%D1%8C%D0%B5.jpg |
+| arkhyz.webp | Arkhyz, mountains P5100544 2350.jpg | Alexxx1979 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Arkhyz,_mountains_P5100544_2350.jpg |

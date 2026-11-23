@@ -10,7 +10,7 @@ const WALLPAPERS = [
   { key: 'elbrus', place: { ru: 'Эльбрус с севера', en: 'Elbrus from the north' }, author: 'Lev Kalmykov', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Эльбрус_с_севера.jpg' },
   { key: 'acheshbok', place: { ru: 'Перевал Ачешбок, Адыгея', en: 'Acheshbok pass, Adygea' }, author: 'Vyacheslav Argenberg', license: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Перевал_Ачешбок_с_юга,_Адыгея,_Acheshbok,_Adygea,_Western_Caucasus.jpg' },
   { key: 'waterfall', place: { ru: 'Водопад в предгорьях Большого Кавказа', en: 'Waterfall in the Greater Caucasus foothills' }, author: 'Matti Blume', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Nature,_Oguz_(_1090525).jpg' },
-  { key: 'plateau-storm', place: { ru: 'Приэльбрусье перед грозой', en: 'Elbrus region before a storm' }, author: 'NiaPol', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Elbrus_region_Приэльбрусье.jpg' },
+  { key: 'arkhyz', place: { ru: 'Горы Архыза', en: 'Mountains of Arkhyz' }, author: 'Alexxx1979', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Arkhyz,_mountains_P5100544_2350.jpg' },
 ]
 
 /** The photo changes at 5:00 local time: late in the evening the picture stays, in the morning it is new. */
