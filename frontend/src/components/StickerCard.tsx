@@ -2,6 +2,7 @@ import { useDraggable } from '@dnd-kit/core'
 import { memo, useCallback, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { initials, looks, shortDate, shortName, type Quadrant, type StickerSummary } from '../stickers'
+import { CheckBadge, RepeatIcon } from './Checklist'
 
 const TONE: Record<Quadrant, string> = { do: 'tone-q1', plan: 'tone-q2', delegate: 'tone-q3', drop: 'tone-q4' }
 
@@ -53,11 +54,13 @@ export const StickerFace = memo(function StickerFace({ s, where, onOpen, draggin
       <span className={`att ${lk.mount}`} aria-hidden />
       <span className="s-top">
         <span>{top}</span>
+        {s.repeat_id !== null && <span className="rep" title={t('repeat.badge')}><RepeatIcon /></span>}
         {s.my_role === 'delegate' && <span title={t('sticker.delegatedToMe')}><PeopleIcon /></span>}
       </span>
       <span className="s-title">{s.title}</span>
       {diverge && <span className="s-div">{t('sticker.authorThought')}: {t(`quadrant.short.${s.author_quadrant}`)}</span>}
       {extra}
+      {!faded && <CheckBadge done={s.checklist_done} total={s.checklist_total} />}
       {stamp && <Stamp s={s} />}
       <span className="s-foot">
         <span className="ava" style={{ background: person.avatar_color }} aria-hidden>{initials(person.display_name)}</span>

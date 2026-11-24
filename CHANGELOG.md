@@ -9,6 +9,16 @@
 - New optional theme **Emerald**: deep green and gold over a real photo of the Caucasus that changes every day
   (seven photos, new one at 5:00 local time, smooth cross-fade). Photo credits are shown in the corner.
 - The sidebar can be collapsed to icons with the round button on its edge; the choice is remembered on each device.
+- **Checklists** inside a sticker: steps with ticks, progress on the small sticker («2/5»); the author and the people handling it can tick.
+- **Repeating stickers**: every day, Monday to Friday, chosen weekdays, monthly (31 → the month's last day), every N days/weeks/months.
+  A missed run creates one sticker, not a pile; while the previous one is open no duplicate appears; the series stops itself
+  with a reason if its recipient leaves. Managed in Profile → Repeating stickers.
+- **Templates**: save the new-sticker form as a personal template and fill it in one click; same name replaces.
+- **Deadline in words**: «завтра», «к пятнице», «через 2 недели», «5 декабря», «tomorrow», «on Dec 5» in the title become the deadline
+  (shown as a chip that can be dismissed). Russian and English.
+- **Keyboard**: N — new sticker, / — search, F — focus (also on the Russian layout).
+- **Focus mode**: only Urgent and important plus a 25/5 minute timer that survives reloads and closed tabs.
+- **Clean days**: how many working days in a row the inbox was sorted and nothing was overdue; days off do not break it.
 - Phone layout: the inbox hint no longer squeezes into a narrow column.
 
 ### Русский
@@ -18,6 +28,16 @@
 - Новая тема **«Изумруд»**: тёмно-зелёный с золотом поверх настоящей фотографии Кавказа, которая меняется каждый день
   (семь фото, новое — в 5:00 по местному времени, с плавным переходом). Автор фото указан в углу экрана.
 - Боковое меню можно свернуть до иконок круглой кнопкой на его краю; выбор запоминается на каждом устройстве.
+- **Чек-листы** внутри стикера: пункты с галочками, на маленьком стикере виден прогресс «2/5»; отмечать могут автор и те, кто ведёт стикер.
+- **Повторяющиеся стикеры**: каждый день, по будням, по выбранным дням недели, раз в месяц (31-е → последний день месяца), раз в N дней/недель/месяцев.
+  Пропущенный запуск даёт один стикер, а не пачку; пока прошлый открыт, дубль не появляется; если получатель уволен, повтор
+  останавливается сам и показывает причину. Управление — Профиль → Повторяющиеся стикеры.
+- **Шаблоны**: форму нового стикера можно сохранить как личный шаблон и заполнять в один клик; то же имя — замена.
+- **Срок словами**: «завтра», «к пятнице», «через 2 недели», «5 декабря», «tomorrow», «on Dec 5» в заголовке становятся сроком
+  (видно плашкой, её можно отклонить). Русский и английский.
+- **Клавиши**: N — новый стикер, / — поиск, F — фокус (работает и в русской раскладке).
+- **Режим «Фокус»**: только «Срочно и важно» и таймер 25/5 минут, который переживает перезагрузку и закрытую вкладку.
+- **Дни без хвостов**: сколько рабочих дней подряд входящие разобраны и нет просроченного; выходные серию не рвут.
 - На телефоне подсказка у входящих больше не сжимается в узкую колонку.
 
 ## 0.2.1 - 2026-11-08

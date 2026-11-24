@@ -3,7 +3,7 @@ import {
   type DragEndEvent, type DragStartEvent,
 } from '@dnd-kit/core'
 import { useQuery } from '@tanstack/react-query'
-import { memo, useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, type User } from '../api'
@@ -11,8 +11,9 @@ import { DraggableSticker, StickerFace, toneOf } from '../components/StickerCard
 import StickerSheet from '../components/StickerSheet'
 import Compose from '../components/Compose'
 import Triage from '../components/Triage'
+import Focus from '../components/Focus'
 import { useSolo } from '../session'
-import { QUADRANTS, useBoard, useMove, type Quadrant, type StickerSummary } from '../stickers'
+import { QUADRANTS, useBoard, useMove, type Quadrant, type Streak, type StickerSummary } from '../stickers'
 
 type Period = 'morning' | 'day' | 'evening' | 'night'
 
@@ -37,6 +38,26 @@ const QICON: Record<Quadrant, ReactNode> = {
   drop: <><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" /></>,
 }
 
+const FlameIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.4 3.8-8.3.4 1.8 1.4 2.9 2.6 3.5.2-2.6 1.4-5 3.6-7 .3 3.2 4 5.6 4 10.4C19.5 18.1 16.4 21 12 21z" />
+    <path d="M12 21c-1.6 0-2.8-1.1-2.8-2.7 0-1.8 1.8-2.6 2.6-4.3.9 1.4 3 2.4 3 4.4 0 1.5-1.2 2.6-2.8 2.6z" />
+  </svg>
+)
+
+/** Days in a row with a clean board. Shown from the first day; a milestone gets a short congratulation. */
+function StreakChip({ s }: { s: Streak }) {
+  const { t } = useTranslation()
+  if (!s.count && !s.best) return null
+  const title = [t('streak.title'), s.today ? t('streak.todayDone') : s.workday ? t('streak.todayLeft') : t('streak.dayOff'),
+    t('streak.best', { count: s.best })].join(' · ')
+  return (
+    <span className={`streak ${s.today ? 'lit' : ''}`} title={title}>
+      <FlameIcon /><b>{s.count}</b><small>{t('streak.days', { count: s.count })}</small>
+    </span>
+  )
+}
+
 function Ring({ done, total }: { done: number; total: number }) {
   const { t } = useTranslation()
   const c = 2 * Math.PI * 21
@@ -53,7 +74,7 @@ function Ring({ done, total }: { done: number; total: number }) {
   )
 }
 
-const Zone = memo(function Zone({ q, items, onOpen, dragging }: { q: Quadrant; items: StickerSummary[]; onOpen: (id: number) => void; dragging: boolean }) {
+const Zone = memo(function Zone({ q, items, onOpen, dragging, onFocus }: { q: Quadrant; items: StickerSummary[]; onOpen: (id: number) => void; dragging: boolean; onFocus?: () => void }) {
   const { t } = useTranslation()
   const { setNodeRef, isOver } = useDroppable({ id: q })
   const [expanded, setExpanded] = useState(false)
@@ -70,6 +91,12 @@ const Zone = memo(function Zone({ q, items, onOpen, dragging }: { q: Quadrant; i
         </span>
         <div className="zt"><h2>{t(`quadrant.${q}`)}</h2><div className="verb">{t(`quadrant.verb.${q}`)}</div></div>
         <span className="spacer" />
+        {onFocus && (
+          <button type="button" className="btn focus-btn" onClick={onFocus} title={`${t('focus.title')} (F)`}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.2" /></svg>
+            {t('focus.title')}
+          </button>
+        )}
         <span className="count">{items.length}</span>
       </div>
       <div className="stickers">
@@ -113,6 +140,35 @@ export default function BoardPage({ user }: { user: User }) {
   const [triage, setTriage] = useState(false)
   const [query, setQuery] = useState('')
   const [dragId, setDragId] = useState<number | null>(null)
+  const [focus, setFocus] = useState(false)
+  const openFocus = useCallback(() => setFocus(true), [])
+  const [cheer, setCheer] = useState<number | null>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
+  // re-read after every board change: sorting the last sticker is exactly when today's day gets counted
+  const streak = useQuery({ queryKey: ['streak', board.dataUpdatedAt], queryFn: () => api<Streak>('streak', { method: 'POST' }), enabled: board.isSuccess })
+  const milestone = streak.data?.milestone ?? null
+  useEffect(() => { if (milestone) setCheer(milestone) }, [milestone])
+  useEffect(() => {
+    if (!cheer) return
+    const id = setTimeout(() => setCheer(null), 6000)
+    return () => clearTimeout(id)
+  }, [cheer])
+
+  // N — new sticker, / — search, F — focus. Never while typing, never with modifiers, never over an open window.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      const el = e.target as HTMLElement | null
+      if (el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))) return
+      if (document.querySelector('.scrim, .focus')) return
+      const k = e.key.toLowerCase()
+      if (k === 'n' || k === 'т') { e.preventDefault(); setCompose(true) }
+      else if (k === '/' || k === '.') { e.preventDefault(); searchRef.current?.focus() }
+      else if (k === 'f' || k === 'а') { e.preventDefault(); setFocus(true) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -158,16 +214,20 @@ export default function BoardPage({ user }: { user: User }) {
           </span>
           <div>
             <h1>{t(`board.hello.${period}`)}, {user.first_name || user.display_name.split(' ')[0]}</h1>
-            <p>{t(`board.lead.${period}`)}</p>
+            <p>{t(`board.lead.${period}`)}{streak.data && <StreakChip s={streak.data} />}</p>
           </div>
         </div>
         {total > 0 && !solo && <Ring done={triaged} total={total} />}
+
         <span className="spacer" />
         <label className="search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('board.search')} aria-label={t('board.search')} />
+          <input ref={searchRef} type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('board.search')} aria-label={t('board.search')}
+            onKeyDown={(e) => { if (e.key === 'Escape') { setQuery(''); e.currentTarget.blur() } }} />
+          <kbd aria-hidden>/</kbd>
         </label>
-        <button className="create" type="button" onClick={() => setCompose(true)}>
+
+        <button className="create" type="button" onClick={() => setCompose(true)} title={`${t('board.create')} (N)`}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M12 5v14M5 12h14" /></svg>
           {t('board.create')}
         </button>
@@ -210,7 +270,7 @@ export default function BoardPage({ user }: { user: User }) {
           <div className="ax a-tn" aria-hidden>{t('board.axis.notUrgent')}</div>
           <div className="ax v a-li" aria-hidden>{t('board.axis.important')}</div>
           <div className="ax v a-ln" aria-hidden>{t('board.axis.notImportant')}</div>
-          {QUADRANTS.map((q) => <Zone key={q} q={q} items={byQ[q]} onOpen={openSticker} dragging={dragId !== null} />)}
+          {QUADRANTS.map((q) => <Zone key={q} q={q} items={byQ[q]} onOpen={openSticker} dragging={dragId !== null} onFocus={q === 'do' ? openFocus : undefined} />)}
         </section>
 
         <DragOverlay dropAnimation={{ duration: 260, easing: 'cubic-bezier(.2,1.3,.35,1)' }}>
@@ -220,7 +280,13 @@ export default function BoardPage({ user }: { user: User }) {
 
       {triage && <Triage inbox={inbox} paused={openId !== null} onOpen={openSticker} onClose={() => setTriage(false)} />}
       {openId !== null && <StickerSheet id={openId} onClose={() => open(null)} />}
-      {compose && <Compose user={user} onClose={() => setCompose(false)} onCreated={(id) => { setCompose(false); open(id) }} />}
+      {compose && <Compose user={user} onClose={() => setCompose(false)} onCreated={(id) => { setCompose(false); if (id) open(id) }} />}
+      {focus && <Focus items={byQ.do} onOpen={openSticker} onClose={() => setFocus(false)} />}
+      {cheer && (
+        <div className="cheer" role="status" onClick={() => setCheer(null)}>
+          <FlameIcon /><span><b>{t('streak.cheer', { count: cheer })}</b><small>{t('streak.cheerSub')}</small></span>
+        </div>
+      )}
     </div>
   )
 }

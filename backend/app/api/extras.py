@@ -240,17 +240,26 @@ MAX_TEMPLATES = 50
 
 @router.get("/templates", response_model=list[TemplateOut])
 async def list_templates(db: DB, user: CurrentUser) -> list[StickerTemplate]:
-    return list(await db.scalars(select(StickerTemplate).where(StickerTemplate.owner_id == user.id).order_by(func.lower(StickerTemplate.name))))
+    rows = await db.scalars(select(StickerTemplate).where(StickerTemplate.owner_id == user.id))
+    return sorted(rows, key=lambda x: x.name.casefold())
 
 
 @router.post("/templates", response_model=TemplateOut, status_code=201)
-async def create_template(data: TemplateIn, db: DB, user: CurrentUser) -> StickerTemplate:
-    n = await db.scalar(select(func.count()).select_from(StickerTemplate).where(StickerTemplate.owner_id == user.id))
-    if n >= MAX_TEMPLATES:
-        raise HTTPException(422, "template.too_many")
+async def save_template(data: TemplateIn, db: DB, user: CurrentUser) -> StickerTemplate:
+    """Saving under a name one already has replaces that template instead of making a twin."""
     fields = data.model_dump()
     fields["checklist"] = [t.strip()[:300] for t in data.checklist if t.strip()]
     fields["name"], fields["title"] = data.name.strip(), data.title.strip()
+    # compared in Python: SQLite's lower() folds ASCII only, «Закупка» and «закупка» must still be one name
+    mine = list(await db.scalars(select(StickerTemplate).where(StickerTemplate.owner_id == user.id)))
+    same = next((x for x in mine if x.name.casefold() == fields["name"].casefold()), None)
+    if same is not None:
+        for k, v in fields.items():
+            setattr(same, k, v)
+        await db.commit()
+        return same
+    if len(mine) >= MAX_TEMPLATES:
+        raise HTTPException(422, "template.too_many")
     t = StickerTemplate(owner_id=user.id, **fields)
     db.add(t)
     await db.commit()
@@ -277,7 +286,7 @@ class StreakOut(BaseModel):
     milestone: int | None
 
 
-@router.get("/streak", response_model=StreakOut)
+@router.post("/streak", response_model=StreakOut)
 async def streak(db: DB, user: CurrentUser) -> dict:
     """Looks at the board as it is now; a clean board on a working day adds today to the series."""
     today = rp.local_today(user)

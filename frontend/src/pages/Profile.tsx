@@ -1,3 +1,4 @@
+import { RepeatsList, TemplatesList } from '../components/RoutinesSection'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -489,6 +490,12 @@ export default function ProfilePage({ me }: { me: Me }) {
         </Section>
         <Section id="p-digest" title={t('profile.digest.title')} hint={t('profile.digest.hint')}>
           <Digest me={me} save={save} />
+        </Section>
+        <Section id="p-repeat" title={t('repeat.section')} hint={t('repeat.sectionHint')}>
+          <RepeatsList />
+        </Section>
+        <Section id="p-tpl" title={t('template.section')} hint={t('template.sectionHint')}>
+          <TemplatesList />
         </Section>
         <Section id="p-sec" title={t('profile.security')}>
           <Password />

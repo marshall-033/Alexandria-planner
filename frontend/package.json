@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-locales.mjs && tsc -b && vite build",
+    "build": "node scripts/check-locales.mjs && npm test && tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "esbuild src/quickdate.ts --format=esm --outfile=node_modules/.cache/quickdate.mjs --log-level=warning && cp scripts/quickdate.test.mjs node_modules/.cache/ && node node_modules/.cache/quickdate.test.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

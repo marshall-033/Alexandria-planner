@@ -4,9 +4,10 @@ import { api } from '../api'
 import { errorText } from '../session'
 import {
   QUADRANTS, addDays, dateTime, initials, looks, shortDate, uploadFile, useAction, useDirectory, useInvalidateStickers,
-  useMove, useSticker, type Attachment, type Outcome, type StickerDetail, type Status,
+  useMove, useSticker, ruleText, type Attachment, type Outcome, type StickerDetail, type Status,
 } from '../stickers'
 import { toneOf } from './StickerCard'
+import Checklist, { RepeatIcon } from './Checklist'
 
 const STEPS: Status[] = ['new', 'triaged', 'in_progress', 'resolved', 'closed']
 const STEP_OF: Record<Status, number> = {
@@ -65,6 +66,8 @@ function historyLine(h: StickerDetail['history'][number], t: (k: string, o?: Rec
     case 'quadrant': return t('history.quadrant', { q: t(`quadrant.${d.new}`) })
     case 'deadline': return d.new ? t('history.deadline', { date: d.new }) : t('history.deadlineRemoved')
     case 'deputy': return t('history.deputy', { name: d.user, deputy: d.deputy })
+    case 'checked': return t('history.checked', { text: d.text })
+    case 'unchecked': return t('history.unchecked', { text: d.text })
     default: return t(`history.${h.action}`)
   }
 }
@@ -212,6 +215,30 @@ function Editor({ s, onDone }: { s: StickerDetail; onDone: () => void }) {
   )
 }
 
+function RepeatLine({ s }: { s: StickerDetail }) {
+  const { t, i18n } = useTranslation()
+  const refresh = useInvalidateStickers()
+  const [busy, setBusy] = useState(false)
+  const r = s.repeat!
+  const toggle = async () => {
+    setBusy(true)
+    try {
+      await api(`repeats/${r.id}`, { method: 'PATCH', body: { active: !r.active } })
+      refresh(await api<StickerDetail>(`stickers/${s.id}`))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div>
+      <p className="label">{t('repeat.title')}</p>
+      <p className="qline"><RepeatIcon size={14} />{ruleText(r, t, i18n.language)}</p>
+      <p className="est">{r.active ? t('repeat.next', { date: shortDate(r.next_date, i18n.language) }) : t('repeat.paused')}</p>
+      <button type="button" className="btn small-btn" disabled={busy} onClick={toggle}>{t(r.active ? 'repeat.pause' : 'repeat.resume')}</button>
+    </div>
+  )
+}
+
 export default function StickerSheet({ id, onClose }: { id: number; onClose: () => void }) {
   const { t, i18n } = useTranslation()
   const q = useSticker(id)
@@ -281,6 +308,7 @@ export default function StickerSheet({ id, onClose }: { id: number; onClose: () 
                 {s.body && <p className="body">{s.body}</p>}
                 <Files files={sticker} />
                 {s.can_edit && <button type="button" className="btn small-btn" onClick={() => setEditing(true)}>{t('sheet.edit')}</button>}
+                <Checklist s={s} />
               </>
             )}
           </div>
@@ -347,6 +375,8 @@ export default function StickerSheet({ id, onClose }: { id: number; onClose: () 
               </div>
             ) : <p className="est">{s.deadline ? shortDate(s.deadline, lang) : t('sheet.noDeadlineSet')}</p>}
           </div>
+
+          {s.repeat && <RepeatLine s={s} />}
 
           {s.outcome && <p className="outcome"><b>{t('sheet.outcome')}:</b> {t(`outcome.${s.outcome}`)}</p>}
           {s.snoozed_until && <p className="est">{t('sheet.snoozedUntil')} {shortDate(s.snoozed_until, lang)}</p>}

@@ -167,6 +167,9 @@ async def test_templates_are_personal(client, team):
     t = await ivan.post("/api/templates", json={"name": "Закупка", "title": "Закупить", "checklist": ["Счёт", ""], "deadline_days": 3})
     assert t.status_code == 201 and t.json()["checklist"] == ["Счёт"]
     assert [x["name"] for x in (await ivan.get("/api/templates")).json()] == ["Закупка"]
+    again = await ivan.post("/api/templates", json={"name": "закупка ", "title": "Закупить срочно"})
+    assert again.json()["id"] == t.json()["id"] and again.json()["title"] == "Закупить срочно"  # same name: replaced
+    assert len((await ivan.get("/api/templates")).json()) == 1
     assert (await client.get("/api/templates")).json() == []
     assert (await client.delete(f"/api/templates/{t.json()['id']}")).status_code == 404
     assert (await ivan.delete(f"/api/templates/{t.json()['id']}")).status_code == 204
@@ -174,8 +177,8 @@ async def test_templates_are_personal(client, team):
 
 async def test_streak_endpoint(client, team):
     _, ivan = team["ivan"]
-    st = (await client.get("/api/streak")).json()
+    st = (await client.post("/api/streak")).json()
     assert st["clean"] is True
     await ivan.post("/api/stickers", json={"title": "Входящий"})
-    st = (await client.get("/api/streak")).json()
+    st = (await client.post("/api/streak")).json()
     assert st["clean"] is False  # the manager has something unsorted now

@@ -42,7 +42,20 @@ export interface StickerSummary {
   my_quadrant: Quadrant | null
   comments: number
   attachments: number
+  checklist_total: number
+  checklist_done: number
+  repeat_id: number | null
 }
+
+export interface ChecklistItem { id: number; text: string; done: boolean; position: number }
+export type Freq = 'daily' | 'weekdays' | 'weekly' | 'monthly'
+export interface Rule { freq: Freq; every: number; weekdays: string; monthday: number | null }
+export interface Repeat { id: number; title: string; personal: boolean; recipient_ids: number[]; rule: Rule; next_date: string; active: boolean; error: string | null; last_sticker_id: number | null }
+export interface Template {
+  id: number; name: string; title: string; body: string; urgent: boolean; important: boolean; personal: boolean
+  recipient_id: number | null; checklist: string[]; deadline_days: number | null
+}
+export interface Streak { count: number; best: number; today: boolean; workday: boolean; clean: boolean; milestone: number | null }
 
 export interface Attachment { id: number; comment_id: number | null; filename: string; content_type: string; size: number; created_at: string }
 export interface Comment { id: number; author: UserBrief; kind: 'comment' | 'question' | 'answer' | 'report' | 'resolution'; body: string; created_at: string }
@@ -56,6 +69,9 @@ export interface StickerDetail extends StickerSummary {
   actions: string[]
   can_edit: boolean
   can_edit_deadline: boolean
+  checklist: ChecklistItem[]
+  can_check: boolean
+  repeat: (Rule & { id: number; active: boolean; next_date: string }) | null
 }
 
 export interface ActionIn { action: string; text?: string; user_id?: number; outcome?: Outcome; until?: string }
@@ -71,7 +87,7 @@ export function useInvalidateStickers() {
   const qc = useQueryClient()
   return (detail?: StickerDetail) => {
     if (detail) qc.setQueryData(['sticker', detail.id], detail)
-    for (const k of ['board', 'sent', 'shared', 'archive']) qc.invalidateQueries({ queryKey: [k] })
+    for (const k of ['board', 'sent', 'shared', 'archive', 'streak', 'repeats']) qc.invalidateQueries({ queryKey: [k] })
   }
 }
 
@@ -159,4 +175,18 @@ export function addDays(n: number) {
   const d = new Date()
   d.setDate(d.getDate() + n)
   return isoDate(d)
+}
+
+/** Human wording of a repeat rule in the current language. */
+export function ruleText(r: Rule, t: (k: string, o?: Record<string, unknown>) => string, lang: string): string {
+  const day = (iso: number) => new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(new Date(Date.UTC(2024, 0, iso)))  // 2024-01-01 is a Monday
+  switch (r.freq) {
+    case 'daily': return r.every > 1 ? t('repeat.everyNDays', { count: r.every }) : t('repeat.daily')
+    case 'weekdays': return t('repeat.weekdays')
+    case 'weekly': {
+      const days = r.weekdays.split('').map((d) => day(Number(d))).join(', ')
+      return r.every > 1 ? t('repeat.everyNWeeks', { count: r.every, days }) : t('repeat.weekly', { days })
+    }
+    case 'monthly': return r.every > 1 ? t('repeat.everyNMonths', { count: r.every, day: r.monthday }) : t('repeat.monthly', { day: r.monthday })
+  }
 }
