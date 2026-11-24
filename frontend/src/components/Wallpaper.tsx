@@ -42,7 +42,7 @@ function preload(i: number): Promise<void> {
 
 /** Two stacked layers: the new photo loads in the back layer, then cross-fades over the old one. */
 export default function Wallpaper() {
-  const { i18n, t } = useTranslation()
+  const { i18n } = useTranslation()
   const [layers, setLayers] = useState<{ a: number | null; b: number | null; top: 'a' | 'b' }>({ a: null, b: null, top: 'a' })
   const current = useRef<number | null>(null)
 
@@ -78,9 +78,7 @@ export default function Wallpaper() {
     <>
       <div className="wallpaper" aria-hidden>{layer('a')}{layer('b')}</div>
       {w && (
-        <a className="wp-credit" href={w.url} target="_blank" rel="noreferrer" title={t('wallpaper.credit')}>
-          {place} · {w.author} · {w.license}
-        </a>
+        <span className="wp-credit">{place} · {w.author} · {w.license}</span>
       )}
     </>
   )

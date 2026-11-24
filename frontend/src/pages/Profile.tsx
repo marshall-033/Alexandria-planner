@@ -8,6 +8,7 @@ import { errorText, useSetMe, useSolo } from '../session'
 import { initials, isoDate, shortDate, useDirectory } from '../stickers'
 import { LANGS, type Lang } from '../i18n'
 import { intlLang, weekdays } from '../dates'
+import { SIDE_MODES, setSideMode, useSideMode } from '../sidebar'
 import { disablePush, enablePush, pushState, type PushState } from '../notifications'
 
 const ZONES = (() => {
@@ -424,6 +425,7 @@ function CalendarFeed() {
 export default function ProfilePage({ me }: { me: Me }) {
   const { t, i18n } = useTranslation()
   const u = me.user
+  const side = useSideMode()
   const { save, status } = useSaveProfile(me)
   const solo = useSolo()
   const zones = useMemo(() => {
@@ -466,6 +468,15 @@ export default function ProfilePage({ me }: { me: Me }) {
               {LANGS.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}
             </select>
           </div>
+          <div className="row side-row">
+            <span className="rl">{t('profile.side')}</span>
+            <div className="seg" role="radiogroup" aria-label={t('profile.side')}>
+              {SIDE_MODES.map((m) => (
+                <button key={m} type="button" role="radio" aria-checked={side === m} className={side === m ? 'on' : ''} onClick={() => setSideMode(m)}>{t(`profile.sides.${m}`)}</button>
+              ))}
+            </div>
+          </div>
+          <p className="muted side-hint">{t('profile.sideHint')}</p>
         </Section>
         <Section id="p-time" title={t('profile.timeTitle')} hint={t('profile.timeHint')}>
           <div className="row">

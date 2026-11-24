@@ -485,7 +485,14 @@
       "renew": "Neuen Link erzeugen",
       "renewWarn": "Der alte Link funktioniert dann nicht mehr, der Kalender muss neu abonniert werden.",
       "renewYes": "Ja, neuer Link"
-    }
+    },
+    "side": "Seitenleiste",
+    "sides": {
+      "full": "Voll",
+      "compact": "Nur Symbole",
+      "auto": "Ausfahrend"
+    },
+    "sideHint": "„Ausfahrend“: Das Menü versteckt sich am linken Rand und erscheint, wenn Sie die Maus dorthin bewegen. Wird auf diesem Gerät gespeichert."
   },
   "tg": {
     "howTitle": "So verbinden Sie den Bot",

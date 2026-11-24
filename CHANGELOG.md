@@ -7,8 +7,10 @@
 - New optional theme **Coral** (Profile → Appearance): dark glass cards, coral gradients and soft glow.
   Each user picks it for themselves; the default theme does not change.
 - New optional theme **Emerald**: deep green and gold over a real photo of the Caucasus that changes every day
-  (seven photos, new one at 5:00 local time, smooth cross-fade). Photo credits are shown in the corner.
-- The sidebar can be collapsed to icons with the round button on its edge; the choice is remembered on each device.
+  (seven photos, new one at 5:00 local time, smooth cross-fade). The photo caption sits on the background, under the panels;
+  the greeting is solid ivory so it reads over any photo.
+- Sidebar setting in Profile → Appearance: Full, Icons only, or Slides out (hides at the left edge, slides out on hover;
+  a red dot on the edge means new notifications). The round button on its edge still collapses it to icons. Remembered on each device.
 - **Checklists** inside a sticker: steps with ticks, progress on the small sticker («2/5»); the author and the people handling it can tick.
 - **Repeating stickers**: every day, Monday to Friday, chosen weekdays, monthly (31 → the month's last day), every N days/weeks/months.
   A missed run creates one sticker, not a pile; while the previous one is open no duplicate appears; the series stops itself
@@ -27,8 +29,10 @@
 - Новая тема оформления **«Коралл»** (Профиль → Внешний вид): тёмные «стеклянные» карточки, коралловые градиенты и мягкая подсветка.
   Каждый выбирает её сам для себя, тема по умолчанию не меняется.
 - Новая тема **«Изумруд»**: тёмно-зелёный с золотом поверх настоящей фотографии Кавказа, которая меняется каждый день
-  (семь фото, новое — в 5:00 по местному времени, с плавным переходом). Автор фото указан в углу экрана.
-- Боковое меню можно свернуть до иконок круглой кнопкой на его краю; выбор запоминается на каждом устройстве.
+  (семь фото, новое — в 5:00 по местному времени, с плавным переходом). Подпись к фото лежит на фоне, под рабочими блоками;
+  приветствие — светлое и читается поверх любого фото.
+- Боковое меню настраивается в «Профиль → Внешний вид»: «Полное», «Только иконки» или «Выезжает» (прячется у левого края и выезжает
+  при наведении; красная точка на краю — новые уведомления). Круглая кнопка на краю по-прежнему сворачивает его до иконок. Запоминается на каждом устройстве.
 - **Чек-листы** внутри стикера: пункты с галочками, на маленьком стикере виден прогресс «2/5»; отмечать могут автор и те, кто ведёт стикер.
 - **Повторяющиеся стикеры**: каждый день, по будням, по выбранным дням недели, раз в месяц (31-е → последний день месяца), раз в N дней/недель/месяцев.
   Пропущенный запуск даёт один стикер, а не пачку; пока прошлый открыт, дубль не появляется; если получатель уволен, повтор

@@ -485,7 +485,14 @@
       "renew": "Získat nový odkaz",
       "renewWarn": "Starý odkaz přestane fungovat a kalendář bude potřeba odebírat znovu.",
       "renewYes": "Ano, nový odkaz"
-    }
+    },
+    "side": "Boční menu",
+    "sides": {
+      "full": "Celé",
+      "compact": "Jen ikony",
+      "auto": "Vysouvací"
+    },
+    "sideHint": "„Vysouvací“: menu se schová u levého okraje a objeví se, když tam najedete myší. Pamatuje se na tomto zařízení."
   },
   "tg": {
     "howTitle": "Jak připojit bota",

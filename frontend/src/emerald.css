@@ -203,10 +203,16 @@
 .wallpaper::after { content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(3, 12, 8, .5), rgba(3, 12, 8, .12) 32%, rgba(3, 12, 8, .08) 70%, rgba(3, 12, 8, .3)),
               radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(2, 10, 7, .45)); }
-.wp-credit { position: fixed; right: 14px; bottom: 10px; z-index: 5; max-width: calc(100vw - 28px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, .32); color: rgba(255, 255, 255, .78); font-size: 11.5px; text-decoration: none; text-shadow: 0 1px 2px #000; }
-.wp-credit:hover { color: #fff; background: rgba(0, 0, 0, .5); }
+/* photo caption lives on the background: under the working panels (they cover it), never over them */
+.wp-credit { position: fixed; right: 18px; bottom: 12px; z-index: -1; max-width: calc(100vw - 36px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  pointer-events: none; color: rgba(255, 255, 255, .72); font-size: 11.5px; letter-spacing: .01em; text-shadow: 0 1px 2px #000, 0 0 10px rgba(0, 0, 0, .7); }
 @media (prefers-reduced-motion: reduce) { .wp-layer { transition: none; } }
 /* the photo can be bright (snow, sky): text-heavy pages sit on a tinted panel */
 :root[data-theme='emerald'] .psecs { padding: 4px 28px; border-radius: 22px; background: linear-gradient(160deg, rgba(10, 34, 25, 0.9), rgba(6, 22, 16, 0.86)); box-shadow: inset 0 0 0 1px rgba(217, 180, 90, .2), 0 14px 30px -14px rgba(0, 0, 0, .9); }
 :root[data-theme='emerald'] .main .head h1, :root[data-theme='emerald'] .main .head p, :root[data-theme='emerald'] .mh h2, :root[data-theme='emerald'] .mh span, :root[data-theme='emerald'] .profile > .tagcol > .muted { text-shadow: 0 1px 3px #000, 0 0 14px rgba(0, 0, 0, .8); }
+/* page titles over the photo: a gradient clipped to text turns muddy under text-shadow, so headings get a solid
+   warm ivory with a dark halo, and the line below them a light cream: readable over snow, sky and dark forest alike */
+:root[data-theme='emerald'] .main .head h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #f8ecc4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 18px rgba(2, 12, 8, .85), 0 0 36px rgba(2, 12, 8, .6); }
+:root[data-theme='emerald'] .main .head p { color: rgba(246, 240, 222, .9); }
+:root[data-theme='emerald'] .side-grip { background: rgba(217, 180, 90, .55); }

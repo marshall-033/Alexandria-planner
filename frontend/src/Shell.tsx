@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { api, type Department, type Me } from './api'
@@ -7,15 +7,8 @@ import { useSetMe, useSolo } from './session'
 import { useBoard, type StickerSummary } from './stickers'
 import Bell from './components/Bell'
 import Wallpaper from './components/Wallpaper'
-
-const SIDE_KEY = 'planner.sidebar'
-
-/** Compact sidebar (icons only), remembered per device: a narrow laptop screen and a wide monitor want different things. */
-function useCompactSide() {
-  const [compact, setCompact] = useState(() => { try { return localStorage.getItem(SIDE_KEY) === 'compact' } catch { return false } })
-  useEffect(() => { try { localStorage.setItem(SIDE_KEY, compact ? 'compact' : 'full') } catch { /* private mode */ } }, [compact])
-  return [compact, setCompact] as const
-}
+import { useFeed } from './notifications'
+import { setSideMode, useSideMode } from './sidebar'
 
 export function Avatar({ name, color, size = 32 }: { name: string; color: string; size?: number }) {
   const initials = name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase()
@@ -58,7 +51,9 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
   const u = me.user
   const board = useBoard()
   const solo = useSolo()
-  const [compact, setCompact] = useCompactSide()
+  const mode = useSideMode()
+  const compact = mode === 'compact'
+  const unread = useFeed().data?.unread ?? 0  // shown on the edge while the sidebar is hidden
   const sent = useQuery({ queryKey: ['sent'], queryFn: () => api<StickerSummary[]>('stickers/sent') })
   const depts = useQuery({ queryKey: ['departments'], queryFn: () => api<Department[]>('directory/departments'), staleTime: 60_000 })
   const dept = depts.data?.find((d) => d.id === u.department_id)
@@ -68,10 +63,10 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
     setMe(null)
   }
   const link = (to: string, key: string, n?: ReactNode) => (
-    <NavLink to={to} end={to === '/'} title={compact ? t(`nav.${key}`) : undefined}>{ICONS[key]}<span className="lbl">{t(`nav.${key}`)}</span>{n}</NavLink>
+    <NavLink to={to} end={to === '/'} title={mode === 'compact' ? t(`nav.${key}`) : undefined}>{ICONS[key]}<span className="lbl">{t(`nav.${key}`)}</span>{n}</NavLink>
   )
   return (
-    <div className={`shell ${compact ? 'compact' : ''}`}>
+    <div className={`shell ${mode === 'full' ? '' : mode}`}>
       {u.theme === 'emerald' && <Wallpaper />}
       <aside className="side">
         <div className="brand">
@@ -103,10 +98,11 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
           </button>
         </div>
         <AuthorLinks />
-        <button type="button" className="side-toggle" onClick={() => setCompact(!compact)} aria-pressed={compact}
+        {mode === 'auto' && <span className={`side-grip ${unread ? 'dot' : ''}`} aria-hidden />}
+        {mode !== 'auto' && <button type="button" className="side-toggle" onClick={() => setSideMode(compact ? 'full' : 'compact')} aria-pressed={compact}
           aria-label={t(compact ? 'nav.expand' : 'nav.collapse')} title={t(compact ? 'nav.expand' : 'nav.collapse')}>
           <I><path d={compact ? 'M10 7l5 5-5 5' : 'M14 7l-5 5 5 5'} /></I>
-        </button>
+        </button>}
       </aside>
       <main className="main">{children}</main>
     </div>

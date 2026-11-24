@@ -485,7 +485,14 @@
       "renew": "Get a new link",
       "renewWarn": "The old link will stop working and the calendar has to be subscribed again.",
       "renewYes": "Yes, new link"
-    }
+    },
+    "side": "Sidebar",
+    "sides": {
+      "full": "Full",
+      "compact": "Icons only",
+      "auto": "Slides out"
+    },
+    "sideHint": "“Slides out”: the menu hides at the left edge and appears when you move the mouse there. Remembered on this device."
   },
   "tg": {
     "howTitle": "How to connect a bot",
