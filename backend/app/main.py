@@ -3,7 +3,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 
 from . import __version__
 from . import calendar
@@ -166,8 +166,14 @@ def create_app() -> FastAPI:
             if path.startswith("api/"):
                 return JSONResponse({"detail": "Not Found"}, status_code=404)
             f = (static / path).resolve()
-            if path and f.is_file() and f.is_relative_to(static.resolve()):
-                return FileResponse(f)
+            if path and f.is_relative_to(static.resolve()):
+                if f.is_file():
+                    return FileResponse(f)
+                if (f / "index.html").is_file():
+                    # static sub-sites such as the user guide (guide/ru/); relative links need the trailing slash
+                    if not path.endswith("/"):
+                        return RedirectResponse(f"{st.root_path}/{path}/", status_code=308)
+                    return FileResponse(f / "index.html", headers={"Cache-Control": "no-cache"})
             if path.startswith("assets/") or "." in path.rsplit("/", 1)[-1]:
                 # a missing file must not turn into index.html (browsers then report a confusing MIME error)
                 return JSONResponse({"detail": "Not Found"}, status_code=404)

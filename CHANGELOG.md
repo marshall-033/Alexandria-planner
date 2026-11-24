@@ -19,6 +19,7 @@
 - **Keyboard**: N — new sticker, / — search, F — focus (also on the Russian layout).
 - **Focus mode**: only Urgent and important plus a 25/5 minute timer that survives reloads and closed tabs.
 - **Clean days**: how many working days in a row the inbox was sorted and nothing was overdue; days off do not break it.
+- The «User guide» link in Profile opened the app instead of the guide; folders with an index page are now served.
 - Phone layout: the inbox hint no longer squeezes into a narrow column.
 
 ### Русский
@@ -38,6 +39,7 @@
 - **Клавиши**: N — новый стикер, / — поиск, F — фокус (работает и в русской раскладке).
 - **Режим «Фокус»**: только «Срочно и важно» и таймер 25/5 минут, который переживает перезагрузку и закрытую вкладку.
 - **Дни без хвостов**: сколько рабочих дней подряд входящие разобраны и нет просроченного; выходные серию не рвут.
+- Ссылка «Руководство» в профиле открывала приложение вместо руководства — исправлено.
 - На телефоне подсказка у входящих больше не сжимается в узкую колонку.
 
 ## 0.2.1 - 2026-11-08
