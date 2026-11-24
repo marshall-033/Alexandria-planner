@@ -23,6 +23,16 @@
 - **Clean days**: how many working days in a row the inbox was sorted and nothing was overdue; days off do not break it.
 - The «User guide» link in Profile opened the app instead of the guide; folders with an index page are now served.
 - Phone layout: the inbox hint no longer squeezes into a narrow column.
+- **Profile photo**: click the circle with your initials in Profile, pick a picture, move and zoom it in the circle.
+  It is cropped and shrunk in the browser (256×256), stored in the database (so backups hold it) and shown to signed-in colleagues
+  on stickers, lists and notifications. «Remove photo» brings the initials back.
+- Icons-only sidebar opens over the page while the mouse rests on it and folds when it leaves; a quick pass does not open it,
+  a click on a link closes it. Both folded modes open from the keyboard too.
+- Every page except the board sits in one centred column of the same width; admin tabs without a card got one.
+- Emerald: the photo is a little darker and calmer, so details stay visible but do not pull the eye.
+- Switching pages no longer shifts the picture when a scroll bar appears (the scroll bar's place is always kept).
+- User guide: screenshots were stretched on narrow screens; they keep their proportions now.
+- Name and logo terms: the code stays MIT, the name and logo belong to the author (TRADEMARKS.md).
 
 ### Русский
 
@@ -45,6 +55,16 @@
 - **Дни без хвостов**: сколько рабочих дней подряд входящие разобраны и нет просроченного; выходные серию не рвут.
 - Ссылка «Руководство» в профиле открывала приложение вместо руководства — исправлено.
 - На телефоне подсказка у входящих больше не сжимается в узкую колонку.
+- **Фото профиля**: нажмите на кружок с инициалами в профиле, выберите снимок, подвиньте и увеличьте его в круге.
+  Фото обрезается и уменьшается прямо в браузере (256×256), хранится в базе (попадает в резервные копии) и видно коллегам
+  на стикерах, в списках и уведомлениях. «Убрать фото» возвращает инициалы.
+- Меню «Только иконки» раскрывается поверх страницы, пока на нём мышь, и сворачивается, когда её уводишь; от случайного пролёта мыши
+  не открывается, по клику на пункт закрывается. Оба свёрнутых режима открываются и с клавиатуры.
+- Все страницы, кроме доски, стоят в одной колонке одинаковой ширины по центру; вкладки администрирования без карточки получили её.
+- «Изумруд»: фото немного приглушено, рельеф и детали видны, но не отвлекают.
+- При переходе между страницами картинка больше не дёргается из-за появления полосы прокрутки (место под неё всегда оставлено).
+- Руководство: на узких экранах скриншоты растягивались, теперь сохраняют пропорции.
+- Название и логотип: код по-прежнему под MIT, название и логотип принадлежат автору (TRADEMARKS.md).
 
 ## 0.2.1 - 2026-11-08
 

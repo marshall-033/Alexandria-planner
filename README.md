@@ -165,4 +165,5 @@ Before you open the app to the internet:
 
 Made by [marshall-033](https://github.com/marshall-033) · Telegram [@marshall033](https://t.me/marshall033)
 
-Released under the [MIT License](LICENSE).
+Alexandria Planner is the author's own project, shared with everyone: the code is free under the [MIT License](LICENSE).
+The name and logo belong to the author and are not part of that license, see [TRADEMARKS.md](TRADEMARKS.md).

@@ -200,8 +200,12 @@
 .wallpaper { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #061410; }
 .wp-layer { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition-property: opacity; transition-timing-function: ease-in-out; }
 .wp-layer.on { opacity: 1; }
+/* the photo is a backdrop, not the subject: a little darker, calmer colours and a light green haze, so the relief and
+   small details still read but nothing pulls the eye away from the work */
+.wp-layer { filter: brightness(.82) saturate(.8) contrast(.95); }
 .wallpaper::after { content: ''; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(3, 12, 8, .5), rgba(3, 12, 8, .12) 32%, rgba(3, 12, 8, .08) 70%, rgba(3, 12, 8, .3)),
+  background: linear-gradient(rgba(10, 30, 22, .2), rgba(10, 30, 22, .2)),
+              linear-gradient(90deg, rgba(3, 12, 8, .5), rgba(3, 12, 8, .14) 32%, rgba(3, 12, 8, .1) 70%, rgba(3, 12, 8, .3)),
               radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(2, 10, 7, .45)); }
 /* photo caption lives on the background: under the working panels (they cover it), never over them */
 .wp-credit { position: fixed; right: 18px; bottom: 12px; z-index: -1; max-width: calc(100vw - 36px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -216,3 +220,7 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 18px rgba(2, 12, 8, .85), 0 0 36px rgba(2, 12, 8, .6); }
 :root[data-theme='emerald'] .main .head p { color: rgba(246, 240, 222, .9); }
 :root[data-theme='emerald'] .side-grip { background: rgba(217, 180, 90, .55); }
+:root[data-theme='emerald'] .tabs a { background: rgba(7, 24, 17, .78); }
+:root[data-theme='emerald'] .col > h1:first-child { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #f8ecc4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 18px rgba(2, 12, 8, .85), 0 0 36px rgba(2, 12, 8, .6); }
+:root[data-theme='emerald'] .shell.peek .side, :root[data-theme='emerald'] .shell.auto .side { background: linear-gradient(180deg, #0b2017, #07170f); }

@@ -868,5 +868,16 @@
     "empty": "Nothing in Urgent and important.",
     "hint": "25 minutes of work, 5 minutes of rest. The timer keeps time even if the tab is closed. Esc to exit.",
     "startBreak": "Start 5-minute break"
+  },
+  "avatar": {
+    "change": "Change photo",
+    "remove": "Remove photo",
+    "title": "Profile photo",
+    "zoom": "Zoom",
+    "hint": "Drag the photo to choose the frame. The mouse wheel zooms too.",
+    "other": "Another photo",
+    "too_big": "The file is too big.",
+    "bad_type": "This does not look like a photo. JPG, PNG and WebP work.",
+    "none": "No photo."
   }
 }

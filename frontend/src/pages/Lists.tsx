@@ -8,7 +8,7 @@ import { StickerFace, toneOf } from '../components/StickerCard'
 import StickerSheet from '../components/StickerSheet'
 import { errorText } from '../session'
 import { monthYear } from '../dates'
-import { dateTime, initials, useAction, useSticker, type StickerSummary } from '../stickers'
+import { dateTime, avaStyle, avaText, useAction, useSticker, type StickerSummary } from '../stickers'
 
 export function useOpenSticker() {
   const [params, setParams] = useSearchParams()
@@ -47,12 +47,12 @@ function AskCard({ s }: { s: StickerSummary }) {
       <div>
         <span className="kick">{t('lists.needAnswer')}</span>
         <h2>{s.title}</h2>
-        {to && <div className="to">№{s.id} · <span className="ava" style={{ background: to.avatar_color }}>{initials(to.display_name)}</span>{to.display_name}</div>}
+        {to && <div className="to">№{s.id} · <span className="ava" style={avaStyle(to)}>{avaText(to)}</span>{to.display_name}</div>}
       </div>
       <form onSubmit={submit}>
         {question && (
           <div className="q">
-            <span className="ava lg" style={{ background: question.author.avatar_color }} aria-hidden>{initials(question.author.display_name)}</span>
+            <span className="ava lg" style={avaStyle(question.author)} aria-hidden>{avaText(question.author)}</span>
             <div className="bub"><small>{question.author.display_name} · {dateTime(question.created_at, i18n.language)}</small><p>{question.body}</p></div>
           </div>
         )}

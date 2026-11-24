@@ -43,6 +43,32 @@ def switcher(lang: str) -> str:
     return f'<label class="langs">{icons["globe"]}<select aria-label="Language" onchange="location.href=\'../\'+this.value+\'/\'">{opts}</select></label>'
 
 
+def webp_size(f: Path) -> tuple[int, int]:
+    """Pixel size of a WebP file from its header (no Pillow needed)."""
+    b = f.read_bytes()[:30]
+    kind = b[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
+    if kind == b"VP8L":
+        v = int.from_bytes(b[21:25], "little")
+        return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+    return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+
+
+def real_sizes(body: str, lang: str) -> str:
+    """width/height of every screenshot from the file itself: the browser reserves the right box and the
+    picture is never stretched (phone shots and tall pages are not 1440x900)."""
+    def fix(m: re.Match) -> str:
+        tag, src = m.group(0), m.group(1)
+        f = OUT / lang / src
+        if not f.is_file():
+            return tag
+        w, h = webp_size(f)
+        tag = re.sub(r'\s(width|height)="\d+"', "", tag)
+        return tag.replace(" />", f' width="{w}" height="{h}" />', 1)
+    return re.sub(r'<img src="(img/[^"]+\.webp)"[^>]*/>', fix, body)
+
+
 built = []
 for lang in LANGS:
     f = SRC / f"{lang}.html"
@@ -55,6 +81,7 @@ for lang in LANGS:
     body = body.replace('src="../alexandria-planner-logo.svg"', 'src="../../alexandria-planner-logo.svg"')
     body = body.replace("{{langs}}", switcher(lang))
     body = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icons[m.group(1)], body)
+    body = real_sizes(body, lang)
     missing = re.findall(r"\{\{[^}]*\}\}", body)
     assert not missing, (lang, missing)
     (OUT / lang).mkdir(parents=True, exist_ok=True)

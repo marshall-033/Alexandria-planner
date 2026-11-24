@@ -1,11 +1,12 @@
 import secrets
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, UploadFile
+from fastapi.responses import Response
 from sqlalchemy import select
 
 from ..config import get_settings
 from ..deps import DB, CurrentUser
-from ..models import Department, User
+from ..models import Department, User, UserAvatar
 from ..names import set_names
 from ..schemas import DepartmentOut, ProfileUpdateIn, UserBrief, UserOut
 
@@ -72,3 +73,52 @@ async def directory(db: DB, _: CurrentUser) -> list[User]:
 @router.get("/directory/departments", response_model=list[DepartmentOut])
 async def departments(db: DB, _: CurrentUser) -> list[Department]:
     return list(await db.scalars(select(Department).order_by(Department.name)))
+
+
+AVATAR_MAX = 300_000  # the browser sends a 256x256 picture of ~10-40 KB; anything this big is not ours
+AVATAR_TYPES = {b"RIFF": "image/webp", b"\xff\xd8\xff": "image/jpeg", b"\x89PNG": "image/png"}
+
+
+def avatar_mime(data: bytes) -> str | None:
+    """Type from the file's own first bytes, never from what the client claims."""
+    for magic, mime in AVATAR_TYPES.items():
+        if data.startswith(magic) and (mime != "image/webp" or data[8:12] == b"WEBP"):
+            return mime
+    return None
+
+
+@router.put("/profile/avatar", response_model=UserOut)
+async def avatar_set(file: UploadFile, db: DB, user: CurrentUser) -> User:
+    data = await file.read(AVATAR_MAX + 1)
+    if len(data) > AVATAR_MAX:
+        raise HTTPException(413, "avatar.too_big")
+    mime = avatar_mime(data)
+    if mime is None:
+        raise HTTPException(415, "avatar.bad_type")
+    row = await db.get(UserAvatar, user.id)
+    if row is None:
+        db.add(UserAvatar(user_id=user.id, mime=mime, data=data))
+    else:
+        row.mime, row.data = mime, data
+    user.avatar_rev = (user.avatar_rev or 0) + 1
+    await db.commit()
+    return user
+
+
+@router.delete("/profile/avatar", response_model=UserOut)
+async def avatar_remove(db: DB, user: CurrentUser) -> User:
+    row = await db.get(UserAvatar, user.id)
+    if row is not None:
+        await db.delete(row)
+    user.avatar_rev = None
+    await db.commit()
+    return user
+
+
+@router.get("/avatars/{user_id}")
+async def avatar_get(user_id: int, db: DB, _: CurrentUser) -> Response:
+    """Colleagues' photos, only for signed-in people. The URL carries ?v=<rev>, so the browser may keep it."""
+    row = await db.get(UserAvatar, user_id)
+    if row is None:
+        raise HTTPException(404, "avatar.none")
+    return Response(row.data, media_type=row.mime, headers={"Cache-Control": "private, max-age=31536000, immutable"})

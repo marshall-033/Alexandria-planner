@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { api } from '../api'
 import { toneOf } from '../components/StickerCard'
 import { shortDate } from '../dates'
-import { initials, isoDate, QUADRANTS, type Quadrant, type UserBrief } from '../stickers'
+import { avaStyle, avaText, isoDate, QUADRANTS, type Quadrant, type UserBrief } from '../stickers'
 
 type Kind = 'day' | 'week' | 'month' | 'quarter' | 'custom'
 
@@ -114,7 +114,7 @@ export default function StatsPage() {
                   <tbody>
                     {s.people.map((p) => (
                       <tr key={p.user.id}>
-                        <td><span className="who"><span className="ava" style={{ background: p.user.avatar_color }} aria-hidden>{initials(p.user.display_name)}</span>{p.user.display_name}</span></td>
+                        <td><span className="who"><span className="ava" style={avaStyle(p.user)} aria-hidden>{avaText(p.user)}</span>{p.user.display_name}</span></td>
                         <td>{p.sent}</td><td>{p.resolved}</td><td>{dur(p.avg_response_hours)}</td>
                         <td>{p.judged ? `${p.diverged} / ${p.judged}` : '—'}</td>
                       </tr>

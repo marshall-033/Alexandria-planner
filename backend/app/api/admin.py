@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from ..deps import DB, AdminUser
 from ..locales import texts
 from ..models import (Attachment, AuditEvent, AuthSession, Comment, Department, LoginEvent, Notification, Placement,
-                      PushSubscription, Role, Sticker, User, utcnow)
+                      PushSubscription, Role, Sticker, User, utcnow, UserAvatar)
 from ..mode import get_mode, set_mode
 from ..schemas import ModeIn, DepartmentIn, DepartmentOut, LoginEventOut, UserCreateIn, UserOut, UserUpdateIn
 from ..names import free_login, set_names
@@ -210,6 +210,8 @@ async def delete_user(user_id: int, db: DB, admin: AdminUser) -> dict:
     user.is_active, user.is_admin, user.role = False, False, Role.employee
     user.department_id = None
     user.avatar_color = "#9aa1ab"
+    user.avatar_rev = None
+    await db.execute(delete(UserAvatar).where(UserAvatar.user_id == user.id))  # the photo goes with the person
     user.deleted_at = utcnow()
     await db.commit()
     return {"deleted": True, "kept_in_history": True}

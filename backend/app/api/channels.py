@@ -44,7 +44,7 @@ async def overview(db: DB, _: AdminUser) -> dict:
         "beta": {"configured": st.beta_url is not None, "reachable": bool(health and health.get("ok")),
                  "version": health.get("version") if health else None},
         "departments": [{"id": d.id, "name": d.name, "channel": d.update_channel} for d in depts],
-        "users": [{"id": u.id, "display_name": u.display_name, "avatar_color": u.avatar_color, "department_id": u.department_id,
+        "users": [{"id": u.id, "display_name": u.display_name, "avatar_color": u.avatar_color, "avatar_rev": u.avatar_rev, "department_id": u.department_id,
                    "channel": u.update_channel, "effective": u.effective_channel} for u in users],
         "on_beta": sum(1 for u in users if u.effective_channel == "beta"),
     }

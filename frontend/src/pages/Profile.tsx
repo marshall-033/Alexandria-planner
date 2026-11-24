@@ -2,10 +2,11 @@ import { RepeatsList, TemplatesList } from '../components/RoutinesSection'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import AvatarEditor from '../components/AvatarEditor'
 import { QRCodeSVG } from 'qrcode.react'
 import { api, type Department, type Me, type User } from '../api'
 import { errorText, useSetMe, useSolo } from '../session'
-import { initials, isoDate, shortDate, useDirectory } from '../stickers'
+import { isoDate, shortDate, useDirectory } from '../stickers'
 import { LANGS, type Lang } from '../i18n'
 import { intlLang, weekdays } from '../dates'
 import { SIDE_MODES, setSideMode, useSideMode } from '../sidebar'
@@ -74,7 +75,7 @@ function NameTag({ me }: { me: Me }) {
   return (
     <div className="tag">
       <span className="att tape washi-mint wide" aria-hidden />
-      <span className="avatar big" style={{ background: u.avatar_color }} aria-hidden>{initials(u.display_name)}</span>
+      <div className="ava-box"><AvatarEditor user={u} /></div>
       {editing ? (
         <form className="aform" onSubmit={submit}>
           <div className="field"><label htmlFor="p-first">{t('admin.firstName')}</label><input id="p-first" required value={first} onChange={(e) => setFirst(e.target.value)} /></div>

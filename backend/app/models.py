@@ -16,6 +16,7 @@ from sqlalchemy import (
     Enum,
     ForeignKey,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -156,6 +157,7 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     department_id: Mapped[int | None] = mapped_column(ForeignKey("departments.id", ondelete="SET NULL"))
     avatar_color: Mapped[str] = mapped_column(String(16), default="#5b7cfa")
+    avatar_rev: Mapped[int | None] = mapped_column(Integer)  # photo version (cache-busting URL); None = initials on the colour
 
     locale: Mapped[str] = mapped_column(String(8), default="ru")
     timezone: Mapped[str] = mapped_column(String(64), default="Europe/Moscow")
@@ -469,3 +471,12 @@ class StickerTemplate(Base):
     checklist: Mapped[list] = mapped_column(JSON, default=list)
     deadline_days: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+
+class UserAvatar(Base):
+    """Profile photo, a small square picture prepared in the browser. Kept in the database so a backup holds it too."""
+    __tablename__ = "user_avatars"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    mime: Mapped[str] = mapped_column(String(16))
+    data: Mapped[bytes] = mapped_column(LargeBinary)

@@ -119,7 +119,7 @@ with sync_playwright() as p:
         for th, n in (("emerald", "65-theme-emerald"), ("ember", "66-theme-ember")):
             pg.evaluate("t => fetch('api/profile',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme:t})})", th)
             go(pg, "/"); pg.wait_for_timeout(2800); shot(pg, n)
-        pg.evaluate("localStorage.setItem('planner.sidebar','compact')"); go(pg, "/"); pg.wait_for_timeout(2800); shot(pg, "67-compact")
+        pg.evaluate("localStorage.setItem('planner.sidebar','compact')"); go(pg, "/"); pg.mouse.move(900, 500); pg.wait_for_timeout(2800); shot(pg, "67-compact")
         pg.evaluate("localStorage.removeItem('planner.sidebar'); localStorage.removeItem('planner.focus')")
         pg.evaluate("fetch('api/profile',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme:'light'})})")
         ctx.close()

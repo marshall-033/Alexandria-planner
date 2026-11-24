@@ -868,5 +868,16 @@
     "empty": "In „Dringend und wichtig“ ist nichts.",
     "hint": "25 Minuten Arbeit, 5 Minuten Pause. Der Timer läuft weiter, auch wenn der Tab geschlossen ist. Esc zum Beenden.",
     "startBreak": "5 Minuten Pause starten"
+  },
+  "avatar": {
+    "change": "Foto ändern",
+    "remove": "Foto entfernen",
+    "title": "Profilfoto",
+    "zoom": "Zoom",
+    "hint": "Ziehen Sie das Foto, um den Ausschnitt zu wählen. Das Mausrad zoomt ebenfalls.",
+    "other": "Anderes Foto",
+    "too_big": "Die Datei ist zu groß.",
+    "bad_type": "Das sieht nicht nach einem Foto aus. JPG, PNG und WebP gehen.",
+    "none": "Kein Foto."
   }
 }

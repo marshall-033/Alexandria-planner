@@ -107,7 +107,7 @@ export default function AdminUpdateNotice({ compact = false }: { compact?: boole
     )
   }
 
-  if (!d.enabled) return <p className="muted small">{t('ch.updatesOff')}</p>
+  if (!d.enabled) return <p className="card muted small">{t('ch.updatesOff')}</p>
   return (
     <div className="update-wrap">
       {list.length > 0 && (
@@ -152,6 +152,7 @@ export default function AdminUpdateNotice({ compact = false }: { compact?: boole
           )}
         </div>
       )}
+      <div className="card stack update-status">
       {!d.updater.available && <p className="muted small">{t('ch.updaterHintOff')}</p>}
       <div className="row">
         <span className="muted small">
@@ -159,6 +160,7 @@ export default function AdminUpdateNotice({ compact = false }: { compact?: boole
         </span>
         <span className="spacer" />
         <button type="button" className="btn" onClick={() => check.mutate()} disabled={check.isPending || busy}>{t(check.isPending ? 'ch.checking' : 'ch.checkNow')}</button>
+      </div>
       </div>
       {err && <p className="error">{err}</p>}
     </div>

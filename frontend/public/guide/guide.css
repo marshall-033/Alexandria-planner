@@ -24,7 +24,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(-
   background-image: radial-gradient(var(--dots) 1px, transparent 1.2px); background-size: 22px 22px; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 .wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; max-width: 1320px; margin: 0 auto; padding: 0 24px; }
 
 /* ---------- table of contents */

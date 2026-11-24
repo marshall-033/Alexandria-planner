@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useFeed, type NotificationItem } from '../notifications'
-import { initials } from '../stickers'
+import { avaStyle, avaText } from '../stickers'
 import { ago } from '../dates'
 
 
@@ -56,7 +56,7 @@ export default function Bell() {
                 <li key={n.id}>
                   <button type="button" className={`note ${n.read ? '' : 'unread'}`} onClick={() => go(n)}>
                     {n.actor
-                      ? <span className="ava" style={{ background: n.actor.avatar_color }} aria-hidden>{initials(n.actor.display_name)}</span>
+                      ? <span className="ava" style={avaStyle(n.actor)} aria-hidden>{avaText(n.actor)}</span>
                       : <span className="ava sys" aria-hidden>A</span>}
                     <span className="nt">
                       <b>{n.title}</b>

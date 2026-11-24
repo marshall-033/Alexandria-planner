@@ -145,4 +145,5 @@ cd frontend && npm ci && npm run dev
 
 [marshall-033](https://github.com/marshall-033) · Telegram [@marshall033](https://t.me/marshall033)
 
-Лицензия [MIT](LICENSE).
+Alexandria Планер — авторский проект, которым автор делится со всеми: код свободный, по [лицензии MIT](LICENSE).
+Название и логотип принадлежат автору и в лицензию не входят, см. [TRADEMARKS.md](TRADEMARKS.md).

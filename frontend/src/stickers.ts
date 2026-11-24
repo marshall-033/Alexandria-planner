@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { CSSProperties } from 'react'
 import { api, ApiError, type Role } from './api'
 import { weekdays } from './dates'
 
@@ -14,6 +15,7 @@ export interface UserBrief {
   id: number
   display_name: string
   avatar_color: string
+  avatar_rev?: number | null
   role: Role
   department_id: number | null
   away_now_until?: string | null
@@ -157,6 +159,15 @@ export function looks(id: number, overdue: boolean) {
   const mount = overdue ? 'pin pin-red' : MOUNTS[h % MOUNTS.length]
   return { tilt: `r${(h >>> 4) % 7 + 1}`, jitter: `j${(h >>> 8) % 3 + 1}`, mount }
 }
+
+/** Avatar of a person: their photo if they uploaded one, otherwise initials on their colour. */
+type Face = { id: number; display_name: string; avatar_color: string; avatar_rev?: number | null }
+export const avatarUrl = (p: Face) => (p.avatar_rev ? `api/avatars/${p.id}?v=${p.avatar_rev}` : null)
+export function avaStyle(p: Face): CSSProperties {
+  const url = avatarUrl(p)
+  return url ? { backgroundColor: p.avatar_color, backgroundImage: `url("${url}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : { backgroundColor: p.avatar_color }
+}
+export const avaText = (p: Face) => (p.avatar_rev ? null : initials(p.display_name))
 
 export const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase()

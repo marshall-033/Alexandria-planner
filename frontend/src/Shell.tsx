@@ -1,18 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
-import { type ReactNode } from 'react'
-import { NavLink } from 'react-router-dom'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { api, type Department, type Me } from './api'
 import { useSetMe, useSolo } from './session'
-import { useBoard, type StickerSummary } from './stickers'
+import { avaStyle, avaText, useBoard, type StickerSummary } from './stickers'
 import Bell from './components/Bell'
 import Wallpaper from './components/Wallpaper'
 import { useFeed } from './notifications'
 import { setSideMode, useSideMode } from './sidebar'
 
-export function Avatar({ name, color, size = 32 }: { name: string; color: string; size?: number }) {
-  const initials = name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase()
-  return <span className="avatar" style={{ background: color, width: size, height: size }} aria-hidden>{initials}</span>
+export function Avatar({ user, size = 32 }: { user: { id: number; display_name: string; avatar_color: string; avatar_rev?: number | null }; size?: number }) {
+  return <span className="avatar" style={{ ...avaStyle(user), width: size, height: size }} aria-hidden>{avaText(user)}</span>
 }
 
 const TelegramIcon = () => (
@@ -45,14 +44,40 @@ const ICONS: Record<string, ReactNode> = {
   profile: <I><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" /></I>,
 }
 
+/** Hover intent for a folded sidebar: opens after a short rest of the pointer (a pass on the way to the browser's
+ *  tabs does not open it), closes a moment after the pointer leaves, and closes at once after a click on a link. */
+function usePeek(enabled: boolean) {
+  const [open, setOpen] = useState(false)
+  const timer = useRef(0)
+  const blocked = useRef(false)  // after a click: stay closed until the pointer leaves and comes back
+  useEffect(() => { if (!enabled) setOpen(false) }, [enabled])
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const later = (v: boolean, ms: number) => {
+    clearTimeout(timer.current)
+    // the notifications list hangs off the sidebar: it stays open while that list is shown
+    const run = () => { if (!v && document.querySelector('.side .feed')) timer.current = window.setTimeout(run, 400); else setOpen(v) }
+    timer.current = window.setTimeout(run, ms)
+  }
+  return {
+    open: enabled && open,
+    bind: enabled ? {
+      onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse' && !blocked.current) later(true, 140) },
+      onPointerLeave: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') { blocked.current = false; later(false, 320) } },
+      onClick: (e: React.MouseEvent) => { if ((e.target as Element).closest('nav a')) { blocked.current = true; clearTimeout(timer.current); setOpen(false) } },
+    } : {},
+  }
+}
+
 export default function Shell({ me, children }: { me: Me; children: ReactNode }) {
   const { t } = useTranslation()
   const setMe = useSetMe()
   const u = me.user
-  const board = useBoard()
+  const stickers = useBoard()
   const solo = useSolo()
   const mode = useSideMode()
   const compact = mode === 'compact'
+  const peek = usePeek(mode !== 'full')
+  const board = useLocation().pathname === '/'  // the board uses the whole width; other pages sit in one centred column
   const unread = useFeed().data?.unread ?? 0  // shown on the edge while the sidebar is hidden
   const sent = useQuery({ queryKey: ['sent'], queryFn: () => api<StickerSummary[]>('stickers/sent') })
   const depts = useQuery({ queryKey: ['departments'], queryFn: () => api<Department[]>('directory/departments'), staleTime: 60_000 })
@@ -63,12 +88,12 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
     setMe(null)
   }
   const link = (to: string, key: string, n?: ReactNode) => (
-    <NavLink to={to} end={to === '/'} title={mode === 'compact' ? t(`nav.${key}`) : undefined}>{ICONS[key]}<span className="lbl">{t(`nav.${key}`)}</span>{n}</NavLink>
+    <NavLink to={to} end={to === '/'} title={mode === 'compact' && !peek.open ? t(`nav.${key}`) : undefined}>{ICONS[key]}<span className="lbl">{t(`nav.${key}`)}</span>{n}</NavLink>
   )
   return (
-    <div className={`shell ${mode === 'full' ? '' : mode}`}>
+    <div className={`shell ${mode === 'full' ? '' : mode} ${peek.open ? 'peek' : ''}`}>
       {u.theme === 'emerald' && <Wallpaper />}
-      <aside className="side">
+      <aside className="side" {...peek.bind}>
         <div className="brand">
           <img src="alexandria-planner-logo.svg" alt="" />
           <div>
@@ -80,7 +105,7 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
           <Bell />
         </div>
         <nav>
-          {link('/', 'board', board.data?.length ? <span className="n">{board.data.length}</span> : null)}
+          {link('/', 'board', stickers.data?.length ? <span className="n">{stickers.data.length}</span> : null)}
           {!solo && link('/sent', 'sent', asks ? <span className="n late" title={t('board.kpi.waitingMe')}>{asks}</span> : null)}
           {link('/archive', 'archive')}
           {!solo && link('/stats', 'stats')}
@@ -88,7 +113,7 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
           {link('/profile', 'profile')}
         </nav>
         <div className="me">
-          <Avatar name={u.display_name} color={u.avatar_color} size={36} />
+          <Avatar user={u} size={36} />
           <div className="who">
             <b>{u.first_name || u.display_name.split(' ')[0]}</b>
             <span>{solo ? t('mode.solo') : dept?.name ?? t(`role.${u.role}`)}</span>
@@ -99,12 +124,13 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
         </div>
         <AuthorLinks />
         {mode === 'auto' && <span className={`side-grip ${unread ? 'dot' : ''}`} aria-hidden />}
+        {mode === 'compact' && unread > 0 && <span className="side-dot" aria-hidden />}
         {mode !== 'auto' && <button type="button" className="side-toggle" onClick={() => setSideMode(compact ? 'full' : 'compact')} aria-pressed={compact}
           aria-label={t(compact ? 'nav.expand' : 'nav.collapse')} title={t(compact ? 'nav.expand' : 'nav.collapse')}>
           <I><path d={compact ? 'M10 7l5 5-5 5' : 'M14 7l-5 5 5 5'} /></I>
         </button>}
       </aside>
-      <main className="main">{children}</main>
+      <main className="main">{board ? children : <div className="col">{children}</div>}</main>
     </div>
   )
 }

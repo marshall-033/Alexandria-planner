@@ -1,7 +1,7 @@
 import { useDraggable } from '@dnd-kit/core'
 import { memo, useCallback, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { initials, looks, shortDate, shortName, type Quadrant, type StickerSummary } from '../stickers'
+import { avaStyle, avaText, looks, shortDate, shortName, type Quadrant, type StickerSummary } from '../stickers'
 import { CheckBadge, RepeatIcon } from './Checklist'
 
 const TONE: Record<Quadrant, string> = { do: 'tone-q1', plan: 'tone-q2', delegate: 'tone-q3', drop: 'tone-q4' }
@@ -63,7 +63,7 @@ export const StickerFace = memo(function StickerFace({ s, where, onOpen, draggin
       {!faded && <CheckBadge done={s.checklist_done} total={s.checklist_total} />}
       {stamp && <Stamp s={s} />}
       <span className="s-foot">
-        <span className="ava" style={{ background: person.avatar_color }} aria-hidden>{initials(person.display_name)}</span>
+        <span className="ava" style={avaStyle(person)} aria-hidden>{avaText(person)}</span>
         <span className="s-from">{from}{s.recipients.length > 1 && where === 'list' ? ` +${s.recipients.length - 1}` : ''}</span>
         {s.deadline && !faded && <span className={s.overdue ? 'due late' : 'due'}>{shortDate(s.deadline, i18n.language)}</span>}
       </span>

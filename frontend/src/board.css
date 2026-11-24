@@ -210,7 +210,6 @@ button.linkish:hover { box-shadow: none; color: var(--ink); }
 .history small { display: block; color: var(--muted); font-size: 12px; }
 
 /* ---------- lists (sent, archive) */
-.page { max-width: 980px; }
 .banner { padding: 12px 16px; border-radius: 14px; background: color-mix(in srgb, var(--q-do) 45%, var(--surface)); font-weight: 600; }
 .slist { list-style: none; margin: 0; padding: 0; display: grid; }
 .slist li + li { border-top: 1px solid var(--line); }
@@ -339,7 +338,7 @@ button.pile-btn:hover .sheets { transform: translateY(-4px); }
 .pile-btn span span { font-size: 13.5px; color: var(--muted); }
 
 /* ---------- Profile */
-.profile { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: start; max-width: 1180px; }
+.profile { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: start; }
 .tagcol { display: flex; flex-direction: column; gap: 16px; }
 .tag { position: relative; margin-top: 24px; padding: 36px 26px 26px; background: var(--paper); border-radius: 3px 3px 6px 4px; box-shadow: var(--lift); transform: rotate(-1.2deg); display: flex; flex-direction: column; gap: 14px; }
 .tag .avatar.big { width: 76px; height: 76px; font-size: 26px; }
@@ -438,7 +437,6 @@ button.switch:hover { box-shadow: none; }
 button.day { width: 44px; min-height: 40px; padding: 0; border: 0; border-radius: 12px; background: var(--btn); box-shadow: inset 0 0 0 1px var(--btnline); color: var(--muted); font-size: 13px; text-transform: capitalize; }
 button.day.on { background: var(--q-plan); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--q-plan) 60%, var(--line)); }
 input.time { width: 110px; }
-.tgadmin { max-width: 720px; }
 .steps-list { margin: 0; padding-left: 22px; display: grid; gap: 8px; line-height: 1.45; }
 input.token { flex: 1 1 320px; font-family: ui-monospace, monospace; font-size: 14px; }
 @media (max-width: 760px) { .digest-more { padding-left: 0; } }
@@ -466,7 +464,7 @@ input.token { flex: 1 1 320px; font-family: ui-monospace, monospace; font-size: 
 }
 
 /* ---------- admin: update channels */
-.channels { display: grid; gap: 16px; max-width: 980px; }
+.channels { display: grid; gap: 16px; }
 .update-wrap { display: grid; gap: 10px; }
 .update-card { background: color-mix(in srgb, var(--q-plan) 20%, var(--surface)); }
 .update-row + .update-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
@@ -541,7 +539,7 @@ button.modecard:hover { box-shadow: inset 0 0 0 2px var(--ink); transform: trans
 .modecard b { font-size: 16px; }
 .modecard small { color: var(--muted); font-size: 13px; line-height: 1.4; }
 .modecard.static { grid-template-columns: 1fr; max-width: 520px; background: color-mix(in srgb, var(--tone) 22%, var(--surface)); }
-.modepanel { display: grid; gap: 22px; max-width: 560px; }
+.modepanel { display: grid; gap: 22px; }
 .modepanel h2 { margin: 0; font-size: 17px; }
 .modepanel p { margin: 0; }
 
@@ -645,3 +643,26 @@ button.focus-item:hover { transform: translateY(-1px); }
 }
 .btn.small-btn { min-height: 34px; padding: 0 12px; font-size: 13px; }
 .btn.danger { color: var(--late); }
+
+/* ---------- profile photo */
+.ava-box { display: flex; align-items: flex-end; gap: 12px; }
+button.ava-edit { position: relative; padding: 0; border: 0; min-height: 0; border-radius: 50%; overflow: hidden; cursor: pointer; color: #fff; font-weight: 600; box-shadow: none; }
+button.ava-edit:hover { box-shadow: none; }
+button.ava-edit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ava-cam { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .45); opacity: 0; transition: opacity .18s; }
+button.ava-edit:hover .ava-cam, button.ava-edit:focus-visible .ava-cam { opacity: 1; }
+button.linkish.ava-remove { min-height: 0; margin-bottom: 4px; }
+.ava-dialog { width: min(420px, 100%); }
+.ava-dialog .row { flex-wrap: nowrap; }
+.ava-dialog h2 { margin: 0; }
+.ava-crop { position: relative; width: 240px; height: 240px; margin: 4px auto; border-radius: 50%; overflow: hidden; cursor: grab; touch-action: none; user-select: none;
+  background: var(--line); box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--line); }
+.ava-crop:active { cursor: grabbing; }
+.ava-crop img { position: absolute; left: 50%; top: 50%; max-width: none; pointer-events: none; }
+.ava-zoom input[type=range] { padding: 0; border: 0; background: none; box-shadow: none; accent-color: var(--accent); }
+
+/* ---------- every page except the board: one column of the same width, centred in the space right of the sidebar */
+.col { width: 100%; max-width: 1180px; margin: 0 auto; }
+.col > h1:first-child { margin: 0 0 22px; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
+.update-status { gap: 8px; padding: 16px 22px; }
+.update-status p { margin: 0; }

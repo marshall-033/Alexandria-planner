@@ -192,7 +192,7 @@ function Users({ me }: { me: User }) {
           <tbody>
             {users.map((u) => (
               <tr key={u.id} style={{ opacity: u.is_active ? 1 : 0.55 }}>
-                <td><div className="row"><Avatar name={u.display_name} color={u.avatar_color} size={28} />{u.display_name}{u.id === me.id && <span className="muted small">({t('admin.you')})</span>}</div></td>
+                <td><div className="row"><Avatar user={u} size={28} />{u.display_name}{u.id === me.id && <span className="muted small">({t('admin.you')})</span>}</div></td>
                 <td>{u.login}</td>
                 <td>{deptName(u.department_id)}</td>
                 <td>{t(`role.${u.role}`)}{u.is_admin && <> · <span className="pill">{t('admin.admin')}</span></>}{!u.is_active && <> · <span className="pill bad">{t('admin.blocked')}</span></>}</td>
@@ -308,7 +308,7 @@ function ModePanel() {
     }
   }
   return (
-    <div className="modepanel">
+    <div className="modepanel card">
       <div className={`modecard static m-${solo ? 'solo' : 'team'}`}>
         <small className="muted">{t('mode.current')}</small>
         <b>{t(`setup.mode.${solo ? 'solo' : 'team'}`)}</b>

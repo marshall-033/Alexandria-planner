@@ -43,6 +43,7 @@ export interface User {
   is_active: boolean
   department_id: number | null
   avatar_color: string
+  avatar_rev?: number | null
   locale: Lang
   timezone: string
   theme: 'system' | 'light' | 'dark' | 'ember' | 'emerald'

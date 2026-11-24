@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { initials, looks, shortDate, useMove, QUADRANTS, type Quadrant, type StickerSummary } from '../stickers'
+import { avaStyle, avaText, looks, shortDate, useMove, QUADRANTS, type Quadrant, type StickerSummary } from '../stickers'
 import { toneOf } from './StickerCard'
 
 /**
@@ -77,7 +77,7 @@ export default function Triage({ inbox, paused, onOpen, onClose }: {
               <article className="paper tr-paper">
                 <span className={`att ${lk.mount}`} aria-hidden />
                 <p className="from">
-                  <span className="ava" style={{ background: s.author.avatar_color }} aria-hidden>{initials(s.author.display_name)}</span>
+                  <span className="ava" style={avaStyle(s.author)} aria-hidden>{avaText(s.author)}</span>
                   <span>{s.author.display_name}<small>№{s.id} · {shortDate(s.created_at.slice(0, 10), i18n.language)}</small></span>
                 </p>
                 <h2>{s.title}</h2>

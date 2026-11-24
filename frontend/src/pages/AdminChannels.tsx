@@ -4,14 +4,14 @@ import { useTranslation } from 'react-i18next'
 import { api } from '../api'
 import AdminUpdateNotice from '../components/AdminUpdateNotice'
 import { errorText } from '../session'
-import { initials } from '../stickers'
+import { avaStyle, avaText } from '../stickers'
 
 type Ch = 'stable' | 'beta'
 interface Overview {
   this: { channel: Ch; version: string }
   beta: { configured: boolean; reachable: boolean; version: string | null }
   departments: { id: number; name: string; channel: Ch | null }[]
-  users: { id: number; display_name: string; avatar_color: string; department_id: number | null; channel: Ch | null; effective: Ch }[]
+  users: { id: number; display_name: string; avatar_color: string; avatar_rev?: number | null; department_id: number | null; channel: Ch | null; effective: Ch }[]
   on_beta: number
 }
 
@@ -79,7 +79,7 @@ export default function AdminChannels() {
         <ul className="chlist">
           {d.users.map((u) => (
             <li key={u.id}>
-              <span className="nm"><span className="ava" style={{ background: u.avatar_color }} aria-hidden>{initials(u.display_name)}</span>{u.display_name}
+              <span className="nm"><span className="ava" style={avaStyle(u)} aria-hidden>{avaText(u)}</span>{u.display_name}
                 {u.effective === 'beta' && <span className="beta-badge">beta</span>}</span>
               <Seg<Ch | null> value={u.channel} label={u.display_name} options={[[null, t('ch.inherit')], ['stable', 'stable'], ['beta', 'beta']]}
                 onPick={(v) => run(() => api(`admin/channels/users/${u.id}`, { method: 'PUT', body: { channel: v } }))} />

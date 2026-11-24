@@ -868,5 +868,16 @@
     "empty": "V „Naléhavé a důležité“ nic není.",
     "hint": "25 minut práce, 5 minut odpočinku. Časovač běží, i když kartu zavřete. Esc ukončí.",
     "startBreak": "Spustit 5minutovou přestávku"
+  },
+  "avatar": {
+    "change": "Změnit fotku",
+    "remove": "Odebrat fotku",
+    "title": "Profilová fotka",
+    "zoom": "Přiblížení",
+    "hint": "Přetažením fotky vyberte výřez. Kolečko myši také přibližuje.",
+    "other": "Jiná fotka",
+    "too_big": "Soubor je příliš velký.",
+    "bad_type": "Tohle nevypadá jako fotka. Hodí se JPG, PNG a WebP.",
+    "none": "Žádná fotka."
   }
 }

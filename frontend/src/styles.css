@@ -58,6 +58,7 @@
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
+html { scrollbar-gutter: stable; }
 body {
   margin: 0;
   font: 15px/1.5 var(--font);
@@ -170,48 +171,63 @@ button.iconbtn:hover { color: var(--ink); }
 .pill.bad { color: var(--late); }
 .pill.good { color: var(--ok); }
 
-.modal-back { position: fixed; inset: 0; background: rgba(10, 12, 16, 0.35); display: grid; place-items: center; padding: 16px; z-index: 10; }
+.modal-back { position: fixed; inset: 0; background: rgba(10, 12, 16, 0.35); display: grid; place-items: center; padding: 16px; z-index: 50; }
 .modal { width: min(480px, 100%); max-height: calc(100vh - 32px); overflow: auto; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-/* ---------- compact sidebar: icons only, toggled by the round button on the sidebar edge (desktop only) */
+/* ---------- folded sidebar (desktop only). Two ways, chosen in Profile:
+   compact: a 76px strip of icons that widens over the page while the pointer rests on it;
+   auto:    hidden at the left edge, slides out over the page.
+   The rows keep their full-width layout and are clipped by the moving edge, so nothing jumps while it opens.
+   Shell.tsx adds .peek (hover intent with small delays); keyboard focus opens it too. */
 .shell { transition: grid-template-columns .28s cubic-bezier(.2, .8, .2, 1); }
 button.side-toggle { position: absolute; top: 76px; right: -14px; z-index: 31; width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%;
   background: var(--raised); color: var(--muted); box-shadow: var(--soft), inset 0 0 0 1px var(--line); border: 0; opacity: 0; transition: opacity .2s, color .2s; }
 .side:hover button.side-toggle, button.side-toggle:focus-visible, .shell.compact button.side-toggle { opacity: 1; }
 button.side-toggle:hover { color: var(--ink); }
 button.side-toggle svg { width: 16px; height: 16px; }
-.shell.compact { grid-template-columns: 76px 1fr; }
-.shell.compact .side { padding: 20px 12px; align-items: center; }
-.shell.compact .side .brand { flex-direction: column; padding: 0 0 16px; gap: 10px; }
-.shell.compact .side .brand > div:not(.bellbox), .shell.compact .side .brand .spacer, .shell.compact .beta-badge { display: none; }
-.shell.compact .side nav { width: 100%; }
-.shell.compact .side nav a { position: relative; justify-content: center; padding: 0; }
-.shell.compact .side nav .lbl { display: none; }
-.shell.compact .side nav .n { position: absolute; top: 3px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; margin: 0; border-radius: 9px; display: grid; place-items: center;
-  font-size: 10.5px; background: var(--ink); color: var(--bg); }
-.shell.compact .side nav .n.late { background: var(--late); color: #fff; }
-.shell.compact .side .me { flex-direction: column; padding: 14px 0 0; width: 100%; }
-.shell.compact .side .me .who, .shell.compact .side .author { display: none; }
+.side-grip, .side-dot { display: none; }
 
-/* ---------- auto-hiding sidebar: parked at the left edge, slides out over the page on hover or keyboard focus */
-.shell.auto { grid-template-columns: minmax(0, 1fr); }
-.shell.auto .main { padding-left: 46px; }
-.shell.auto .side { position: fixed; left: 0; top: 0; width: 248px; box-sizing: border-box; transform: translateX(calc(-100% + 14px));
-  transition: transform .3s cubic-bezier(.2, .8, .2, 1) .35s, box-shadow .3s .35s; }
-.shell.auto .side:hover, .shell.auto .side:focus-within { transform: none; transition-delay: .08s; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .35); }
-.shell.auto .side > :not(.side-grip) { opacity: 0; transition: opacity .2s .3s; }
-.shell.auto .side:hover > *, .shell.auto .side:focus-within > * { opacity: 1; transition-delay: .1s; }
-.side-grip { position: absolute; top: 50%; right: 4px; width: 5px; height: 56px; margin-top: -28px; border-radius: 3px; background: var(--line); transition: background .2s; }
-.shell.auto .side:hover .side-grip, .shell.auto .side:focus-within .side-grip { opacity: 0; }
-.side-grip.dot::after { content: ''; position: absolute; left: -2px; top: -14px; width: 9px; height: 9px; border-radius: 50%; background: var(--late); }
+@media (min-width: 861px) {
+  .shell.compact { grid-template-columns: 76px minmax(0, 1fr); }
+  .shell.compact .side { width: 76px; transition: width .3s cubic-bezier(.22, .9, .24, 1), box-shadow .3s; }
+  .shell.compact .side .brand > div, .shell.compact .side nav a, .shell.compact .side .me, .shell.compact .side .author { overflow: hidden; white-space: nowrap; }
+  .shell.compact .side .brand { padding: 0 4px 16px; }
+  .shell.compact .side .brand > div { min-width: 0; }
+  .shell.compact:not(.peek) .side:not(:has(:focus-visible)) .brand .bellbox { visibility: hidden; transition: visibility 0s .14s; }
+  .shell.compact .side nav a { position: relative; padding: 0 15px; }
+  .shell.compact .side :is(nav a, .brand, .me) > :is(svg, img, .avatar) { flex: none; }
+  .shell.compact .side nav .n { position: absolute; top: 4px; left: 27px; min-width: 18px; height: 18px; padding: 0 5px; margin: 0; border-radius: 9px; display: grid; place-items: center;
+    font-size: 10.5px; background: var(--ink); color: var(--bg); }
+  .shell.compact .side nav .n.late { background: var(--late); color: #fff; }
+  .shell.compact .side .me { padding: 14px 6px 0; }
+
+  .shell.auto { grid-template-columns: minmax(0, 1fr); }
+  .shell.auto .main { padding-left: 46px; }
+  .shell.auto .side { position: fixed; left: 0; top: 0; width: 248px; transform: translateX(-234px);
+    transition: transform .34s cubic-bezier(.22, .9, .24, 1), box-shadow .34s; }
+  .shell.auto.peek .side, .shell.auto .side:has(:focus-visible) { transform: none; }
+
+  .shell.peek .side, .shell.compact .side:has(:focus-visible), .shell.auto .side:has(:focus-visible) { box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .35); }
+  .shell.compact.peek .side, .shell.compact .side:has(:focus-visible) { width: 248px; }
+
+  /* what is not an icon fades: out quickly when folding, in a little after the edge starts moving */
+  .shell.compact .side :is(.lbl, .brand > div, .brand .bellbox, .beta-badge, .me .who, .me .iconbtn, .author),
+  .shell.auto .side > :not(.side-grip) { opacity: 0; transition: opacity .14s; }
+  .shell.peek .side :is(.lbl, .brand > div, .brand .bellbox, .beta-badge, .me .who, .me .iconbtn, .author),
+  .shell.compact .side:has(:focus-visible) :is(.lbl, .brand > div, .brand .bellbox, .beta-badge, .me .who, .me .iconbtn, .author),
+  .shell.auto.peek .side > *, .shell.auto .side:has(:focus-visible) > * { opacity: 1; transition: opacity .22s .1s; }
+
+  .shell.auto .side-grip { display: block; position: absolute; top: 50%; right: 4px; width: 5px; height: 56px; margin-top: -28px; border-radius: 3px; background: var(--line); transition: opacity .2s; }
+  .shell.auto.peek .side-grip, .shell.auto .side:has(:focus-visible) .side-grip { opacity: 0; }
+  .side-grip.dot::after { content: ''; position: absolute; left: -2px; top: -14px; width: 9px; height: 9px; border-radius: 50%; background: var(--late); }
+  .shell.compact .side-dot { display: block; position: absolute; left: 54px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: var(--late);
+    box-shadow: 0 0 0 2px var(--surface); transition: opacity .14s; }
+  .shell.compact.peek .side-dot, .shell.compact .side:has(:focus-visible) .side-dot { opacity: 0; }
+}
 
 @media (max-width: 860px) {
   .shell, .shell.compact, .shell.auto { grid-template-columns: minmax(0, 1fr); }
-  .shell.auto .side { position: static; width: auto; transform: none; box-shadow: none; }
-  .shell.auto .side > * { opacity: 1; }
-  .shell.auto .main { padding-left: 16px; }
-  .side-grip { display: none; }
   button.side-toggle { display: none; }
   .side { min-width: 0; }
   .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 16px; border-right: none; border-bottom: 1px solid var(--line); }

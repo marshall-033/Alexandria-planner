@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { api } from '../api'
 import { errorText } from '../session'
 import {
-  QUADRANTS, addDays, dateTime, initials, looks, shortDate, uploadFile, useAction, useDirectory, useInvalidateStickers,
+  QUADRANTS, addDays, dateTime, avaStyle, avaText, looks, shortDate, uploadFile, useAction, useDirectory, useInvalidateStickers,
   useMove, useSticker, ruleText, type Attachment, type Outcome, type StickerDetail, type Status,
 } from '../stickers'
 import { toneOf } from './StickerCard'
@@ -296,7 +296,7 @@ export default function StickerSheet({ id, onClose }: { id: number; onClose: () 
               <>
                 <h2>{s.title}</h2>
                 <div className="from">
-                  <span className="ava lg" style={{ background: s.author.avatar_color }}>{initials(s.author.display_name)}</span>
+                  <span className="ava lg" style={avaStyle(s.author)}>{avaText(s.author)}</span>
                   <span>
                     <b>{s.author.display_name}</b>
                     <small>
@@ -315,7 +315,7 @@ export default function StickerSheet({ id, onClose }: { id: number; onClose: () 
           <div className="thread">
             {s.thread.map((c) => (
               <div key={c.id} className={`msg k-${c.kind}`}>
-                <span className="ava" style={{ background: c.author.avatar_color }}>{initials(c.author.display_name)}</span>
+                <span className="ava" style={avaStyle(c.author)}>{avaText(c.author)}</span>
                 <div className="bubble">
                   <small>{c.author.display_name} · {dateTime(c.created_at, lang)}{c.kind !== 'comment' && <> · <b>{t(`commentKind.${c.kind}`)}</b></>}</small>
                   <p>{c.body}</p>

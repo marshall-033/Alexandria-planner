@@ -15,6 +15,7 @@ class UserBrief(ORM):
     id: int
     display_name: str
     avatar_color: str
+    avatar_rev: int | None = None
     role: Role
     department_id: int | None
     away_now_until: date | None = None  # set only while the person is away
@@ -39,6 +40,7 @@ class UserOut(ORM):
     is_active: bool
     department_id: int | None
     avatar_color: str
+    avatar_rev: int | None = None
     locale: str
     timezone: str
     theme: str
