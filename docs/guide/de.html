@@ -36,18 +36,19 @@
     <li><a href="#users"><i>16</i>Personen und Teams</a></li>
     <li><a href="#telegram"><i>17</i>Telegram-Bot</a></li>
     <li><a href="#updates"><i>18</i>Updates</a></li>
+    <li><a href="#self-update"><i>19</i>Update mit einem Klick</a></li>
   </ol>
   <h4>Mehr</h4>
   <ol>
-    <li><a href="#faq"><i>19</i>Häufige Fragen</a></li>
-    <li><a href="#author"><i>20</i>Autor</a></li>
+    <li><a href="#faq"><i>20</i>Häufige Fragen</a></li>
+    <li><a href="#author"><i>21</i>Autor</a></li>
   </ol>
 </nav>
 
 <main id="top">
   <header class="cover">
     {{langs}}
-    <span class="kicker">Benutzerhandbuch · Version 0.2</span>
+    <span class="kicker">Benutzerhandbuch · Version 0.3</span>
     <h1>Alexandria Planer</h1>
     <p class="big">Fragen an die Führungskraft ohne Papierzettel auf dem Schreibtisch. Mitarbeiter schreiben einen Sticker, die Führungskraft sortiert ihn in der Eisenhower-Matrix und antwortet, der Autor sieht die Entscheidung.</p>
     <div class="who">
@@ -134,6 +135,13 @@
         <li><b>Frist und Dateien</b><span>Brauchen Sie die Antwort bis zu einem Datum, setzen Sie eine Frist: Zwei Tage vorher wird der Sticker von selbst dringend. Dateien bis 25 MB.</span></li>
       </ol>
     </div>
+    <h3 style="margin-top:30px">Checkliste, Wiederholung, Frist in Worten und Vorlagen</h3>
+    <div class="cols even">
+      <figure class="shot"><div class="frame"><img src="img/60-compose-checklist.webp" alt="Neuer Sticker mit Checkliste" loading="lazy" width="1440" height="900" /></div><figcaption>Checklistenpunkte direkt im Formular.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/62-compose-repeat.webp" alt="Sticker, der an Wochentagen wiederholt wird" loading="lazy" width="1440" height="900" /></div><figcaption>Wiederholung montags und donnerstags, das Formular ist als Vorlage gespeichert.</figcaption></figure>
+    </div>
+    <ol class="steps" style="margin-top:22px"><li><b>Checkliste</b><span>Besteht die Aufgabe aus Schritten, tragen Sie sie unter „Checkliste“ ein und klicken Sie „Hinzufügen“. Bis zu 50 Punkte, die Reihenfolge lässt sich ändern.</span></li><li><b>Frist in Worten</b><span>Schreiben Sie „tomorrow“, „on Dec 5“ (Englisch) oder russische Ausdrücke wie „завтра“ in den Titel, und die Frist wird automatisch gesetzt. Unter dem Titel erscheint ein Hinweis mit dem Datum; stimmt er nicht, verwerfen Sie ihn. Erkannt werden Englisch und Russisch.</span></li><li><b>Wiederholen</b><span>„Jeden Tag“, „An Wochentagen“ oder „Jeden Monat“, auch „alle 2 Wochen“ usw. Der neue Sticker erscheint am Morgen des jeweiligen Tages. Solange der vorige offen ist, kommt kein zweiter hinzu, und verpasste Tage werden nicht zu einem Stapel.</span></li><li><b>Vorlagen</b><span>Unten im Formular „Als Vorlage speichern“. Beim nächsten Mal füllt „Aus Vorlage…“ das Formular mit einem Klick. Eine Vorlage mit gleichem Namen wird ersetzt.</span></li></ol>
+    <div class="note tip">{{icon:i11}}<span>Tasten: <b>N</b> öffnet von jeder Seite einen neuen Sticker, <b>/</b> springt in die Suche, <b>F</b> schaltet den Fokus ein. Sie funktionieren auch im russischen Tastaturlayout.</span></div>
   </section>
 
   <!-- 06 -->
@@ -172,11 +180,16 @@
       <li><b>Eingang</b><span>Neue, noch nicht sortierte Sticker. Ziehen Sie einen Sticker mit der Maus (auf dem Smartphone mit dem Finger) in einen Quadranten oder klicken Sie ihn an, um ihn zu öffnen.</span></li>
       <li><b>Quadranten</b><span>Sortierte Sticker. Sie lassen sich jederzeit zwischen Quadranten verschieben. Ein rotes Datum bedeutet: Frist abgelaufen.</span></li>
     </ol>
-    <div class="note tip">{{icon:i11}}<span>Es gibt ein dunkles Design: „Profil → Darstellung“. Standardmäßig folgt das Programm der Systemeinstellung.</span></div>
+    <div class="note tip">{{icon:i11}}<span>Das Aussehen ändern Sie unter „Profil → Darstellung“: Hell, Dunkel, Koralle und Smaragd. Standardmäßig folgt das Programm der Systemeinstellung. Mehr unter <a href="#profile">„Profil“</a>.</span></div>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/11-board-dark.webp" alt="Board im dunklen Design" loading="lazy" width="1440" height="900" /></div><figcaption>Dasselbe Board im dunklen Design.</figcaption></figure>
     <h3 style="margin-top:30px">Einzeln sortieren</h3>
     <p>Wenn der Eingang voll ist, drücken Sie „Einzeln sortieren“. Die Sticker öffnen sich einzeln: Tasten <b>1–4</b> legen den Sticker in einen Quadranten, <b>Enter</b> öffnet die Karte, <b>→</b> überspringt, <b>←</b> geht zurück, <b>Esc</b> schließt. Der vom Autor vorgeschlagene Quadrant ist hervorgehoben.</p>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/17-triage.webp" alt="Eingang einzeln sortieren" loading="lazy" width="1440" height="900" /></div><figcaption>Sortiermodus: ein großer Sticker und vier Quadranten.</figcaption></figure>
+    <h3 style="margin-top:30px">Fokus</h3>
+    <p>Die Schaltfläche „Fokus“ im Kopf des Quadranten „Dringend und wichtig“ (oder die Taste <b>F</b>) blendet alles außer dringenden und wichtigen Stickern aus und startet einen Timer: 25 Minuten Arbeit, 5 Minuten Pause. Der Timer behält die Zeit, auch wenn Sie die Seite neu laden oder den Tab schließen. Verlassen mit „Beenden“ oder <b>Esc</b>.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/64-focus.webp" alt="Fokus-Modus" loading="lazy" width="1440" height="900" /></div><figcaption>Timer und nur dringende und wichtige Sticker.</figcaption></figure>
+    <h3 style="margin-top:30px">Tage ohne Rückstand</h3>
+    <p>Unter der Begrüßung auf der Tafel steht ein Zähler: wie viele Arbeitstage in Folge der Eingang sortiert und nichts überfällig war. Freie Tage unterbrechen die Serie nicht. Fahren Sie mit der Maus darüber, um zu sehen, ob der heutige Tag schon zählt und wie Ihr Rekord ist.</p>
   </section>
 
   <!-- 08 -->
@@ -195,6 +208,9 @@
       <li><b>Aktionen</b><span>Welche Schaltflächen erscheinen, hängt vom Zustand des Stickers und Ihrer Rolle ab. Mehr dazu im nächsten Abschnitt.</span></li>
     </ol>
     <p>Unten rechts das „Änderungsprotokoll“: wer wann was am Sticker geändert hat.</p>
+    <h3 style="margin-top:30px">Checkliste in der Karte</h3>
+    <p>Haken Sie Punkte ab: Der Fortschritt erscheint als Balken in der Karte und als „2/3“ auf dem kleinen Sticker auf der Tafel. Abhaken können der Autor und alle, die den Sticker bearbeiten. Punkte lassen sich hinzufügen, verschieben und entfernen; jeder Haken landet im Änderungsprotokoll.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/61-sheet-checklist.webp" alt="Checkliste in der Stickerkarte" loading="lazy" width="1440" height="900" /></div><figcaption>Zwei von drei Punkten erledigt.</figcaption></figure>
   </section>
 
   <!-- 09 -->
@@ -280,7 +296,7 @@
     <p class="lead">Persönliche Einstellungen. Alles wird sofort gespeichert, eine „Speichern“-Schaltfläche gibt es nicht.</p>
     <figure class="shot"><div class="frame"><img src="img/22-profile.webp" alt="Profil" loading="lazy" width="1440" height="1010" /></div><figcaption>Links eine Karte mit Name und Rolle, rechts die Einstellungen.</figcaption></figure>
     <table style="margin-top:22px">
-      <tr><td>Darstellung</td><td>Hell, dunkel oder wie im System. Sprache der Oberfläche: eine von sieben.</td></tr>
+      <tr><td>Darstellung</td><td>Design: Wie im System, Hell, Dunkel, Koralle oder Smaragd. Sprache der Oberfläche: eine von sieben.</td></tr>
       <tr><td>Zeit</td><td>Zeitzone. Danach richten sich Fristen und Zusammenfassungen.</td></tr>
       <tr><td>Benachrichtigungen</td><td>Browser auf diesem Gerät und Telegram.</td></tr>
       <tr><td>Zusammenfassungen</td><td>Morgenübersicht (Uhrzeit und Tage) und Tagesbilanz.</td></tr>
@@ -291,6 +307,17 @@
     <h3>Kalender</h3>
     <p>„Kalender → Einschalten“ erzeugt einen persönlichen Link mit den Fristen Ihrer Sticker. Fügen Sie ihn in Google Kalender („Weitere Kalender → Per URL“), auf dem iPhone („Einstellungen → Kalender → Accounts → Kalenderabo hinzufügen“) oder in Outlook hinzu. Sichtbar sind nur Titel. Ist der Link in falsche Hände geraten, drücken Sie „Neuen Link erzeugen“: der alte funktioniert dann nicht mehr.</p>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/23-profile-away.webp" alt="Abwesenheit und Kalender im Profil" loading="lazy" width="1440" height="900" /></div><figcaption>Abwesenheit mit Vertretung und Kalender-Link.</figcaption></figure>
+    <h3 style="margin-top:30px">Designs</h3>
+    <p>Smaragd: Dunkelgrün und Gold über einem echten Foto aus dem Kaukasus. Das Foto wechselt täglich um 5:00 Uhr, Urheber und Lizenz stehen in der Ecke. Koralle: dunkle, durchscheinende Karten mit Korallenakzenten. Jeder wählt sein Design selbst, für andere ändert sich nichts.</p>
+    <div class="cols even" style="margin-top:22px">
+      <figure class="shot"><div class="frame"><img src="img/65-theme-emerald.webp" alt="Design Smaragd" loading="lazy" width="1440" height="900" /></div><figcaption>Smaragd: das Foto des Tages hinter der Tafel.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/66-theme-ember.webp" alt="Design Koralle" loading="lazy" width="1440" height="900" /></div><figcaption>Koralle.</figcaption></figure>
+    </div>
+    <p style="margin-top:22px">Die Seitenleiste lässt sich mit dem runden Knopf an ihrem Rand auf Symbole einklappen, so hat die Tafel mehr Platz. Die Wahl wird auf jedem Gerät gespeichert.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/67-compact.webp" alt="Eingeklappte Seitenleiste" loading="lazy" width="1440" height="900" /></div><figcaption>Seitenleiste auf Symbole eingeklappt.</figcaption></figure>
+    <h3 style="margin-top:30px">Wiederholungen und Vorlagen</h3>
+    <p>Im Profil gibt es die Bereiche „Wiederkehrende Sticker“ und „Vorlagen“. Eine Wiederholung lässt sich pausieren oder löschen; bereits erstellte Sticker bleiben. Verlässt der Empfänger das Unternehmen, stoppt die Wiederholung von selbst und zeigt den Grund.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/63-profile-repeats.webp" alt="Wiederholungen und Vorlagen im Profil" loading="lazy" width="1440" height="900" /></div><figcaption>Eine Wochenplan-Wiederholung und eine Vorlage.</figcaption></figure>
   </section>
 
   <!-- 14 -->
@@ -375,8 +402,26 @@
   </section>
 
   <!-- 19 -->
-  <section class="slide" id="faq">
+  <section class="slide" id="self-update">
     <span class="num">19</span>
+    <h2>Update mit einem Klick</h2>
+    <p class="lead">Der Planer erkennt neue Versionen selbst und installiert sie per Schaltfläche, ganz ohne Kommandozeile.</p>
+    <div class="cols">
+      <figure class="shot"><div class="frame"><img src="img/36-update-available.webp" alt="Neue Version verfügbar" loading="lazy" width="1440" height="900" /></div><figcaption>Hinweis auf eine neue Version unter „Verwaltung → Updates“.</figcaption></figure>
+      <ol class="steps">
+        <li><b>Hinweis</b><span>Alle 6 Stunden prüft der Planer die Releases auf GitHub. Über jede neue Version werden Administratoren genau einmal informiert: im Browser, per Push und in Telegram.</span></li>
+        <li><b>Was ist neu</b><span>Der Link „Release Notes“ öffnet die Beschreibung der Version. Die Schaltfläche „Jetzt prüfen“ startet die Prüfung sofort.</span></li>
+        <li><b>Aktualisieren</b><span>Klicken Sie auf „Jetzt aktualisieren“ und bestätigen Sie. Der Planer startet für etwa eine Minute neu, die Seite wartet auf die neue Version und bietet danach ein Neuladen an.</span></li>
+        <li><b>Daten bleiben erhalten</b><span>Vor Änderungen an der Datenbank erstellt das Programm automatisch eine Sicherung. Sticker, Personen und Einstellungen bleiben erhalten.</span></li>
+      </ol>
+    </div>
+    <figure class="shot"><div class="frame"><img src="img/37-update-confirm.webp" alt="Bestätigung der Aktualisierung" loading="lazy" width="1440" height="900" /></div><figcaption>Vor dem Start fragt der Planer noch einmal nach: Während des Neustarts ist er etwa eine Minute nicht verfügbar.</figcaption></figure>
+    <div class="note">{{icon:i15}}<span>Die Schaltfläche bedient ein kleiner separater Container <span class="chip">updater</span> aus <span class="chip">compose.yaml</span>. Nur er hat Zugriff auf Docker und kann genau eines: ein neues Image laden und den Planer neu starten. Wenn Sie die Schaltfläche nicht brauchen, entfernen Sie diesen Dienst, dann bleiben nur die Hinweise. Mit <span class="chip">PLANNER_UPDATE_CHECK=false</span> schalten Sie die Versionsprüfung komplett aus.</span></div>
+  </section>
+
+  <!-- 20 -->
+  <section class="slide" id="faq">
+    <span class="num">20</span>
     <h2>Häufige Fragen</h2>
     <p class="lead">&nbsp;</p>
     <details class="faq"><summary>Mein Sticker ging an die falsche Person. Was tun?</summary><p>Solange er nicht sortiert ist, öffnen Sie ihn unter „Gesendet“ und drücken Sie „Zurückziehen“, dann erstellen Sie einen neuen mit dem richtigen Empfänger. Ist er schon in Arbeit, schreiben Sie dem Empfänger einen Kommentar in der Karte.</p></details>
@@ -386,6 +431,7 @@
     <details class="faq"><summary>Ich wurde nach falschen Passwörtern gesperrt.</summary><p>Warten Sie 15 Minuten oder bitten Sie den Administrator, ein neues Passwort zu setzen.</p></details>
     <details class="faq"><summary>Ein Mitarbeiter hat das Unternehmen verlassen. Löschen?</summary><p>Nicht nötig: Deaktivieren Sie ihn unter „Benutzer → Bearbeiten → Aktiv“. Er kann sich nicht mehr anmelden, Sticker-Verlauf und Statistik bleiben erhalten.</p></details>
     <details class="faq"><summary>Welche Sprachen spricht das Programm?</summary><p>Russisch, Englisch, Deutsch, Tschechisch, Belarussisch, Kasachisch und Georgisch. Die Sprache wird unter „Profil → Darstellung“ umgestellt, jeder wählt selbst. Benachrichtigungen, Telegram-Bot und Excel-Bericht kommen in der gewählten Sprache.</p></details>
+    <details class="faq"><summary>Eine Wiederholung erstellt keine Sticker mehr.</summary><p>Öffnen Sie „Profil → Wiederkehrende Sticker“: Dort sehen Sie, ob die Wiederholung pausiert oder gestoppt ist und warum. Ein neuer Sticker erscheint nicht, solange der vorige derselben Serie offen ist.</p></details>
   </section>
 
   <section class="author" id="author">

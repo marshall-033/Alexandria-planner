@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api, type Department, type User } from '../api'
+import { weekdays } from '../dates'
 import { findDate, stripDate } from '../quickdate'
 import { errorText, useSolo } from '../session'
 import {
@@ -24,9 +25,8 @@ function daysUntil(iso: string) {
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86_400_000)
 }
 
-function weekdayName(iso: string, lang: string) {
-  return new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(new Date(Date.UTC(2024, 0, Number(iso))))
-}
+// ISO weekday 1..7 (Monday first); own names for be/ka/kk, which Chrome's ICU lacks
+const weekdayName = (iso: string, lang: string) => weekdays(lang)[Number(iso) - 1]
 
 export default function Compose({ user, onClose, onCreated }: { user: User; onClose: () => void; onCreated: (id: number | null) => void }) {
   const { t, i18n } = useTranslation()

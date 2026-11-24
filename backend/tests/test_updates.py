@@ -56,7 +56,7 @@ async def _seed_available_update(client, monkeypatch):  # noqa: F811
     monkeypatch.setattr(updates, "MANUAL_COOLDOWN_SECONDS", 0)
 
     async def fake_fetch(_repo):
-        return [_rel("0.3.0"), _rel("0.3.0-beta.1", prerelease=True)]
+        return [_rel("9.9.0"), _rel("9.9.0-beta.1", prerelease=True)]
 
     monkeypatch.setattr(updates, "fetch_releases", fake_fetch)
     r = await client.post("/api/admin/updates/check")
@@ -134,7 +134,7 @@ async def test_apply_update_writes_request(client, admin, monkeypatch, updater_d
     req = json.loads((updater_dir / "request.json").read_text())
     UUID(req["id"])
     assert req["target"] == "stable"
-    assert req["version"] == "0.3.0"
+    assert req["version"] == "9.9.0"
     assert req["requested_by"] == me
     assert isinstance(req["requested_at"], str) and req["requested_at"]
 
@@ -202,7 +202,7 @@ async def test_notification_once_per_version(client, admin, monkeypatch):  # noq
     monkeypatch.setattr(updates, "MANUAL_COOLDOWN_SECONDS", 0)
 
     async def fake_fetch(_repo):
-        return [_rel("0.3.0"), _rel("0.3.0-beta.1", prerelease=True)]
+        return [_rel("9.9.0"), _rel("9.9.0-beta.1", prerelease=True)]
 
     monkeypatch.setattr(updates, "fetch_releases", fake_fetch)
     assert (await client.post("/api/admin/updates/check")).status_code == 200

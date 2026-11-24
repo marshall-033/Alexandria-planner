@@ -69,6 +69,59 @@ with sync_playwright() as p:
         pg.locator("#p-away").scroll_into_view_if_needed(); pg.evaluate("window.scrollBy(0, -40)"); shot(pg, "23-profile-away")
         for path, n in [("/admin", "30-admin-users"), ("/admin/departments", "31-admin-departments"), ("/admin/logins", "32-admin-logins"), ("/admin/telegram", "33-admin-telegram"), ("/admin/updates", "34-admin-updates"), ("/admin/mode", "35-admin-mode")]:
             go(pg, path); shot(pg, n)
+        # one-click update: the throwaway instance has no newer release, so the updates API is faked for these shots
+        fake = {"enabled": True, "current": "0.3.0", "checked_at": NOW.isoformat() + "Z", "beta_update": None,
+                "stable_update": {"version": "0.3.1", "url": "https://github.com/marshall-033/Alexandria-planner/releases", "published_at": NOW.isoformat() + "Z"},
+                "updater": {"available": True, "state": "idle", "message": "", "finished_at": None, "version": None, "request_exists": False}}
+        import json as _json
+        pg.route("**/api/admin/updates", lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(fake)))
+        go(pg, "/admin/updates"); shot(pg, "36-update-available")
+        pg.get_by_role("button", name=ui("ch.updateNow"), exact=True).first.click(); shot(pg, "37-update-confirm")
+        pg.unroute("**/api/admin/updates")
+        ctx.close()
+    if not only or "extras" in only:
+        # checklist, repeat, template, focus, streak, themes (0.3)
+        ctx, pg = new(b); login(pg, "boss")
+        pg.evaluate("localStorage.removeItem('planner.focus')")
+        pg.click("button.create"); pg.wait_for_selector(".sheet.narrow")
+        pg.select_option("#c-to", "me"); pg.fill("#c-title", C["xt"])
+        for x in C["xs"]:
+            pg.fill("#c-step", x); pg.keyboard.press("Enter")
+        pg.get_by_role("button", name=ui("compose.urgent"), exact=True).last.click()
+        pg.get_by_role("button", name=ui("compose.important"), exact=True).last.click()
+        pg.fill("#c-deadline", (NOW + dt.timedelta(days=3)).date().isoformat())
+        shot(pg, "60-compose-checklist")
+        pg.click("button[type=submit]"); pg.wait_for_selector(".sheet .check")
+        pg.locator(".check li input").nth(0).check(); pg.wait_for_timeout(400); pg.locator(".check li input").nth(1).check(); pg.wait_for_timeout(500)
+        shot(pg, "61-sheet-checklist")
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+        pg.click("button.create"); pg.wait_for_selector(".sheet.narrow")
+        pg.select_option("#c-to", "me"); pg.fill("#c-title", C["rt"])
+        for x in C["rs"]:
+            pg.fill("#c-step", x); pg.keyboard.press("Enter")
+        pg.select_option("#c-repeat", "weekly")
+        days = pg.locator(".toggles.days .tgl")
+        for i in range(7):
+            on = days.nth(i).get_attribute("aria-pressed") == "true"
+            if on != (i in (0, 3)):
+                days.nth(i).click()
+        pg.once("dialog", lambda d: d.accept(C["tpl"]))
+        pg.get_by_role("button", name=ui("template.save"), exact=True).click(); pg.wait_for_selector(".notice")
+        pg.locator(".sheet .panel").evaluate("e => e.scrollTop = e.scrollHeight")
+        shot(pg, "62-compose-repeat")
+        pg.click("button[type=submit]"); pg.wait_for_timeout(900)
+        pg.set_viewport_size({"width": 1440, "height": 900}); go(pg, "/profile")
+        pg.locator("#p-repeat").scroll_into_view_if_needed(); pg.evaluate("window.scrollBy(0, -40)"); shot(pg, "63-profile-repeats")
+        go(pg, "/"); pg.locator(".p-q1 button.focus-btn").click(); pg.wait_for_selector(".focus")
+        pg.get_by_role("button", name=ui("focus.start"), exact=True).click(); pg.clock.run_for(7 * 60_000 + 12_000); pg.wait_for_timeout(700)
+        shot(pg, "64-focus")
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        for th, n in (("emerald", "65-theme-emerald"), ("ember", "66-theme-ember")):
+            pg.evaluate("t => fetch('api/profile',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme:t})})", th)
+            go(pg, "/"); pg.wait_for_timeout(2800); shot(pg, n)
+        pg.evaluate("localStorage.setItem('planner.sidebar','compact')"); go(pg, "/"); pg.wait_for_timeout(2800); shot(pg, "67-compact")
+        pg.evaluate("localStorage.removeItem('planner.sidebar'); localStorage.removeItem('planner.focus')")
+        pg.evaluate("fetch('api/profile',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme:'light'})})")
         ctx.close()
     if not only or "dark" in only:
         ctx, pg = new(b, "dark"); login(pg, "boss"); shot(pg, "11-board-dark"); ctx.close()

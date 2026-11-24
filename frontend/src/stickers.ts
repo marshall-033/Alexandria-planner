@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, ApiError, type Role } from './api'
+import { weekdays } from './dates'
 
 export type Quadrant = 'do' | 'plan' | 'delegate' | 'drop'
 export const QUADRANTS: Quadrant[] = ['do', 'plan', 'delegate', 'drop']
@@ -179,7 +180,8 @@ export function addDays(n: number) {
 
 /** Human wording of a repeat rule in the current language. */
 export function ruleText(r: Rule, t: (k: string, o?: Record<string, unknown>) => string, lang: string): string {
-  const day = (iso: number) => new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(new Date(Date.UTC(2024, 0, iso)))  // 2024-01-01 is a Monday
+  const names = weekdays(lang)  // own names for be/ka/kk, which Chrome's ICU lacks
+  const day = (iso: number) => names[iso - 1]
   switch (r.freq) {
     case 'daily': return r.every > 1 ? t('repeat.everyNDays', { count: r.every }) : t('repeat.daily')
     case 'weekdays': return t('repeat.weekdays')

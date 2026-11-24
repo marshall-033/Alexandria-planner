@@ -36,18 +36,19 @@
     <li><a href="#users"><i>16</i>People and teams</a></li>
     <li><a href="#telegram"><i>17</i>Telegram bot</a></li>
     <li><a href="#updates"><i>18</i>Updates</a></li>
+    <li><a href="#self-update"><i>19</i>One-click update</a></li>
   </ol>
   <h4>More</h4>
   <ol>
-    <li><a href="#faq"><i>19</i>FAQ</a></li>
-    <li><a href="#author"><i>20</i>Author</a></li>
+    <li><a href="#faq"><i>20</i>FAQ</a></li>
+    <li><a href="#author"><i>21</i>Author</a></li>
   </ol>
 </nav>
 
 <main id="top">
   <header class="cover">
     {{langs}}
-    <span class="kicker">User guide · version 0.2</span>
+    <span class="kicker">User guide · version 0.3</span>
     <h1>Alexandria Planner</h1>
     <p class="big">Questions for your manager without paper notes on their desk. An employee writes a sticker, the manager sorts it on the Eisenhower matrix and answers, the author sees the decision.</p>
     <div class="who">
@@ -134,6 +135,13 @@
         <li><b>Deadline and files</b><span>If you need an answer by a date, set a deadline: two days before it the sticker becomes urgent on its own. Files up to 25 MB.</span></li>
       </ol>
     </div>
+    <h3 style="margin-top:30px">Checklist, repeat, deadline in words and templates</h3>
+    <div class="cols even">
+      <figure class="shot"><div class="frame"><img src="img/60-compose-checklist.webp" alt="New sticker with a checklist" loading="lazy" width="1440" height="900" /></div><figcaption>Checklist steps right in the form.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/62-compose-repeat.webp" alt="Sticker repeating on chosen weekdays" loading="lazy" width="1440" height="900" /></div><figcaption>Repeats on Mondays and Thursdays; the form is saved as a template.</figcaption></figure>
+    </div>
+    <ol class="steps" style="margin-top:22px"><li><b>Checklist</b><span>If the job has steps, type them into “Checklist” and press “Add”. Up to 50 steps, the order can be changed.</span></li><li><b>Deadline in words</b><span>Write “tomorrow”, “by Friday”, “in 2 weeks” or “on Dec 5” in the title and the deadline is set for you. A chip with the date appears under the title; if it guessed wrong, dismiss it. Works in English and Russian.</span></li><li><b>Repeat</b><span>“Every day”, “On weekdays I choose” or “Every month”, also “every 2 weeks” and so on. The new sticker appears in the morning of the right day. While the previous one is open no second one is added, and missed days do not turn into a pile of stickers.</span></li><li><b>Templates</b><span>At the bottom of the form, “Save as template”. Next time “From template…” fills the form in one click. A template with the same name is replaced.</span></li></ol>
+    <div class="note tip">{{icon:i11}}<span>Keys: <b>N</b> opens a new sticker from any page, <b>/</b> jumps to search, <b>F</b> turns on focus. They also work on the Russian keyboard layout.</span></div>
   </section>
 
   <!-- 06 -->
@@ -172,11 +180,16 @@
       <li><b>Inbox</b><span>New, not yet sorted stickers. Drag a sticker with the mouse (with your finger on a phone) into a quadrant, or click it to open.</span></li>
       <li><b>Quadrants</b><span>Sorted stickers. You can drag them between quadrants at any time. A red date means the deadline has passed.</span></li>
     </ol>
-    <div class="note tip">{{icon:i11}}<span>There is a dark theme: "Profile → Appearance". By default the program follows your system setting.</span></div>
+    <div class="note tip">{{icon:i11}}<span>Change the look in “Profile → Appearance”: Light, Dark, Coral and Emerald. By default the program follows your system setting. More in <a href="#profile">“Profile”</a>.</span></div>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/11-board-dark.webp" alt="The board in the dark theme" loading="lazy" width="1440" height="900" /></div><figcaption>The same board in the dark theme.</figcaption></figure>
     <h3 style="margin-top:30px">Sort one by one</h3>
     <p>When the inbox is full, press "Sort one by one". Stickers open one at a time: keys <b>1–4</b> file the sticker into a quadrant, <b>Enter</b> opens the card, <b>→</b> skips, <b>←</b> goes back, <b>Esc</b> closes. The quadrant the author suggested is highlighted.</p>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/17-triage.webp" alt="Sorting the inbox one by one" loading="lazy" width="1440" height="900" /></div><figcaption>Sorting mode: a large sticker and four quadrants.</figcaption></figure>
+    <h3 style="margin-top:30px">Focus</h3>
+    <p>The “Focus” button in the header of the Urgent and important quadrant (or the <b>F</b> key) hides everything except urgent and important stickers and starts a timer: 25 minutes of work, 5 minutes of break. The timer keeps its time even if you reload the page or close the tab. Leave with “Exit” or <b>Esc</b>.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/64-focus.webp" alt="Focus mode" loading="lazy" width="1440" height="900" /></div><figcaption>The timer and only urgent and important stickers.</figcaption></figure>
+    <h3 style="margin-top:30px">Clean days</h3>
+    <p>Under the greeting on the board there is a counter: how many working days in a row the inbox was sorted and nothing was overdue. Days off do not break the streak. Hover over it to see whether today already counts and what your record is.</p>
   </section>
 
   <!-- 08 -->
@@ -195,6 +208,9 @@
       <li><b>Actions</b><span>The buttons depend on the sticker's state and your role. More in the next section.</span></li>
     </ol>
     <p>At the bottom right, the "Change log": who changed what in the sticker, and when.</p>
+    <h3 style="margin-top:30px">Checklist in the card</h3>
+    <p>Tick the steps: progress shows as a bar in the card and as “2/3” on the small sticker on the board. The author and the people handling the sticker can tick. Steps can be added, reordered and removed; every tick goes to the change log.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/61-sheet-checklist.webp" alt="Checklist in the sticker card" loading="lazy" width="1440" height="900" /></div><figcaption>Two of three steps done.</figcaption></figure>
   </section>
 
   <!-- 09 -->
@@ -280,7 +296,7 @@
     <p class="lead">Personal settings. Everything is saved immediately, there is no "Save" button.</p>
     <figure class="shot"><div class="frame"><img src="img/22-profile.webp" alt="Profile" loading="lazy" width="1440" height="1010" /></div><figcaption>On the left a card with your name and role, on the right the settings.</figcaption></figure>
     <table style="margin-top:22px">
-      <tr><td>Appearance</td><td>Light, dark or as in the system. Interface language: one of seven.</td></tr>
+      <tr><td>Appearance</td><td>Theme: System, Light, Dark, Coral or Emerald. Interface language: one of seven.</td></tr>
       <tr><td>Time</td><td>Time zone. Deadlines and digests follow it.</td></tr>
       <tr><td>Notifications</td><td>The browser on this device, and Telegram.</td></tr>
       <tr><td>Digests</td><td>Morning digest (time and days) and the evening summary.</td></tr>
@@ -291,6 +307,17 @@
     <h3>Calendar</h3>
     <p>"Calendar → Turn on" gives a personal link with the deadlines of your stickers. Add it to Google Calendar ("Other calendars → From URL"), iPhone ("Settings → Calendar → Accounts → Add Subscribed Calendar") or Outlook. Only titles are shown. If the link got into the wrong hands, press "Get a new link": the old one stops working.</p>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/23-profile-away.webp" alt="Time off and calendar in the profile" loading="lazy" width="1440" height="900" /></div><figcaption>Time off with a deputy and the calendar link.</figcaption></figure>
+    <h3 style="margin-top:30px">Themes</h3>
+    <p>Emerald: deep green and gold over a real photo of the Caucasus. The photo changes every day at 5:00; the author and licence are shown in the corner. Coral: dark translucent cards with coral accents. Everyone picks a theme for themselves; nothing changes for others.</p>
+    <div class="cols even" style="margin-top:22px">
+      <figure class="shot"><div class="frame"><img src="img/65-theme-emerald.webp" alt="Emerald theme" loading="lazy" width="1440" height="900" /></div><figcaption>Emerald: the photo of the day behind the board.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/66-theme-ember.webp" alt="Coral theme" loading="lazy" width="1440" height="900" /></div><figcaption>Coral.</figcaption></figure>
+    </div>
+    <p style="margin-top:22px">The sidebar can be collapsed to icons with the round button on its edge, which gives the board more room. The choice is remembered on each device.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/67-compact.webp" alt="Collapsed sidebar" loading="lazy" width="1440" height="900" /></div><figcaption>The sidebar collapsed to icons.</figcaption></figure>
+    <h3 style="margin-top:30px">Repeats and templates</h3>
+    <p>The profile has “Repeating stickers” and “Templates” sections. A repeat can be paused or deleted; stickers already created stay. If the person a repeat goes to leaves the company, the repeat stops by itself and shows why.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/63-profile-repeats.webp" alt="Repeats and templates in the profile" loading="lazy" width="1440" height="900" /></div><figcaption>A weekly plan repeat and a template.</figcaption></figure>
   </section>
 
   <!-- 14 -->
@@ -375,8 +402,26 @@
   </section>
 
   <!-- 19 -->
-  <section class="slide" id="faq">
+  <section class="slide" id="self-update">
     <span class="num">19</span>
+    <h2>One-click update</h2>
+    <p class="lead">Planner detects new versions itself and installs them with a button, no command line needed.</p>
+    <div class="cols">
+      <figure class="shot"><div class="frame"><img src="img/36-update-available.webp" alt="New version available" loading="lazy" width="1440" height="900" /></div><figcaption>A banner about a new version in "Administration → Updates".</figcaption></figure>
+      <ol class="steps">
+        <li><b>Notification</b><span>Every 6 hours Planner checks GitHub releases. Administrators hear about each new version once: in the browser, via push notification and in Telegram.</span></li>
+        <li><b>What is new</b><span>The "release notes" link opens the version description. The "Check now" button checks immediately.</span></li>
+        <li><b>Update</b><span>Click "Update now" and confirm. Planner restarts for about a minute, the page waits for the new version and offers to reload.</span></li>
+        <li><b>Data stays in place</b><span>Before changing the database, the program creates a backup automatically. Stickers, people and settings are preserved.</span></li>
+      </ol>
+    </div>
+    <figure class="shot"><div class="frame"><img src="img/37-update-confirm.webp" alt="Update confirmation" loading="lazy" width="1440" height="900" /></div><figcaption>Before starting, Planner asks once more: during restart it is unavailable for about a minute.</figcaption></figure>
+    <div class="note">{{icon:i15}}<span>The button is handled by a small separate <span class="chip">updater</span> container from <span class="chip">compose.yaml</span>. It alone has access to Docker, and it does one thing: pulls a new image and restarts Planner. If you do not need the button, remove this service and keep notifications only. Set <span class="chip">PLANNER_UPDATE_CHECK=false</span> to disable version checks completely.</span></div>
+  </section>
+
+  <!-- 20 -->
+  <section class="slide" id="faq">
+    <span class="num">20</span>
     <h2>FAQ</h2>
     <p class="lead">&nbsp;</p>
     <details class="faq"><summary>My sticker went to the wrong person. What now?</summary><p>While it has not been sorted, open it in "Sent" and press "Withdraw", then create a new one with the right recipient. If it is already in progress, leave the recipient a comment on the card.</p></details>
@@ -386,6 +431,7 @@
     <details class="faq"><summary>I got locked out after wrong passwords.</summary><p>Wait 15 minutes or ask the administrator to set a new password.</p></details>
     <details class="faq"><summary>An employee has left. Should I delete them?</summary><p>No need: deactivate them under "Users → Edit → Active". They cannot sign in, and the sticker history and statistics are kept.</p></details>
     <details class="faq"><summary>Which languages does the program speak?</summary><p>Russian, English, German, Czech, Belarusian, Kazakh and Georgian. The language is switched under "Profile → Appearance", everyone chooses their own. Notifications, the Telegram bot and the Excel report come in the chosen language.</p></details>
+    <details class="faq"><summary>A repeat stopped creating stickers.</summary><p>Open “Profile → Repeating stickers”: it shows whether the repeat is paused or stopped, and why. A new sticker does not appear while the previous one from the same series is still open.</p></details>
   </section>
 
   <section class="author" id="author">

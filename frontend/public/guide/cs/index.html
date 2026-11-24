@@ -48,18 +48,19 @@
     <li><a href="#users"><i>16</i>Lidé a týmy</a></li>
     <li><a href="#telegram"><i>17</i>Telegram bot</a></li>
     <li><a href="#updates"><i>18</i>Aktualizace</a></li>
+    <li><a href="#self-update"><i>19</i>Aktualizace na jedno kliknutí</a></li>
   </ol>
   <h4>Další</h4>
   <ol>
-    <li><a href="#faq"><i>19</i>Časté dotazy</a></li>
-    <li><a href="#author"><i>20</i>Autor</a></li>
+    <li><a href="#faq"><i>20</i>Časté dotazy</a></li>
+    <li><a href="#author"><i>21</i>Autor</a></li>
   </ol>
 </nav>
 
 <main id="top">
   <header class="cover">
     <label class="langs"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select aria-label="Language" onchange="location.href='../'+this.value+'/'"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="cs" selected lang="cs">Čeština</option><option value="be" lang="be">Беларуская</option><option value="kk" lang="kk">Қазақша</option><option value="ka" lang="ka">ქართული</option></select></label>
-    <span class="kicker">Uživatelská příručka · verze 0.2</span>
+    <span class="kicker">Uživatelská příručka · verze 0.3</span>
     <h1>Alexandria Plánovač</h1>
     <p class="big">Dotazy pro vedoucího bez papírků na stole. Zaměstnanec napíše štítek, vedoucí ho zařadí do Eisenhowerovy matice a odpoví, autor vidí rozhodnutí.</p>
     <div class="who">
@@ -146,6 +147,13 @@
         <li><b>Termín a soubory</b><span>Potřebujete-li odpověď k datu, nastavte termín: dva dny předem se štítek sám stane naléhavým. Soubory do 25 MB.</span></li>
       </ol>
     </div>
+    <h3 style="margin-top:30px">Kontrolní seznam, opakování, termín slovy a šablony</h3>
+    <div class="cols even">
+      <figure class="shot"><div class="frame"><img src="img/60-compose-checklist.webp" alt="Nový štítek s kontrolním seznamem" loading="lazy" width="1440" height="900" /></div><figcaption>Body seznamu přímo ve formuláři.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/62-compose-repeat.webp" alt="Štítek opakovaný ve vybrané dny" loading="lazy" width="1440" height="900" /></div><figcaption>Opakování v pondělí a čtvrtek, formulář je uložen jako šablona.</figcaption></figure>
+    </div>
+    <ol class="steps" style="margin-top:22px"><li><b>Kontrolní seznam</b><span>Pokud má úkol kroky, napište je do pole „Kontrolní seznam“ a klikněte na „Přidat“. Až 50 bodů, pořadí lze měnit.</span></li><li><b>Termín slovy</b><span>Napište do nadpisu „tomorrow“, „on Dec 5“ (anglicky) nebo ruské výrazy jako „завтра“ a termín se nastaví sám. Pod nadpisem se objeví štítek s datem; pokud nesedí, odmítněte ho. Rozpoznává se angličtina a ruština.</span></li><li><b>Opakovat</b><span>„Každý den“, „Ve vybrané dny“ nebo „Každý měsíc“, také „každé 2 týdny“ apod. Nový štítek se objeví ráno v daný den. Dokud je předchozí otevřený, druhý nepřibude, a zmeškané dny se nepromění v hromadu štítků.</span></li><li><b>Šablony</b><span>Dole ve formuláři „Uložit jako šablonu“. Příště „Ze šablony…“ vyplní formulář jedním kliknutím. Šablona se stejným názvem se nahradí.</span></li></ol>
+    <div class="note tip"><svg class="ni" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Klávesy: <b>N</b> otevře nový štítek z libovolné stránky, <b>/</b> skočí do hledání, <b>F</b> zapne soustředění. Fungují i v ruském rozložení klávesnice.</span></div>
   </section>
 
   <!-- 06 -->
@@ -184,11 +192,16 @@
       <li><b>Doručené</b><span>Nové, ještě neroztříděné štítky. Přetáhněte štítek myší (v telefonu prstem) do kvadrantu nebo na něj klikněte a otevřete ho.</span></li>
       <li><b>Kvadranty</b><span>Roztříděné štítky. Mezi kvadranty je můžete kdykoli přesouvat. Červené datum znamená, že termín vypršel.</span></li>
     </ol>
-    <div class="note tip"><svg class="ni" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Je tu i tmavý motiv: „Profil → Vzhled“. Ve výchozím stavu se program řídí nastavením systému.</span></div>
+    <div class="note tip"><svg class="ni" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Vzhled změníte v „Profil → Vzhled“: Světlý, Tmavý, Korál a Smaragd. Ve výchozím stavu program sleduje nastavení systému. Více v oddílu <a href="#profile">„Profil“</a>.</span></div>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/11-board-dark.webp" alt="Nástěnka v tmavém motivu" loading="lazy" width="1440" height="900" /></div><figcaption>Stejná nástěnka v tmavém motivu.</figcaption></figure>
     <h3 style="margin-top:30px">Třídit po jednom</h3>
     <p>Když je v doručených hodně štítků, stiskněte „Třídit po jednom“. Štítky se otevírají po jednom: klávesy <b>1–4</b> zařadí štítek do kvadrantu, <b>Enter</b> otevře kartu, <b>→</b> přeskočí, <b>←</b> vrátí zpět, <b>Esc</b> zavře. Kvadrant navržený autorem je zvýrazněn.</p>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/17-triage.webp" alt="Třídění doručených po jednom" loading="lazy" width="1440" height="900" /></div><figcaption>Režim třídění: velký štítek a čtyři kvadranty.</figcaption></figure>
+    <h3 style="margin-top:30px">Soustředění</h3>
+    <p>Tlačítko „Soustředění“ v záhlaví kvadrantu „Naléhavé a důležité“ (nebo klávesa <b>F</b>) skryje vše kromě naléhavých a důležitých štítků a spustí časovač: 25 minut práce, 5 minut přestávky. Časovač si pamatuje čas, i když stránku obnovíte nebo zavřete kartu. Odchod tlačítkem „Ukončit“ nebo <b>Esc</b>.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/64-focus.webp" alt="Režim soustředění" loading="lazy" width="1440" height="900" /></div><figcaption>Časovač a jen naléhavé a důležité štítky.</figcaption></figure>
+    <h3 style="margin-top:30px">Dny bez nedodělků</h3>
+    <p>Pod pozdravem na nástěnce je počítadlo: kolik pracovních dní po sobě byla došlá pošta roztříděná a nic nebylo po termínu. Dny volna sérii nepřeruší. Najeďte na něj myší a uvidíte, zda se dnešek už počítá a jaký máte rekord.</p>
   </section>
 
   <!-- 08 -->
@@ -207,6 +220,9 @@
       <li><b>Akce</b><span>Tlačítka závisí na stavu štítku a vaší roli. Podrobněji v dalším oddílu.</span></li>
     </ol>
     <p>Vpravo dole „Historie změn“: kdo, kdy a co na štítku měnil.</p>
+    <h3 style="margin-top:30px">Kontrolní seznam v kartě</h3>
+    <p>Odškrtávejte body: postup je vidět jako pruh v kartě a jako „2/3“ na malém štítku na nástěnce. Odškrtávat může autor a ti, kdo štítek řeší. Body lze přidávat, přesouvat a odebírat; každé odškrtnutí se zapíše do historie změn.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/61-sheet-checklist.webp" alt="Kontrolní seznam v kartě štítku" loading="lazy" width="1440" height="900" /></div><figcaption>Dva ze tří bodů hotové.</figcaption></figure>
   </section>
 
   <!-- 09 -->
@@ -292,7 +308,7 @@
     <p class="lead">Osobní nastavení. Vše se ukládá hned, tlačítko „Uložit“ není potřeba.</p>
     <figure class="shot"><div class="frame"><img src="img/22-profile.webp" alt="Profil" loading="lazy" width="1440" height="1010" /></div><figcaption>Vlevo karta se jménem a rolí, vpravo nastavení.</figcaption></figure>
     <table style="margin-top:22px">
-      <tr><td>Vzhled</td><td>Světlý, tmavý nebo podle systému. Jazyk rozhraní: jeden ze sedmi.</td></tr>
+      <tr><td>Vzhled</td><td>Motiv: Podle systému, Světlý, Tmavý, Korál nebo Smaragd. Jazyk rozhraní: jeden ze sedmi.</td></tr>
       <tr><td>Čas</td><td>Časové pásmo. Podle něj se počítají termíny a chodí přehledy.</td></tr>
       <tr><td>Oznámení</td><td>Prohlížeč na tomto zařízení a Telegram.</td></tr>
       <tr><td>Přehledy</td><td>Ranní (čas a dny) a večerní shrnutí.</td></tr>
@@ -303,6 +319,17 @@
     <h3>Kalendář</h3>
     <p>„Kalendář → Zapnout“ vytvoří osobní odkaz s termíny vašich štítků. Přidejte ho do Google Kalendáře („Další kalendáře → Z adresy URL“), na iPhone („Nastavení → Kalendář → Účty → Přidat odebíraný kalendář“) nebo do Outlooku. Vidět jsou jen názvy. Pokud se odkaz dostal k nesprávným lidem, stiskněte „Získat nový odkaz“: starý přestane fungovat.</p>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/23-profile-away.webp" alt="Nepřítomnost a kalendář v profilu" loading="lazy" width="1440" height="900" /></div><figcaption>Nepřítomnost se zástupcem a odkaz na kalendář.</figcaption></figure>
+    <h3 style="margin-top:30px">Motivy</h3>
+    <p>Smaragd: tmavě zelená se zlatou přes skutečnou fotografii Kavkazu. Fotka se mění každý den v 5:00, autor a licence jsou uvedeny v rohu. Korál: tmavé průsvitné karty s korálovými akcenty. Motiv si každý volí sám, ostatním se nic nemění.</p>
+    <div class="cols even" style="margin-top:22px">
+      <figure class="shot"><div class="frame"><img src="img/65-theme-emerald.webp" alt="Motiv Smaragd" loading="lazy" width="1440" height="900" /></div><figcaption>Smaragd: fotka dne za nástěnkou.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/66-theme-ember.webp" alt="Motiv Korál" loading="lazy" width="1440" height="900" /></div><figcaption>Korál.</figcaption></figure>
+    </div>
+    <p style="margin-top:22px">Boční menu lze kulatým tlačítkem na jeho okraji sbalit na ikony, nástěnka tak má víc místa. Volba se pamatuje na každém zařízení.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/67-compact.webp" alt="Sbalené menu" loading="lazy" width="1440" height="900" /></div><figcaption>Menu sbalené na ikony.</figcaption></figure>
+    <h3 style="margin-top:30px">Opakování a šablony</h3>
+    <p>V profilu jsou oddíly „Opakované lístečky“ a „Šablony“. Opakování lze pozastavit nebo smazat; už vytvořené štítky zůstanou. Pokud příjemce opakování odejde z firmy, opakování se samo zastaví a ukáže důvod.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/63-profile-repeats.webp" alt="Opakování a šablony v profilu" loading="lazy" width="1440" height="900" /></div><figcaption>Týdenní opakování a šablona.</figcaption></figure>
   </section>
 
   <!-- 14 -->
@@ -387,8 +414,26 @@
   </section>
 
   <!-- 19 -->
-  <section class="slide" id="faq">
+  <section class="slide" id="self-update">
     <span class="num">19</span>
+    <h2>Aktualizace na jedno kliknutí</h2>
+    <p class="lead">Plánovač si nové verze zjistí sám a nainstaluje je po stisku tlačítka, bez příkazové řádky.</p>
+    <div class="cols">
+      <figure class="shot"><div class="frame"><img src="img/36-update-available.webp" alt="Dostupná nová verze" loading="lazy" width="1440" height="900" /></div><figcaption>Upozornění na novou verzi v „Správa → Aktualizace“.</figcaption></figure>
+      <ol class="steps">
+        <li><b>Upozornění</b><span>Každých 6 hodin Plánovač kontroluje nové releasy na GitHubu. O každé nové verzi se administrátoři dozvědí jednou: v prohlížeči, push oznámením i v Telegramu.</span></li>
+        <li><b>Co je nového</b><span>Odkaz „poznámky k vydání“ otevře popis verze. Tlačítko „Zkontrolovat teď“ spustí kontrolu hned.</span></li>
+        <li><b>Aktualizace</b><span>Stiskněte „Aktualizovat teď“ a potvrďte. Plánovač se asi na minutu restartuje, stránka počká na novou verzi a nabídne znovunačtení.</span></li>
+        <li><b>Data zůstávají</b><span>Před změnou databáze program automaticky vytvoří zálohu. Štítky, lidé i nastavení zůstanou zachované.</span></li>
+      </ol>
+    </div>
+    <figure class="shot"><div class="frame"><img src="img/37-update-confirm.webp" alt="Potvrzení aktualizace" loading="lazy" width="1440" height="900" /></div><figcaption>Před spuštěním se Plánovač ještě jednou zeptá: během restartu bude asi minutu nedostupný.</figcaption></figure>
+    <div class="note"><svg class="ni" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Tlačítko obsluhuje malý samostatný kontejner <span class="chip">updater</span> z <span class="chip">compose.yaml</span>. Jen on má přístup k Dockeru a umí jedinou věc: stáhnout nový image a restartovat Plánovač. Pokud tlačítko nepotřebujete, tuto službu smažte a zůstanou jen upozornění. Kontrolu verzí úplně vypnete parametrem <span class="chip">PLANNER_UPDATE_CHECK=false</span>.</span></div>
+  </section>
+
+  <!-- 20 -->
+  <section class="slide" id="faq">
+    <span class="num">20</span>
     <h2>Časté dotazy</h2>
     <p class="lead">&nbsp;</p>
     <details class="faq"><summary>Štítek šel nesprávnému člověku. Co teď?</summary><p>Dokud není roztříděný, otevřete ho v „Odeslaných“ a stiskněte „Stáhnout“, pak vytvořte nový se správným příjemcem. Pokud už je v řešení, napište příjemci komentář v kartě.</p></details>
@@ -398,6 +443,7 @@
     <details class="faq"><summary>Po špatných heslech mě to zablokovalo.</summary><p>Počkejte 15 minut nebo požádejte administrátora o nové heslo.</p></details>
     <details class="faq"><summary>Zaměstnanec odešel. Mám ho smazat?</summary><p>Není třeba: deaktivujte ho v „Uživatelé → Upravit → Aktivní“. Přihlásit se nebude moct, historie štítků a statistika zůstanou.</p></details>
     <details class="faq"><summary>V jakých jazycích program funguje?</summary><p>Rusky, anglicky, německy, česky, bělorusky, kazašsky a gruzínsky. Jazyk se přepíná v „Profil → Vzhled“, každý si ho volí sám. Oznámení, Telegram bot i přehled v Excelu přicházejí ve zvoleném jazyce.</p></details>
+    <details class="faq"><summary>Opakování přestalo vytvářet štítky.</summary><p>Otevřete „Profil → Opakované lístečky“: uvidíte, zda je opakování pozastavené nebo zastavené a proč. Nový štítek se neobjeví, dokud je předchozí ze stejné série otevřený.</p></details>
   </section>
 
   <section class="author" id="author">

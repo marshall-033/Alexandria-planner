@@ -48,18 +48,19 @@
     <li><a href="#users"><i>16</i>Люди и команды</a></li>
     <li><a href="#telegram"><i>17</i>Telegram-бот</a></li>
     <li><a href="#updates"><i>18</i>Обновления</a></li>
+    <li><a href="#self-update"><i>19</i>Обновление в один клик</a></li>
   </ol>
   <h4>Ещё</h4>
   <ol>
-    <li><a href="#faq"><i>19</i>Частые вопросы</a></li>
-    <li><a href="#author"><i>20</i>Автор</a></li>
+    <li><a href="#faq"><i>20</i>Частые вопросы</a></li>
+    <li><a href="#author"><i>21</i>Автор</a></li>
   </ol>
 </nav>
 
 <main id="top">
   <header class="cover">
     <label class="langs"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select aria-label="Language" onchange="location.href='../'+this.value+'/'"><option value="ru" selected lang="ru">Русский</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="cs" lang="cs">Čeština</option><option value="be" lang="be">Беларуская</option><option value="kk" lang="kk">Қазақша</option><option value="ka" lang="ka">ქართული</option></select></label>
-    <span class="kicker">Руководство пользователя · версия 0.2</span>
+    <span class="kicker">Руководство пользователя · версия 0.3</span>
     <h1>Alexandria Планер</h1>
     <p class="big">Вопросы руководителю без бумажных стикеров на столе. Сотрудник пишет стикер, руководитель раскладывает его по матрице Эйзенхауэра и отвечает, автор видит решение.</p>
     <div class="who">
@@ -146,6 +147,13 @@
         <li><b>Срок и файлы</b><span>Если нужен ответ к дате, поставьте срок: за два дня до него стикер сам станет срочным. Файлы до 25 МБ.</span></li>
       </ol>
     </div>
+    <h3 style="margin-top:30px">Чек-лист, повтор, срок словами и шаблоны</h3>
+    <div class="cols even">
+      <figure class="shot"><div class="frame"><img src="img/60-compose-checklist.webp" alt="Новый стикер с чек-листом" loading="lazy" width="1440" height="900" /></div><figcaption>Пункты чек-листа прямо в форме.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/62-compose-repeat.webp" alt="Повтор стикера по дням недели" loading="lazy" width="1440" height="900" /></div><figcaption>Повтор по понедельникам и четвергам, форма сохранена как шаблон.</figcaption></figure>
+    </div>
+    <ol class="steps" style="margin-top:22px"><li><b>Чек-лист</b><span>Если дело состоит из шагов, впишите их в поле «Чек-лист» и нажмите «Добавить». До 50 пунктов, порядок можно менять.</span></li><li><b>Срок словами</b><span>Напишите в заголовке «завтра», «к пятнице», «через 2 недели» или «5 декабря», и срок поставится сам. Под заголовком появится плашка со сроком: если поняли не так, её можно отклонить. Работает на русском и английском.</span></li><li><b>Повторять</b><span>«Каждый день», «По дням недели» или «Каждый месяц», можно «раз в 2 недели» и т. п. Новый стикер появляется утром в нужный день. Пока прошлый не закрыт, второй не добавится, а пропущенные дни не превращаются в пачку стикеров.</span></li><li><b>Шаблоны</b><span>Внизу формы «Сохранить как шаблон». В следующий раз «Из шаблона…» заполнит форму в один клик. Шаблон с тем же названием заменяется.</span></li></ol>
+    <div class="note tip"><svg class="ni" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Клавиши: <b>N</b> открывает новый стикер с любой страницы, <b>/</b> ставит курсор в поиск, <b>F</b> включает фокус. В русской раскладке работают те же клавиши (т, ., а).</span></div>
   </section>
 
   <!-- 06 -->
@@ -184,11 +192,16 @@
       <li><b>Входящие</b><span>Новые, ещё не разобранные стикеры. Перетащите стикер мышью (на телефоне пальцем) в нужный квадрант или нажмите на него, чтобы открыть.</span></li>
       <li><b>Квадранты</b><span>Разобранные стикеры. Их можно перетаскивать между квадрантами в любой момент. Красная дата значит, что срок прошёл.</span></li>
     </ol>
-    <div class="note tip"><svg class="ni" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Есть тёмная тема: «Профиль → Внешний вид». По умолчанию программа следует настройке системы.</span></div>
+    <div class="note tip"><svg class="ni" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Оформление меняется в «Профиль → Внешний вид»: светлая, тёмная, «Коралл» и «Изумруд». По умолчанию программа следует настройке системы. Подробнее в разделе <a href="#profile">«Профиль»</a>.</span></div>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/11-board-dark.webp" alt="Доска в тёмной теме" loading="lazy" width="1440" height="900" /></div><figcaption>Та же доска в тёмной теме.</figcaption></figure>
     <h3 style="margin-top:30px">Разбор по одному</h3>
     <p>Когда во входящих много стикеров, нажмите «Разобрать по одному». Стикеры откроются по одному крупно: клавиши <b>1–4</b> кладут стикер в квадрант, <b>Enter</b> открывает карточку, <b>→</b> пропускает, <b>←</b> возвращает к предыдущему, <b>Esc</b> закрывает. Квадрант, который предложил автор, подсвечен.</p>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/17-triage.webp" alt="Разбор входящих по одному" loading="lazy" width="1440" height="900" /></div><figcaption>Режим разбора: крупный стикер и четыре квадранта.</figcaption></figure>
+    <h3 style="margin-top:30px">Фокус</h3>
+    <p>Кнопка «Фокус» в заголовке квадранта «Срочно и важно» (или клавиша <b>F</b>) убирает с экрана всё, кроме срочного и важного, и запускает таймер: 25 минут работы, 5 минут перерыва. Таймер помнит время, даже если перезагрузить страницу или закрыть вкладку. Выход — «Выйти» или <b>Esc</b>.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/64-focus.webp" alt="Режим «Фокус»" loading="lazy" width="1440" height="900" /></div><figcaption>Таймер и только срочные и важные стикеры.</figcaption></figure>
+    <h3 style="margin-top:30px">Дни без хвостов</h3>
+    <p>Под приветствием на доске счётчик: сколько рабочих дней подряд входящие были разобраны и не было просроченного. Выходные серию не прерывают. Наведите на счётчик, чтобы увидеть, засчитан ли сегодняшний день и какой у вас рекорд.</p>
   </section>
 
   <!-- 08 -->
@@ -207,6 +220,9 @@
       <li><b>Действия</b><span>Набор кнопок зависит от состояния стикера и вашей роли. Подробнее в следующем разделе.</span></li>
     </ol>
     <p>Внизу справа «Журнал изменений»: кто, когда и что менял в стикере.</p>
+    <h3 style="margin-top:30px">Чек-лист в карточке</h3>
+    <p>Отмечайте пункты галочками: прогресс видно полоской в карточке и цифрами «2/3» на маленьком стикере на доске. Отмечать могут автор и те, кто ведёт стикер. Пункты можно добавлять, переставлять и убирать; каждая отметка попадает в журнал изменений.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/61-sheet-checklist.webp" alt="Чек-лист в карточке стикера" loading="lazy" width="1440" height="900" /></div><figcaption>Два пункта из трёх выполнены.</figcaption></figure>
   </section>
 
   <!-- 09 -->
@@ -292,7 +308,7 @@
     <p class="lead">Личные настройки. Всё сохраняется сразу, кнопка «Сохранить» не нужна.</p>
     <figure class="shot"><div class="frame"><img src="img/22-profile.webp" alt="Профиль" loading="lazy" width="1440" height="1010" /></div><figcaption>Слева карточка с именем и ролью, справа настройки.</figcaption></figure>
     <table style="margin-top:22px">
-      <tr><td>Внешний вид</td><td>Светлая, тёмная или как в системе. Язык интерфейса: один из семи.</td></tr>
+      <tr><td>Внешний вид</td><td>Тема: как в системе, светлая, тёмная, «Коралл» или «Изумруд». Язык интерфейса: один из семи.</td></tr>
       <tr><td>Время</td><td>Часовой пояс. По нему считаются сроки и приходят сводки.</td></tr>
       <tr><td>Уведомления</td><td>Браузер на этом устройстве и Telegram.</td></tr>
       <tr><td>Сводки</td><td>Утренняя (время и дни) и вечерние итоги.</td></tr>
@@ -303,6 +319,17 @@
     <h3>Календарь</h3>
     <p>«Календарь → Включить» даёт личную ссылку со сроками ваших стикеров. Добавьте её в Google Календарь («Другие календари → Добавить по URL»), на iPhone («Настройки → Календарь → Учётные записи → Подписной календарь») или в Outlook. Видны только заголовки. Если ссылка попала не туда, нажмите «Получить новую ссылку»: старая перестанет работать.</p>
     <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/23-profile-away.webp" alt="Отпуск и календарь в профиле" loading="lazy" width="1440" height="900" /></div><figcaption>Отпуск с заместителем и ссылка на календарь.</figcaption></figure>
+    <h3 style="margin-top:30px">Темы оформления</h3>
+    <p>«Изумруд»: тёмно-зелёный с золотом поверх настоящей фотографии Кавказа. Фото меняется каждый день в 5:00, автор и лицензия указаны в углу экрана. «Коралл»: тёмные полупрозрачные карточки и коралловые акценты. Тему каждый выбирает себе сам, у остальных ничего не меняется.</p>
+    <div class="cols even" style="margin-top:22px">
+      <figure class="shot"><div class="frame"><img src="img/65-theme-emerald.webp" alt="Тема «Изумруд»" loading="lazy" width="1440" height="900" /></div><figcaption>«Изумруд»: фото дня за доской.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/66-theme-ember.webp" alt="Тема «Коралл»" loading="lazy" width="1440" height="900" /></div><figcaption>«Коралл».</figcaption></figure>
+    </div>
+    <p style="margin-top:22px">Боковое меню можно свернуть до иконок круглой кнопкой на его краю, так на доске больше места. Выбор запоминается на каждом устройстве.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/67-compact.webp" alt="Свёрнутое меню" loading="lazy" width="1440" height="900" /></div><figcaption>Меню свёрнуто до иконок.</figcaption></figure>
+    <h3 style="margin-top:30px">Повторы и шаблоны</h3>
+    <p>В профиле есть разделы «Повторяющиеся стикеры» и «Шаблоны». Повтор можно поставить на паузу или удалить, уже созданные стикеры при этом останутся. Если получатель повтора уволен, повтор останавливается сам и показывает причину.</p>
+    <figure class="shot" style="margin-top:22px"><div class="frame"><img src="img/63-profile-repeats.webp" alt="Повторы и шаблоны в профиле" loading="lazy" width="1440" height="900" /></div><figcaption>Повтор «план недели» и шаблон.</figcaption></figure>
   </section>
 
   <!-- 14 -->
@@ -387,8 +414,26 @@
   </section>
 
   <!-- 19 -->
-  <section class="slide" id="faq">
+  <section class="slide" id="self-update">
     <span class="num">19</span>
+    <h2>Обновление в один клик</h2>
+    <p class="lead">Планер сам узнаёт о новых версиях и ставит их по кнопке, без командной строки.</p>
+    <div class="cols">
+      <figure class="shot"><div class="frame"><img src="img/36-update-available.webp" alt="Доступна новая версия" loading="lazy" width="1440" height="900" /></div><figcaption>Плашка о новой версии в «Администрирование → Обновления».</figcaption></figure>
+      <ol class="steps">
+        <li><b>Оповещение</b><span>Раз в 6 часов Планер проверяет релизы на GitHub. О каждой новой версии администраторы узнают один раз: в браузере, push-уведомлением и в Telegram.</span></li>
+        <li><b>Что нового</b><span>Ссылка «релиз-ноты» открывает описание версии. Кнопка «Проверить сейчас» проверяет без ожидания.</span></li>
+        <li><b>Обновить</b><span>Нажмите «Обновить сейчас» и подтвердите. Планер перезапустится примерно на минуту, страница дождётся новой версии и предложит перезагрузиться.</span></li>
+        <li><b>Данные на месте</b><span>Перед изменением базы программа сама делает резервную копию. Стикеры, люди и настройки сохраняются.</span></li>
+      </ol>
+    </div>
+    <figure class="shot"><div class="frame"><img src="img/37-update-confirm.webp" alt="Подтверждение обновления" loading="lazy" width="1440" height="900" /></div><figcaption>Перед запуском Планер переспрашивает: во время перезапуска он недоступен около минуты.</figcaption></figure>
+    <div class="note"><svg class="ni" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Кнопку обслуживает маленький отдельный контейнер <span class="chip">updater</span> из <span class="chip">compose.yaml</span>. Только у него есть доступ к Docker, и умеет он одно: скачать новый образ и перезапустить Планер. Если кнопка не нужна, удалите этот сервис, и останутся только оповещения. Проверку версий целиком выключает параметр <span class="chip">PLANNER_UPDATE_CHECK=false</span>.</span></div>
+  </section>
+
+  <!-- 20 -->
+  <section class="slide" id="faq">
+    <span class="num">20</span>
     <h2>Частые вопросы</h2>
     <p class="lead">&nbsp;</p>
     <details class="faq"><summary>Стикер ушёл не тому человеку. Что делать?</summary><p>Пока его не разобрали, откройте стикер в «Отправленных» и нажмите «Отозвать», затем создайте новый с правильным получателем. Если стикер уже в работе, напишите получателю комментарий в карточке.</p></details>
@@ -398,6 +443,7 @@
     <details class="faq"><summary>Меня заблокировало после неверных паролей.</summary><p>Подождите 15 минут или попросите администратора задать новый пароль.</p></details>
     <details class="faq"><summary>Сотрудник уволился. Удалять его?</summary><p>Не нужно: отключите его в «Пользователи → Изменить → Активен». Войти он не сможет, а история стикеров и статистика сохранятся.</p></details>
     <details class="faq"><summary>На каких языках работает программа?</summary><p>Русский, английский, немецкий, чешский, белорусский, казахский и грузинский. Язык переключается в «Профиль → Внешний вид», каждый выбирает его сам. Уведомления, Telegram-бот и отчёт Excel приходят на выбранном языке.</p></details>
+    <details class="faq"><summary>Повтор перестал создавать стикеры.</summary><p>Откройте «Профиль → Повторяющиеся стикеры»: там видно, стоит ли повтор на паузе или остановлен и почему. Новый стикер не появляется, пока предыдущий из этой серии не закрыт.</p></details>
   </section>
 
   <section class="author" id="author">
