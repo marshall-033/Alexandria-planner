@@ -10,6 +10,11 @@ from app.models import Recurrence, Status, Sticker, User
 from .test_stickers import act, team  # noqa: F401 - fixture
 
 
+def user_today() -> date:
+    """Today as repeats see it: in the user's zone (test users keep the default one), not the machine's."""
+    return rp.local_today(User(timezone="Europe/Moscow"))
+
+
 def rule(freq, start, every=1, weekdays="", monthday=None):
     return Recurrence(freq=freq, every=every, weekdays=weekdays, monthday=monthday, start_date=start, next_date=start)
 
@@ -99,7 +104,7 @@ async def test_checklist_permissions_and_counts(client, team):
 
 async def test_repeat_create_now_and_tick(client, team):
     _, ivan = team["ivan"]
-    today = date.today()
+    today = user_today()
     every_day = {"freq": "daily"}
     r = await ivan.post("/api/repeats", json={"title": "Обход", "personal": True, "checklist": ["Склад"],
                                               "deadline": (today + timedelta(days=1)).isoformat(), "rule": every_day})
@@ -136,10 +141,10 @@ async def test_repeat_create_now_and_tick(client, team):
 
 async def test_repeat_waits_for_its_day_and_checks_recipient(client, team):
     _, ivan = team["ivan"]
-    other_day = str((date.today() + timedelta(days=2)).isoweekday())
+    other_day = str((user_today() + timedelta(days=2)).isoweekday())
     r = await ivan.post("/api/repeats", json={"title": "Отчёт", "rule": {"freq": "weekly", "weekdays": other_day}})
     assert r.status_code == 201 and r.json()["sticker"] is None
-    assert r.json()["repeat"]["next_date"] == (date.today() + timedelta(days=2)).isoformat()
+    assert r.json()["repeat"]["next_date"] == (user_today() + timedelta(days=2)).isoformat()
     bad = await ivan.post("/api/repeats", json={"title": "x", "recipient_ids": [9999], "rule": {"freq": "daily"}})
     assert bad.status_code == 404
     assert (await ivan.post("/api/repeats", json={"title": "x", "rule": {"freq": "weekly"}})).status_code == 422
@@ -148,7 +153,7 @@ async def test_repeat_waits_for_its_day_and_checks_recipient(client, team):
 async def test_repeat_stops_when_recipient_leaves(client, team):
     petr_id, _ = team["petr"]
     _, ivan = team["ivan"]
-    tomorrow = str((date.today() + timedelta(days=1)).isoweekday())
+    tomorrow = str((user_today() + timedelta(days=1)).isoweekday())
     rid = (await ivan.post("/api/repeats", json={"title": "Пете", "recipient_ids": [petr_id],
                                                  "rule": {"freq": "weekly", "weekdays": tomorrow}})).json()["repeat"]["id"]
     assert (await client.patch(f"/api/admin/users/{petr_id}", json={"is_active": False})).status_code == 200
