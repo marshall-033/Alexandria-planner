@@ -13,12 +13,6 @@ export const REGION_GROUPS = [
   { key: 'other', codes: ['north_america', 'world'] },
 ] as const
 
-// Short mark drawn on the region card instead of a flag.
-export const REGION_MARK: Record<string, string> = {
-  poland: 'PL', czechia: 'CZ', dach: 'DE', europe: 'EU', russia: 'RU', belarus: 'BY', kazakhstan: 'KZ', georgia: 'GE',
-  north_america: 'US', world: '◯',
-}
-
 export const REGIONS: Region[] = [
   { code: 'poland', langs: ['en'], zones: ['Europe/Warsaw'] },
   { code: 'czechia', langs: ['cs', 'en'], zones: ['Europe/Prague'] },

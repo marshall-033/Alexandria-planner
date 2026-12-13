@@ -46,7 +46,8 @@
     "suggested": "your time zone",
     "langLead": "Choose the interface language. Everyone can change it later in their profile.",
     "otherLangs": "Other languages",
-    "langLater": "Each person picks their own language in the profile."
+    "langLater": "Each person picks their own language in the profile.",
+    "next": "Next"
   },
   "login": {
     "title": "Sign in",
@@ -913,5 +914,10 @@
     },
     "otherZones": "Other time zones",
     "otherLangs": "Other languages"
+  },
+  "intro": {
+    "start": "Start",
+    "skip": "Skip",
+    "skipIntro": "Skip the intro"
   }
 }

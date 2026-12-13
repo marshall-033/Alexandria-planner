@@ -10,6 +10,8 @@ import AdminPage from './pages/Admin'
 import ProfilePage from './pages/Profile'
 import { ArchivePage, SentPage } from './pages/Lists'
 import StatsPage from './pages/Stats'
+import { useState } from 'react'
+import Intro, { introWanted } from './components/Intro'
 
 export default function App() {
   const setup = useQuery({ queryKey: ['setup'], queryFn: () => api<{ needed: boolean }>('setup') })
@@ -17,8 +19,15 @@ export default function App() {
   usePreferences(me.data)
   useLive(!!me.data && !me.data.pending)
 
+  const [intro, setIntro] = useState<'show' | 'reveal' | 'done'>(() => (introWanted() ? 'show' : 'done'))
+
   if (setup.isLoading || me.isLoading) return null
-  if (setup.data?.needed) return <SetupPage />
+  if (setup.data?.needed) return (
+    <>
+      {intro !== 'show' && <SetupPage />}
+      {intro !== 'done' && <Intro onReveal={() => setIntro('reveal')} onDone={() => setIntro('done')} />}
+    </>
+  )
   if (!me.data) return <LoginPage />
   if (me.data.pending) return <TotpPage me={me.data} />
 

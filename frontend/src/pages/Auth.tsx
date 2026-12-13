@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { QRCodeSVG } from 'qrcode.react'
@@ -6,8 +6,8 @@ import { api, ApiError, type Me } from '../api'
 import { errorText, useSetMe } from '../session'
 import { AuthorLinks } from '../Shell'
 import { baseLogin } from '../names'
-import { setLanguage, type Lang } from '../i18n'
-import { REGION_GROUPS, REGION_MARK, browserZone, defaultZone, guessRegion, langGroups, zoneGroups } from '../regions'
+import { LANGS, setLanguage, type Lang } from '../i18n'
+import { REGION_GROUPS, browserZone, defaultZone, guessRegion, langGroups, zoneGroups } from '../regions'
 import ZoneSelect from '../components/ZoneSelect'
 
 const DECO = [
@@ -86,17 +86,37 @@ function Steps({ step, go }: { step: Step; go: (s: Step) => void }) {
   )
 }
 
+/** Animates between wizard steps: the new step slides in, the box follows its height. */
+function Morph({ k, dir, children }: { k: string; dir: 'fwd' | 'back'; children: ReactNode }) {
+  const inner = useRef<HTMLDivElement>(null)
+  const [h, setH] = useState<number | undefined>(undefined)
+  useLayoutEffect(() => {
+    const el = inner.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setH(el.offsetHeight))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    <div className="morph" style={{ height: h }}>
+      <div ref={inner}>
+        <div key={k} className={`mstep ${dir}`}>{children}</div>
+      </div>
+    </div>
+  )
+}
+
 export function SetupPage() {
   const { t, i18n } = useTranslation()
   const qc = useQueryClient()
   const setMe = useSetMe()
   const [step, setStep] = useState<Step>('region')
-  const [reg, setReg] = useState<string>('')
   const [zone, setZone] = useState(browserZone())
   const [mode, setMode] = useState<'team' | 'solo' | null>(null)
   const [f, setF] = useState({ department: '', login: '', first_name: '', last_name: '', password: '', password2: '', is_manager: true })
   const [loginTouched, setLoginTouched] = useState(false)
   const suggested = useMemo(guessRegion, [])
+  const [reg, setReg] = useState<string>(suggested)
   // The wizard always opens in English; the language step switches it.
   useEffect(() => { i18n.changeLanguage('en'); document.documentElement.lang = 'en' }, [i18n])
   const login = loginTouched ? f.login : baseLogin(f.first_name, f.last_name)
@@ -114,14 +134,18 @@ export function SetupPage() {
       qc.setQueryData(['setup'], { needed: false })
     },
   )
-  const pickRegion = (code: string) => {
-    setReg(code)
-    setZone(defaultZone(code))
-    setStep('lang')
+  // steps slide forward or back; the sheet follows the new height
+  const [dir, setDir] = useState<'fwd' | 'back'>('fwd')
+  const go = (s: Step) => {
+    setDir(STEPS.indexOf(s) < STEPS.indexOf(step) ? 'back' : 'fwd')
+    setStep(s)
   }
-  const pickLang = (code: Lang) => {
-    setLanguage(code)
-    setStep('mode')
+  const pickRegion = (code: string) => {
+    setZone(defaultZone(code))
+    // the region's main language becomes the suggestion
+    const first = langGroups(code).own[0]?.code
+    if (first) setLanguage(first)
+    go('lang')
   }
   const langs = langGroups(reg)
   const zones = zoneGroups(reg, zone)
@@ -129,54 +153,43 @@ export function SetupPage() {
 
   return (
     <AuthCard title={t('setup.title')} lead={lead}>
-      <Steps step={step} go={setStep} />
+      <Steps step={step} go={go} />
+      <Morph k={step} dir={dir}>
       {step === 'region' && (
-        <div className="regions" role="radiogroup" aria-label={t('setup.regionLead')}>
-          {REGION_GROUPS.map((g) => (
-            <section key={g.key}>
-              <h3>{t(`region.group.${g.key}`)}</h3>
-              <div className="rgrid">
-                {g.codes.map((c) => (
-                  <button key={c} type="button" role="radio" aria-checked={reg === c}
-                    className={`rcard ${reg === c ? 'on' : ''} ${suggested === c ? 'sug' : ''}`} onClick={() => pickRegion(c)}>
-                    <i aria-hidden>{REGION_MARK[c]}</i>
-                    <span>{t(`region.${c}`)}{suggested === c && <small>{t('setup.suggested')}</small>}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          ))}
+        <div className="stack wpick">
+          <label className="field">{t('setup.steps.region')}
+            <select value={reg} onChange={(e) => setReg(e.target.value)}>
+              {REGION_GROUPS.map((g) => (
+                <optgroup key={g.key} label={t(`region.group.${g.key}`)}>
+                  {g.codes.map((c) => <option key={c} value={c}>{t(`region.${c}`)}{c === suggested && c !== 'world' ? ` · ${t('setup.suggested')}` : ''}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
           <p className="small muted">{t('setup.regionLater')}</p>
+          <button type="button" className="primary big" onClick={() => pickRegion(reg)}>{t('setup.next')}</button>
         </div>
       )}
       {step === 'lang' && (
-        <div className="langpick" role="radiogroup" aria-label={t('setup.langLead')}>
-          <div className="lgrid">
-            {langs.own.map((l) => (
-              <button key={l.code} type="button" role="radio" lang={l.code} aria-checked={i18n.language === l.code}
-                className={`lcard ${i18n.language === l.code ? 'on' : ''}`} onClick={() => pickLang(l.code)}>
-                <b>{l.name}</b>
-              </button>
-            ))}
-          </div>
-          {langs.rest.length > 0 && (
-            <>
-              <h3>{t('setup.otherLangs')}</h3>
-              <div className="lrest">
-                {langs.rest.map((l) => (
-                  <button key={l.code} type="button" role="radio" lang={l.code} aria-checked={i18n.language === l.code}
-                    className={i18n.language === l.code ? 'on' : ''} onClick={() => pickLang(l.code)}>{l.name}</button>
-                ))}
-              </div>
-            </>
-          )}
+        <div className="stack wpick">
+          <label className="field">{t('setup.steps.lang')}
+            <select value={i18n.language} onChange={(e) => setLanguage(e.target.value as Lang)}>
+              {langs.own.length > 0 && langs.rest.length > 0
+                ? <>
+                    <optgroup label={t(`region.${reg}`)}>{langs.own.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}</optgroup>
+                    <optgroup label={t('setup.otherLangs')}>{langs.rest.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}</optgroup>
+                  </>
+                : LANGS.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}
+            </select>
+          </label>
           <p className="small muted">{t('setup.langLater')}</p>
+          <button type="button" className="primary big" onClick={() => go('mode')}>{t('setup.next')}</button>
         </div>
       )}
       {step === 'mode' && (
         <div className="modes" role="radiogroup" aria-label={t('setup.modeLead')}>
           {(['team', 'solo'] as const).map((m) => (
-            <button key={m} type="button" role="radio" aria-checked={mode === m} className={`modecard m-${m}`} onClick={() => { setMode(m); setStep('form') }}>
+            <button key={m} type="button" role="radio" aria-checked={mode === m} className={`modecard m-${m}`} onClick={() => { setMode(m); go('form') }}>
               <span className="mi" aria-hidden>
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   {m === 'team'
@@ -214,6 +227,7 @@ export function SetupPage() {
         <button className="primary big" disabled={busy}>{t('setup.submit')}</button>
       </form>
       )}
+      </Morph>
     </AuthCard>
   )
 }

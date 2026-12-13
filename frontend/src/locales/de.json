@@ -46,7 +46,8 @@
     "suggested": "Ihre Zeitzone",
     "langLead": "Wählen Sie die Sprache der Oberfläche. Jeder kann sie später im Profil ändern.",
     "otherLangs": "Weitere Sprachen",
-    "langLater": "Jede Person wählt ihre Sprache im eigenen Profil."
+    "langLater": "Jede Person wählt ihre Sprache im eigenen Profil.",
+    "next": "Weiter"
   },
   "login": {
     "title": "Anmeldung",
@@ -913,5 +914,10 @@
     },
     "otherZones": "Weitere Zeitzonen",
     "otherLangs": "Weitere Sprachen"
+  },
+  "intro": {
+    "start": "Start",
+    "skip": "Überspringen",
+    "skipIntro": "Intro überspringen"
   }
 }

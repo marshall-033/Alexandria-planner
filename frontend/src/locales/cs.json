@@ -46,7 +46,8 @@
     "suggested": "vaše časové pásmo",
     "langLead": "Vyberte jazyk rozhraní. Každý si ho může později změnit v profilu.",
     "otherLangs": "Další jazyky",
-    "langLater": "Každý si jazyk vybírá ve svém profilu."
+    "langLater": "Každý si jazyk vybírá ve svém profilu.",
+    "next": "Další"
   },
   "login": {
     "title": "Přihlášení",
@@ -913,5 +914,10 @@
     },
     "otherZones": "Další časová pásma",
     "otherLangs": "Další jazyky"
+  },
+  "intro": {
+    "start": "Začít",
+    "skip": "Přeskočit",
+    "skipIntro": "Přeskočit úvod"
   }
 }
