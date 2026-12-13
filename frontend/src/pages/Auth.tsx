@@ -113,7 +113,7 @@ export function SetupPage() {
   const [step, setStep] = useState<Step>('region')
   const [zone, setZone] = useState(browserZone())
   const [mode, setMode] = useState<'team' | 'solo' | null>(null)
-  const [f, setF] = useState({ department: '', login: '', first_name: '', last_name: '', password: '', password2: '', is_manager: true })
+  const [f, setF] = useState({ department: '', login: '', first_name: '', last_name: '', password: '', password2: '', is_manager: true, demo: false })
   const [loginTouched, setLoginTouched] = useState(false)
   const suggested = useMemo(guessRegion, [])
   const [reg, setReg] = useState<string>(suggested)
@@ -223,6 +223,9 @@ export function SetupPage() {
           <ZoneSelect groups={zones} value={zone} region={reg} onChange={setZone} />
         </label>
         {mode === 'team' && <label className="check"><input type="checkbox" checked={f.is_manager} onChange={set('is_manager')} />{t('setup.isManager')}</label>}
+        <label className="check demo-check"><input type="checkbox" checked={f.demo} onChange={set('demo')} />
+          <span><b>{t('setup.demo')}</b><small>{t(mode === 'team' ? 'setup.demoTeam' : 'setup.demoSolo')}</small></span>
+        </label>
         {error && <div className="error">{error}</div>}
         <button className="primary big" disabled={busy}>{t('setup.submit')}</button>
       </form>
@@ -235,11 +238,13 @@ export function SetupPage() {
 export function LoginPage() {
   const { t } = useTranslation()
   const setMe = useSetMe()
-  const [login, setLogin] = useState('')
-  const [password, setPassword] = useState('')
+  const demo = useQueryClient().getQueryData<{ demo?: { login: string; password: string } | null }>(['setup'])?.demo
+  const [login, setLogin] = useState(demo?.login ?? '')
+  const [password, setPassword] = useState(demo?.password ?? '')
   const { submit, error, busy } = useSubmit(() => api<Me>('auth/login', { body: { login, password } }), setMe)
   return (
     <AuthCard title="">
+      {demo && <p className="demo-note">{t('demo.note')} <b>{demo.login}</b> / <b>{demo.password}</b></p>}
       <form className="stack" onSubmit={submit} aria-label={t('login.title')}>
         <label className="field">{t('login.login')}<input required autoFocus autoComplete="username" value={login} onChange={(e) => setLogin(e.target.value)} /></label>
         <label className="field">{t('login.password')}<input required type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>

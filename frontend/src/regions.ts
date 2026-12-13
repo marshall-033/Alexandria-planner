@@ -79,3 +79,8 @@ export function langGroups(code: string | null | undefined) {
     rest: LANGS.filter((l) => !own.includes(l.code)),
   }
 }
+
+/** Regions where Telegram may be blocked: only there the WireGuard backup route is offered.
+ *  Installs set up before regions existed (null) keep seeing it. */
+export const TUNNEL_REGIONS = ['russia', 'belarus', 'kazakhstan', 'central_asia', 'caucasus']
+export const tunnelOffered = (code: string | null | undefined) => !code || TUNNEL_REGIONS.includes(code)

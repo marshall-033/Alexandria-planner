@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 
 from . import __version__
 from . import calendar
-from .api import admin, auth, channels, extras, notifications, profile, setup, stats, stickers, telegram, updates as admin_updates
+from .api import admin, auth, channels, extras, hooks, notifications, profile, setup, stats, stickers, telegram, updates as admin_updates
 from .config import get_settings
 from .db import get_engine, sessionmaker
 
@@ -56,7 +56,7 @@ async def lifespan(app: FastAPI):
 
 
 def start_workers() -> list[asyncio.Task]:
-    from . import digest, dispatch, live, updates
+    from . import digest, dispatch, live, mailin, updates
     from .db import sessionmaker
     from .telegram import runner
 
@@ -65,7 +65,12 @@ def start_workers() -> list[asyncio.Task]:
         asyncio.create_task(dispatch.loop(sessionmaker(), live.wakeup)),
         asyncio.create_task(runner.run(sessionmaker())),
         asyncio.create_task(digest.loop(sessionmaker())),
+        asyncio.create_task(mailin.loop(sessionmaker())),
     ]
+    if get_settings().demo:
+        from . import demo
+
+        tasks.append(asyncio.create_task(demo.loop(sessionmaker())))
     if updates.should_start_loop():
         tasks.append(asyncio.create_task(updates.loop(sessionmaker())))
     return tasks
@@ -122,7 +127,7 @@ def create_app() -> FastAPI:
     docs = st.api_docs  # the API schema is a map for attackers: off unless the operator wants it
     app = FastAPI(title="Alexandria Planner", version=__version__, lifespan=lifespan, docs_url="/api/docs" if docs else None,
                   openapi_url="/api/openapi.json" if docs else None, redoc_url=None)
-    for r in (setup.router, auth.router, profile.router, admin.router, stickers.router, extras.router, notifications.router, telegram.router,
+    for r in (setup.router, hooks.router, auth.router, profile.router, admin.router, stickers.router, extras.router, notifications.router, telegram.router,
               stats.router, channels.router, admin_updates.router, calendar.router):
         app.include_router(r)
 
@@ -140,6 +145,15 @@ def create_app() -> FastAPI:
                 resp = await proxy.forward(request, st.beta_url)
                 if resp is not None:
                     return resp
+            return await call_next(request)
+
+    if st.demo:
+        from . import demo
+
+        @app.middleware("http")
+        async def demo_lock(request, call_next):
+            if demo.locked(request.method, request.url.path):
+                return JSONResponse({"detail": "demo.locked"}, status_code=403)
             return await call_next(request)
 
     @app.middleware("http")

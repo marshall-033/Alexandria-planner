@@ -34,7 +34,7 @@ async def check_department(db: DB, dept_id: int | None) -> None:
 
 @router.get("/users", response_model=list[UserOut])
 async def list_users(db: DB, _: AdminUser) -> list[User]:
-    return list(await db.scalars(select(User).where(User.deleted_at.is_(None)).order_by(User.display_name)))
+    return list(await db.scalars(select(User).where(User.deleted_at.is_(None), User.is_bot.is_(False)).order_by(User.display_name)))
 
 
 @router.get("/login-suggestion")

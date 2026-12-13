@@ -19,6 +19,7 @@ router = APIRouter(prefix="/api/setup", tags=["setup"])
 
 class SetupState(BaseModel):
     needed: bool
+    demo: dict | None = None  # public demo: the shared sign-in, shown on the login page
 
 
 async def setup_needed(db: DB) -> bool:
@@ -27,6 +28,12 @@ async def setup_needed(db: DB) -> bool:
 
 @router.get("", response_model=SetupState)
 async def state(db: DB) -> SetupState:
+    from ..config import get_settings
+
+    if get_settings().demo:
+        from ..demo import DEMO_LOGIN, DEMO_PASSWORD
+
+        return SetupState(needed=False, demo={"login": DEMO_LOGIN, "password": DEMO_PASSWORD})
     return SetupState(needed=await setup_needed(db))
 
 
@@ -71,6 +78,11 @@ async def run_setup(data: SetupIn, request: Request, response: Response, db: DB)
     await db.flush()
     if dept is not None and data.is_manager:
         dept.manager_id = user.id
+    if data.demo:
+        from ..demo import seed
+
+        await db.flush()
+        await seed(db, user, data.mode if team and data.is_manager else "solo")
     s = await start_session(db, request, response, user)
     await db.commit()
     return await me_out(db, s)

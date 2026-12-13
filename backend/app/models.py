@@ -198,6 +198,13 @@ class User(Base):
     streak_best: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     streak_last: Mapped[date | None] = mapped_column(Date)
 
+    # a sender account for messages from other systems (Zabbix, mail): never signs in, hidden from people lists
+    is_bot: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    # where the password is checked: local (argon2 hash here) or ldap (the company directory)
+    auth_source: Mapped[str] = mapped_column(String(8), default="local", server_default="local")
+    # last weekly review the person finished
+    review_at: Mapped[date | None] = mapped_column(Date)
+
     failed_logins: Mapped[int] = mapped_column(Integer, default=0)
     locked_until: Mapped[datetime | None] = mapped_column(UTCDateTime())
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
@@ -233,8 +240,10 @@ class User(Base):
 
     @property
     def needs_2fa(self) -> bool:
-        """2FA is mandatory for managers and admins (SPEC §4)."""
-        return self.is_admin or self.role == Role.manager
+        """2FA is mandatory for managers and admins (SPEC §4); the public demo shares one account, so not there."""
+        from .config import get_settings
+
+        return (self.is_admin or self.role == Role.manager) and not get_settings().demo
 
 
 class AuthSession(Base):
@@ -304,6 +313,10 @@ class Sticker(Base):
     resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     closed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     recurrence_id: Mapped[int | None] = mapped_column(ForeignKey("recurrences.id", ondelete="SET NULL", use_alter=True), index=True)
+    # where it came from when not typed in the app: "hook", "mail", "import:trello", "share", "demo"
+    source: Mapped[str | None] = mapped_column(String(40))
+    # last automatic reminder to the delegate who has not reported yet
+    nudged_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
 
     author: Mapped[User] = relationship(lazy="joined")
     placements: Mapped[list["Placement"]] = relationship(
@@ -480,3 +493,24 @@ class UserAvatar(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     mime: Mapped[str] = mapped_column(String(16))
     data: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class Hook(Base):
+    """An inbound address for another system: every POST to /api/hooks/<token> becomes a sticker.
+    The sticker's author is the hook's own sender account (a bot user), the recipient is `user`."""
+    __tablename__ = "hooks"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(60))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)  # sha256 of the secret part of the URL
+    bot_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    urgent: Mapped[bool] = mapped_column(Boolean, default=False)
+    important: Mapped[bool] = mapped_column(Boolean, default=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+    last_used_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    count: Mapped[int] = mapped_column(Integer, default=0)
+
+    bot: Mapped[User] = relationship(foreign_keys=[bot_id], lazy="joined")
+    user: Mapped[User] = relationship(foreign_keys=[user_id], lazy="joined")

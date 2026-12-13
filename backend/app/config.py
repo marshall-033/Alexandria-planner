@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     # background work (scheduler, notifications, Telegram, digests). Off on beta: one Telegram token, one poller
     worker: bool = True
     backup_keep: int = 10                # pre-migration backups kept in /data/backups
+    # public demo: a made-up company that resets every `demo_reset_hours`; settings that reach outside are locked
+    demo: bool = False
+    demo_reset_hours: int = 24
     api_docs: bool = False               # /api/docs and /api/openapi.json (off: no API map for strangers)
     # failed sign-ins (password or 2FA code) from one IP before it is paused; per-account locking works on top
     ip_max_failures: int = 20

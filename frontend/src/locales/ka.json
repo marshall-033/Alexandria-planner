@@ -47,7 +47,10 @@
     "langLead": "აირჩიეთ ინტერფეისის ენა. მოგვიანებით ყველას შეუძლია მისი შეცვლა პროფილში.",
     "otherLangs": "სხვა ენები",
     "langLater": "თითოეული თავის ენას პროფილში ირჩევს.",
-    "next": "შემდეგი"
+    "next": "შემდეგი",
+    "demo": "Start with an example",
+    "demoTeam": "Three made-up colleagues and a dozen stickers in every state. Delete them whenever you like.",
+    "demoSolo": "A few example tasks in every quadrant. Delete them whenever you like."
   },
   "login": {
     "title": "შესვლა",
@@ -919,5 +922,62 @@
     "start": "დაწყება",
     "skip": "გამოტოვება",
     "skipIntro": "ინტროს გამოტოვება"
+  },
+  "integ": {
+    "tab": "Integrations",
+    "hooks": "Stickers from other systems",
+    "hooksHint": "Each address turns a request from another system into a sticker: monitoring alerts, website forms, scripts. The sender appears as the author.",
+    "count_one": "{{count}} sticker",
+    "count_few": "{{count}} stickers",
+    "count_many": "{{count}} stickers",
+    "count_other": "{{count}} stickers",
+    "urlOnce": "The address is shown once. Copy it into the other system now.",
+    "example": "Example request",
+    "copy": "Copy",
+    "copied": "Copied",
+    "pause": "Pause",
+    "resume": "Resume",
+    "renew": "New address",
+    "remove": "Remove",
+    "name": "Sender name",
+    "to": "Whose inbox",
+    "quadrant": "Default quadrant",
+    "add": "Create address"
+  },
+  "mail": {
+    "title": "Stickers from mail",
+    "hint": "The Planner reads a mailbox every two minutes. Each unread letter becomes a sticker with its attachments: forward a letter there and it lands in the inbox.",
+    "how": "If the sender's address matches someone's e-mail in the Planner, the sticker is theirs; other senders appear by name. Use a separate mailbox: letters are marked as read.",
+    "host": "IMAP server",
+    "port": "Port",
+    "folder": "Folder",
+    "user": "Mailbox login",
+    "password": "Password",
+    "ssl": "Encrypted connection (SSL)",
+    "address": "Address people forward to",
+    "connect": "Connect",
+    "save": "Save and check",
+    "off": "Disconnect",
+    "ok": "Connected. Unread letters waiting: {{count}}.",
+    "failed": "The mail server refused:",
+    "working": "Working",
+    "checked": "checked",
+    "no_password": "Enter the mailbox password."
+  },
+  "demo": {
+    "note": "Public demo: a made-up company that starts over every night. Sign in as",
+    "locked": "Not available in the public demo."
+  },
+  "waiting": {
+    "title": "Waiting on others",
+    "note": "delegated or asked",
+    "empty": "Nobody owes you an answer right now.",
+    "delegated": "delegated",
+    "asked": "asked",
+    "today": "today",
+    "days_one": "{{count}} day quiet",
+    "days_few": "{{count}} days quiet",
+    "days_many": "{{count}} days quiet",
+    "days_other": "{{count}} days quiet"
   }
 }

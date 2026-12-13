@@ -7,6 +7,7 @@ import { errorText, useMe, useSolo } from '../session'
 import { Avatar } from '../Shell'
 import AdminTelegram from './AdminTelegram'
 import AdminChannels from './AdminChannels'
+import AdminIntegrations from './AdminIntegrations'
 import AdminUpdateNotice from '../components/AdminUpdateNotice'
 import { stamp } from '../dates'
 import { REGION_GROUPS } from '../regions'
@@ -23,6 +24,7 @@ export default function AdminPage({ me }: { me: User }) {
         {!solo && <NavLink to="/admin/departments">{t('admin.departments')}</NavLink>}
         <NavLink to={solo ? '/admin' : '/admin/mode'} end>{t('mode.tab')}</NavLink>
         <NavLink to="/admin/logins">{t('admin.logins')}</NavLink>
+        <NavLink to="/admin/integrations">{t('integ.tab')}</NavLink>
         <NavLink to="/admin/telegram">Telegram</NavLink>
         <NavLink to="/admin/updates">{t('ch.tab')}</NavLink>
       </div>
@@ -31,6 +33,7 @@ export default function AdminPage({ me }: { me: User }) {
         <Route path="mode" element={<ModePanel />} />
         <Route path="departments" element={<Departments />} />
         <Route path="logins" element={<Logins />} />
+        <Route path="integrations" element={<AdminIntegrations />} />
         <Route path="telegram" element={<AdminTelegram />} />
         <Route path="updates" element={<AdminChannels />} />
       </Routes>

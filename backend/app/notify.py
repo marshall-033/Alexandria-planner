@@ -35,6 +35,7 @@ RULES: dict[str, str] = {
     "escalated": "rd",
     "woken": "r",
     "deadline": "ardv",
+    "nudge": "d",
 }
 
 TEXTS: dict[str, dict[str, str]] = texts("notify")
@@ -77,6 +78,7 @@ def render(n: Notification, locale: str) -> tuple[str, str]:
         until=d.get("until", ""),
         deadline=d.get("deadline") or tx["none"],
         version=d.get("version", ""),
+        days=d.get("days", ""),
     )
     body = f"№{n.sticker.id} {n.sticker.title}" if n.sticker else ""
     if d.get("text"):

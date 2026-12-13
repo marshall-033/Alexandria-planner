@@ -81,6 +81,7 @@ class RegionIn(BaseModel):
 class SetupIn(BaseModel):
     region: str = Field(default="world", pattern=REGION_PATTERN)
     mode: Literal["team", "solo"] = "team"
+    demo: bool = False  # fill the new install with example colleagues and stickers
     department: str = Field(default="", max_length=120)  # the team's name; required for a team
     login: str | None = Field(default=None, min_length=2, max_length=64, pattern=r"^[A-Za-z0-9._-]+$")  # None = generate
     first_name: str = Field(min_length=1, max_length=60)

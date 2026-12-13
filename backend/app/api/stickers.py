@@ -128,6 +128,7 @@ class StickerOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     recipients: list[UserBrief]
+    delegates: list[UserBrief] = []
     my_role: str  # author | recipient | delegate | viewer
     my_quadrant: Quadrant | None
     comments: int = 0
@@ -135,6 +136,7 @@ class StickerOut(BaseModel):
     checklist_total: int = 0
     checklist_done: int = 0
     repeat_id: int | None = None
+    source: str | None = None
 
 
 class StickerDetail(StickerOut):
@@ -164,9 +166,11 @@ def out(s: Sticker, user: User, counts: dict | None = None) -> dict:
         snoozed_until=s.snoozed_until, outcome=s.outcome, reject_reason=s.reject_reason,
         created_at=s.created_at, updated_at=s.updated_at,
         recipients=[r.user for r in lc.recipients(s)],
+        delegates=[p.user for p in s.placements if p.role == PlacementRole.delegate],
         my_role=my_role(s, user, p),
         my_quadrant=p.quadrant if p else None,
         repeat_id=s.recurrence_id,
+        source=s.source,
         **(counts or {}),
     )
 

@@ -187,3 +187,25 @@ async def test_attachments(client, team):
     r = await ivan.post(f"/api/stickers/{sid}/attachments", files={"file": ("x.html", b"<script>", "text/html")})
     r = await client.get(f"/api/attachments/{r.json()['id']}")
     assert r.headers["content-type"] == "application/octet-stream" and r.headers["content-disposition"].startswith("attachment")
+
+
+async def test_delegate_reminder(client, team):
+    ivan_id, ivan = team["ivan"]
+    petr_id, petr = team["petr"]
+    s = (await ivan.post("/api/stickers", json={"title": "Check the server"})).json()
+    await client.put(f"/api/stickers/{s['id']}/place", json={"quadrant": "delegate"})
+    assert (await act(client, s["id"], "delegate", user_id=petr_id)).status_code == 200
+    async with dbmod.sessionmaker()() as db:
+        assert (await lc.tick(db))["nudged"] == 0
+        st = await db.get(lc.Sticker, s["id"])
+        from datetime import datetime, timezone
+        from sqlalchemy import update
+        old = datetime.now(timezone.utc) - timedelta(days=4)
+        await db.execute(update(lc.Sticker).where(lc.Sticker.id == s["id"]).values(updated_at=old))
+        await db.commit()
+        assert (await lc.tick(db))["nudged"] == 1
+        assert (await lc.tick(db))["nudged"] == 0  # once per quiet period
+    notes = (await petr.get("/api/notifications")).json()
+    assert any(n["event"] == "nudge" for n in notes["items"])
+    board = (await client.get("/api/board")).json()
+    assert next(x for x in board if x["id"] == s["id"])["delegates"][0]["id"] == petr_id

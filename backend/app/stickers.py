@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from fastapi import HTTPException
 
 from . import notify
-from sqlalchemy import select
+from sqlalchemy import or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .config import get_settings
@@ -60,7 +60,7 @@ PERSONAL = {
 
 MAX_UPLOAD = 25 * 1024 * 1024
 
-DEFAULTS = {"escalate_days": 2, "autoclose_days": 3}
+DEFAULTS = {"escalate_days": 2, "autoclose_days": 3, "followup_days": 3}
 
 
 async def get_setting(db: AsyncSession, key: str) -> int:
@@ -314,7 +314,7 @@ async def tick(db: AsyncSession, today: date | None = None) -> dict:
     today = today or date.today()
     escalate_days = await get_setting(db, "escalate_days")
     autoclose_days = await get_setting(db, "autoclose_days")
-    stats = {"escalated": 0, "woken": 0, "closed": 0}
+    stats = {"escalated": 0, "woken": 0, "closed": 0, "nudged": 0}
 
     q = select(Sticker).where(
         Sticker.status.in_(ACTIVE),
@@ -342,6 +342,19 @@ async def tick(db: AsyncSession, today: date | None = None) -> dict:
         notify.emit(db, s, None, "woken")
         stats["woken"] += 1
 
+    # a delegate who has gone quiet hears about it every `followup_days` until they report
+    followup_days = await get_setting(db, "followup_days")
+    if followup_days > 0:
+        quiet = utcnow() - timedelta(days=followup_days)
+        q = select(Sticker).where(Sticker.status == Status.delegated, Sticker.updated_at <= quiet,
+                                  or_(Sticker.nudged_at.is_(None), Sticker.nudged_at <= quiet))
+        for s in list(await db.scalars(q)):
+            # a reminder is not activity: keep updated_at, so the count of quiet days stays true
+            await db.execute(update(Sticker).where(Sticker.id == s.id).values(nudged_at=utcnow(), updated_at=Sticker.updated_at)
+                             .execution_options(synchronize_session=False))
+            notify.emit(db, s, None, "nudge", days=(utcnow() - s.updated_at).days)
+            stats["nudged"] += 1
+
     limit = utcnow() - timedelta(days=autoclose_days)
     q = select(Sticker).where(Sticker.status == Status.resolved, Sticker.resolved_at <= limit)
     for s in await db.scalars(q):
@@ -353,17 +366,19 @@ async def tick(db: AsyncSession, today: date | None = None) -> dict:
 
 
 async def create(db: AsyncSession, user: User, *, title: str, body: str = "", urgent: bool = False, important: bool = False,
-                 deadline: date | None = None, personal: bool = False, recipient_ids: list[int] | None = None) -> Sticker:
+                 deadline: date | None = None, personal: bool = False, recipient_ids: list[int] | None = None,
+                 source: str | None = None) -> Sticker:
     """New sticker from the web or the bot. Without recipients it goes to the author's department manager.
     In a personal diary (solo mode) every sticker is a personal one."""
     from .mode import get_mode
 
-    if not personal and await get_mode(db) == "solo":
+    solo = await get_mode(db) == "solo"
+    if not personal and solo and not user.is_bot:
         personal = True
     s = Sticker(
         kind=Kind.personal if personal else Kind.normal,
         title=title.strip()[:200], body=body.strip(), author_id=user.id,
-        author_urgent=urgent, author_important=important, deadline=deadline,
+        author_urgent=urgent, author_important=important, deadline=deadline, source=source,
     )
     if personal:
         q = Quadrant.from_flags(urgent, important)
@@ -380,6 +395,11 @@ async def create(db: AsyncSession, user: User, *, title: str, body: str = "", ur
                 ids.append(dep.id)
                 subs.append((r, dep))
         s.placements = [Placement(user_id=uid, role=PlacementRole.recipient) for uid in ids]
+        if solo:  # a diary has no inbox: a message from another system lands straight on the board
+            q = Quadrant.from_flags(urgent, important)
+            s.status, s.decided_quadrant = Status.triaged, q
+            for p in s.placements:
+                p.quadrant = q
     db.add(s)
     await db.flush()
     audit(db, s, user, "created", recipients=[p.user_id for p in s.placements])

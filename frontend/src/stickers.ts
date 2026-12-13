@@ -41,6 +41,7 @@ export interface StickerSummary {
   created_at: string
   updated_at: string
   recipients: UserBrief[]
+  delegates?: UserBrief[]
   my_role: MyRole
   my_quadrant: Quadrant | null
   comments: number
@@ -48,6 +49,7 @@ export interface StickerSummary {
   checklist_total: number
   checklist_done: number
   repeat_id: number | null
+  source?: string | null
 }
 
 export interface ChecklistItem { id: number; text: string; done: boolean; position: number }

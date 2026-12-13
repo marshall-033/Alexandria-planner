@@ -2,7 +2,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api, ApiError } from '../api'
-import { errorText } from '../session'
+import { errorText, useMe } from '../session'
+import { tunnelOffered } from '../regions'
 
 interface TgStatus { configured: boolean; username: string | null; token: string | null }
 
@@ -108,6 +109,7 @@ function TunnelCard() {
   const fileRef = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const region = useMe().data?.region
   const run = async (fn: () => Promise<string>) => {
     setBusy(true)
     setMsg(null)
@@ -131,6 +133,8 @@ function TunnelCard() {
   })
   if (!st.data) return null
   const d = st.data
+  // a workaround for countries where Telegram is blocked; elsewhere it only confuses (kept if already set up)
+  if (!tunnelOffered(region) && !d.configured) return null
   const routeKey = !d.configured || d.mode === 'off' ? null : d.route === 'tunnel' ? 'tunnel' : 'direct'
   return (
     <div className="card stack">

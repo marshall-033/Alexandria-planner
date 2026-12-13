@@ -191,6 +191,11 @@ export default function BoardPage({ user }: { user: User }) {
   const triaged = (board.data ?? []).filter((s) => s.my_quadrant !== null).length
   const overdue = (board.data ?? []).filter((s) => s.overdue).length
   const waitingMe = (sent.data ?? []).filter((s) => s.status === 'needs_info').length
+  // what I handed to others or asked about and still have no answer to, longest silence first
+  const waitingOthers = useMemo(() => (board.data ?? [])
+    .filter((s) => s.my_role === 'recipient' && (s.status === 'delegated' || s.status === 'needs_info'))
+    .sort((a, b) => a.updated_at.localeCompare(b.updated_at)), [board.data])
+  const [showWaiting, setShowWaiting] = useState(false)
   const dragged = dragId !== null ? board.data?.find((s) => s.id === dragId) : undefined
 
   const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: user.timezone }).format(new Date()))
@@ -239,7 +244,29 @@ export default function BoardPage({ user }: { user: User }) {
         {solo && <div className="kpi"><small>{t('quadrant.plan')}</small><b>{byQ.plan.length}</b><em>{t('quadrant.verb.plan')}</em></div>}
         <div className="kpi"><small>{t('board.kpi.overdue')}</small><b className={overdue ? 'late' : ''}>{overdue}</b><em>{t('board.kpi.overdueNote')}</em></div>
         {!solo && <Link to="/sent" className="kpi link"><small>{t('board.kpi.waitingMe')}</small><b className={waitingMe ? 'late' : ''}>{waitingMe}</b><em>{t('board.kpi.waitingMeNote')}</em></Link>}
+        {!solo && (
+          <button type="button" className={`kpi link ${showWaiting ? 'on' : ''}`} aria-expanded={showWaiting} onClick={() => setShowWaiting((v) => !v)}>
+            <small>{t('waiting.title')}</small><b>{waitingOthers.length}</b><em>{t('waiting.note')}</em>
+          </button>
+        )}
       </div>
+      {showWaiting && !solo && (
+        <section className="waiting" aria-label={t('waiting.title')}>
+          {waitingOthers.length === 0 && <p className="muted">{t('waiting.empty')}</p>}
+          {waitingOthers.map((s) => {
+            const days = Math.floor((Date.now() - new Date(s.updated_at).getTime()) / 86400000)
+            const who = s.status === 'delegated' ? s.delegates?.[0]?.display_name ?? '' : s.author.display_name
+            return (
+              <button key={s.id} type="button" className="wrow" onClick={() => openSticker(s.id)}>
+                <span className={`wtag ${s.status}`}>{t(s.status === 'delegated' ? 'waiting.delegated' : 'waiting.asked')}</span>
+                <b>{s.title}</b>
+                <span className="muted">{who}</span>
+                <span className={`wdays ${days >= 3 ? 'late' : ''}`}>{days === 0 ? t('waiting.today') : t('waiting.days', { count: days })}</span>
+              </button>
+            )
+          })}
+        </section>
+      )}
 
       <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDragId(null)}>
         {!solo && <section className="tray" aria-label={t('board.inbox')}>
