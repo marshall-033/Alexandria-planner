@@ -30,12 +30,14 @@ def pending_step(s: AuthSession) -> str | None:
 
 async def me_out(db, s: AuthSession) -> MeOut:
     from ..mode import get_mode
+    from ..ai import load as ai_cfg
     from ..regions import get_region
 
     return MeOut(
         user=UserOut.model_validate(s.user), verified=s.verified, pending=pending_step(s), channel=get_settings().channel,
         mode=await get_mode(db),
         region=await get_region(db),
+        ai=(await ai_cfg(db))["enabled"],
     )
 
 

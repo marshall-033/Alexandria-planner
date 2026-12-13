@@ -72,6 +72,7 @@ export interface Me {
   channel: string
   mode: 'team' | 'solo'
   region: string | null
+  ai?: boolean
 }
 
 export interface Department {

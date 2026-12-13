@@ -1091,5 +1091,38 @@
     "failed": "Could not connect. The server said:",
     "profileNote": "You sign in with your work password from the company directory. Change it the usual way at work.",
     "filter_needs_login": "The search filter must contain {login}."
+  },
+  "ai": {
+    "suggest": "Ask AI",
+    "thinking": "Thinking…",
+    "apply": "Apply",
+    "dismiss": "No, thanks",
+    "summarize": "Summarize the discussion",
+    "summaryTitle": "In short",
+    "hide": "Hide",
+    "failed": "The AI helper did not answer. Try again later or ask the admin.",
+    "off": "The AI helper is not connected.",
+    "nothing": "There is no discussion here yet."
+  },
+  "aiAdmin": {
+    "tab": "AI",
+    "title": "AI helper",
+    "hint": "When connected, people get two buttons: “Ask AI” while writing a sticker (it suggests a quadrant and a deadline) and “Summarize the discussion” on long threads. Works with your own Ollama or LM Studio, or any OpenAI-compatible service.",
+    "privacy": "Only the text of the sticker someone clicked on is sent, and only at that moment. With a local model nothing leaves your network.",
+    "on": "Connected: {{model}}",
+    "where": "Where the model runs",
+    "preset": {
+      "ollama": "Ollama",
+      "lmstudio": "LM Studio",
+      "openai": "OpenAI and compatible"
+    },
+    "url": "API address",
+    "model": "Model",
+    "key": "API key",
+    "keyPh": "not needed for Ollama",
+    "save": "Check and connect",
+    "off": "Disconnect",
+    "ok": "The model answered. The AI helper is on.",
+    "failed": "The model did not answer:"
   }
 }

@@ -790,3 +790,15 @@ button.kpi { border: 0; font: inherit; text-align: left; cursor: pointer; color:
 .imp-pre li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
 .imp-pre li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .imp-pre small { color: var(--muted); white-space: nowrap; }
+/* ---------- AI helper */
+.label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.label-row .label { margin: 0; }
+.ai-box { display: grid; gap: 8px; justify-items: start; }
+.thread > .ai-box { margin-bottom: 12px; }
+.ai-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; font-size: 13.5px; }
+.ai-out { width: 100%; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--q-plan) 28%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--line); animation: pop .25s ease-out; }
+.ai-out p { margin: 0 0 6px; }
+.ai-out .label { display: flex; align-items: center; gap: 6px; }
+.ai-text { white-space: pre-wrap; line-height: 1.5; }
+.ai-act { display: flex; gap: 8px; margin-top: 8px; }

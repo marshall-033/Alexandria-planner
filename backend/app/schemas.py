@@ -73,6 +73,7 @@ class MeOut(BaseModel):
     channel: str
     mode: Literal["team", "solo"] = "team"
     region: str | None = None  # None: installed before regions existed
+    ai: bool = False  # the admin has connected an AI helper
 
 
 class RegionIn(BaseModel):

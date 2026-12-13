@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api } from '../api'
-import { errorText } from '../session'
+import { errorText, useMe } from '../session'
+import { AiSummary } from './Ai'
 import {
   QUADRANTS, addDays, dateTime, avaStyle, avaText, looks, shortDate, uploadFile, useAction, useDirectory, useInvalidateStickers,
   useMove, useSticker, ruleText, type Attachment, type Outcome, type StickerDetail, type Status,
@@ -241,6 +242,7 @@ function RepeatLine({ s }: { s: StickerDetail }) {
 
 export default function StickerSheet({ id, onClose }: { id: number; onClose: () => void }) {
   const { t, i18n } = useTranslation()
+  const aiOn = !!useMe().data?.ai
   const q = useSticker(id)
   const move = useMove()
   const instantRun = useAction(id)
@@ -313,6 +315,7 @@ export default function StickerSheet({ id, onClose }: { id: number; onClose: () 
             )}
           </div>
           <div className="thread">
+            {aiOn && s.thread.filter((c) => c.body).length >= 3 && <AiSummary key={s.id} id={s.id} />}
             {s.thread.map((c) => (
               <div key={c.id} className={`msg k-${c.kind}`}>
                 <span className="ava" style={avaStyle(c.author)}>{avaText(c.author)}</span>

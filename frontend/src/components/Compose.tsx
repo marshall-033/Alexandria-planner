@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { api, type Department, type User } from '../api'
 import { weekdays } from '../dates'
 import { findDate, stripDate } from '../quickdate'
-import { errorText, useSolo } from '../session'
+import { errorText, useMe, useSolo } from '../session'
+import { AiSuggest } from './Ai'
 import {
   isoDate, ruleText, shortDate, uploadFile, useDirectory, useInvalidateStickers,
   type Freq, type Rule, type StickerDetail, type Template,
@@ -55,6 +56,7 @@ export default function Compose({ user, onClose, onCreated, initial }: { user: U
   const [monthday, setMonthday] = useState(() => new Date().getDate())
   const [ignored, setIgnored] = useState<string | null>(null) // title for which the user dismissed the word date
   const [busy, setBusy] = useState(false)
+  const aiOn = !!useMe().data?.ai
   const [err, setErr] = useState<unknown>(null)
   const [saved, setSaved] = useState(false)
   const input = useRef<HTMLInputElement>(null)
@@ -210,7 +212,13 @@ export default function Compose({ user, onClose, onCreated, initial }: { user: U
             </div>
           </div>
           <div>
-            <p className="label">{t(target === 'me' ? 'compose.selfEstimate' : 'compose.estimate')}</p>
+            <div className="label-row">
+              <p className="label">{t(target === 'me' ? 'compose.selfEstimate' : 'compose.estimate')}</p>
+              {aiOn && <AiSuggest title={title} body={body} onPick={(q, dl) => {
+                setUrgent(q === 'do' || q === 'delegate'); setImportant(q === 'do' || q === 'plan')
+                if (dl && !deadline) setDeadline(dl)
+              }} />}
+            </div>
             <div className="toggles">
               <button type="button" className={`tgl ${urgent ? 'on' : ''}`} aria-pressed={urgent} onClick={() => setUrgent(!urgent)}>{t('compose.urgent')}</button>
               <button type="button" className={`tgl ${important ? 'on' : ''}`} aria-pressed={important} onClick={() => setImportant(!important)}>{t('compose.important')}</button>
