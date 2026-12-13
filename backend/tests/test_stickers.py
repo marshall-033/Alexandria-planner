@@ -209,3 +209,14 @@ async def test_delegate_reminder(client, team):
     assert any(n["event"] == "nudge" for n in notes["items"])
     board = (await client.get("/api/board")).json()
     assert next(x for x in board if x["id"] == s["id"])["delegates"][0]["id"] == petr_id
+
+
+async def test_search(client, team):
+    ivan_id, ivan = team["ivan"]
+    petr_id, petr = team["petr"]
+    a = (await ivan.post("/api/stickers", json={"title": "Отпуск в июле", "body": "две недели"})).json()
+    await petr.post("/api/stickers", json={"title": "Отпуск Петра", "personal": True})
+    found = [s["id"] for s in (await ivan.get("/api/search", params={"q": "отпуск"})).json()]
+    assert found == [a["id"]]  # Petr's personal sticker is not Ivan's business
+    assert [s["id"] for s in (await client.get("/api/search", params={"q": f"№{a['id']}"})).json()] == [a["id"]]
+    assert [s["id"] for s in (await client.get("/api/search", params={"q": "недели"})).json()] == [a["id"]]

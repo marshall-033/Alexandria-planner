@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 
 from . import __version__
 from . import calendar
-from .api import admin, auth, channels, extras, hooks, notifications, profile, setup, stats, stickers, telegram, updates as admin_updates
+from .api import admin, auth, channels, extras, hooks, notifications, review, profile, setup, stats, stickers, telegram, updates as admin_updates
 from .config import get_settings
 from .db import get_engine, sessionmaker
 
@@ -127,7 +127,7 @@ def create_app() -> FastAPI:
     docs = st.api_docs  # the API schema is a map for attackers: off unless the operator wants it
     app = FastAPI(title="Alexandria Planner", version=__version__, lifespan=lifespan, docs_url="/api/docs" if docs else None,
                   openapi_url="/api/openapi.json" if docs else None, redoc_url=None)
-    for r in (setup.router, hooks.router, auth.router, profile.router, admin.router, stickers.router, extras.router, notifications.router, telegram.router,
+    for r in (setup.router, hooks.router, review.router, auth.router, profile.router, admin.router, stickers.router, extras.router, notifications.router, telegram.router,
               stats.router, channels.router, admin_updates.router, calendar.router):
         app.include_router(r)
 
@@ -174,6 +174,11 @@ def create_app() -> FastAPI:
     if static.is_dir():
         # <base href> tells the SPA where it lives, so the app works under any sub-path behind a proxy
         index_html = (static / "index.html").read_text().replace('<base href="/" />', f'<base href="{st.root_path}/" />')
+
+        @app.post("/share-target", include_in_schema=False)
+        async def share_fallback():
+            # the service worker normally answers this; without it (first visit) just open the app
+            return RedirectResponse(f"{st.root_path}/", status_code=303)
 
         @app.get("/{path:path}", include_in_schema=False)
         async def spa(path: str):

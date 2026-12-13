@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import Palette from './components/Palette'
 import { api, type Department, type Me } from './api'
 import { useSetMe, useSolo } from './session'
 import { avaStyle, avaText, useBoard, type StickerSummary } from './stickers'
@@ -92,6 +93,7 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
   )
   return (
     <div className={`shell ${mode === 'full' ? '' : mode} ${peek.open ? 'peek' : ''}`}>
+      <Palette me={me} />
       {u.theme === 'emerald' && <Wallpaper />}
       <aside className="side" {...peek.bind}>
         <div className="brand">
@@ -111,6 +113,10 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
           {!solo && link('/stats', 'stats')}
           {u.is_admin && link('/admin', 'admin')}
           {link('/profile', 'profile')}
+          <button type="button" className="pal-link" onClick={() => window.dispatchEvent(new Event('planner:palette'))} title={t('palette.title')}>
+            <I><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></I>
+            <span className="lbl">{t('palette.find')}</span><kbd className="lbl">{navigator.platform.startsWith('Mac') ? '⌘K' : 'Ctrl K'}</kbd>
+          </button>
         </nav>
         <div className="me">
           <Avatar user={u} size={36} />

@@ -2,7 +2,7 @@
 
 from datetime import date, timedelta
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select, update
 
@@ -302,3 +302,28 @@ async def streak(db: DB, user: CurrentUser) -> dict:
     state = sk.record(user, inbox, overdue, today)
     await db.commit()
     return state
+
+
+# ---------------------------------------------------------------- import from other tools
+
+
+@router.post("/import")
+async def import_tasks(request: Request, db: DB, user: CurrentUser, dry: bool = False) -> dict:
+    """The body is the exported file. dry=true only reads it and tells what would come in."""
+    from .. import importer
+
+    data = await request.body()
+    if len(data) > 20 * 1024 * 1024:
+        raise HTTPException(413, "import.too_large")
+    kind, items = importer.parse(data)
+    out = {"kind": kind, "count": len(items), "sample": [{"title": i["title"], "quadrant": lc.Quadrant.from_flags(i["urgent"], i["important"]).value,
+                                                          "deadline": i["deadline"]} for i in items[:5]]}
+    if dry:
+        return out
+    for i in items:
+        s = await lc.create(db, user, title=i["title"], body=i["body"], urgent=i["urgent"], important=i["important"],
+                            deadline=i["deadline"], personal=True, source=f"import:{kind}")
+        for n, text in enumerate(i["checklist"]):
+            db.add(ChecklistItem(sticker_id=s.id, text=text, position=n))
+    await db.commit()
+    return out

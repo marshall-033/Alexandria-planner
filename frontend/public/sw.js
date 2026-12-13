@@ -1,4 +1,4 @@
-/* Alexandria Planner service worker: Web Push only. No offline caching on purpose:
+/* Alexandria Planner service worker: Web Push and the phone's Share menu. No offline caching on purpose:
    a stale cached app would talk to a newer server after an update. */
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
@@ -30,5 +30,22 @@ self.addEventListener('notificationclick', (event) => {
       }
     }
     if (url) await self.clients.openWindow(url)
+  })())
+})
+
+/* "Share → Planner" on a phone: the system POSTs the shared text and files here. Keep them for a moment
+   in a private cache and open the board, which turns them into a new sticker (nothing is cached for offline). */
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url)
+  if (event.request.method !== 'POST' || url.href !== new URL('share-target', self.registration.scope).href) return
+  event.respondWith((async () => {
+    const form = await event.request.formData()
+    const cache = await caches.open('planner-share')
+    for (const k of await cache.keys()) await cache.delete(k)
+    const files = form.getAll('files').filter((f) => typeof f !== 'string' && f.size > 0)
+    const meta = { title: form.get('title') || '', text: form.get('text') || '', url: form.get('url') || '', files: files.map((f, i) => ({ i, name: f.name, type: f.type })) }
+    await cache.put('meta', new Response(JSON.stringify(meta), { headers: { 'Content-Type': 'application/json' } }))
+    for (let i = 0; i < files.length; i++) await cache.put(`file/${i}`, new Response(files[i]))
+    return Response.redirect(new URL('./?share=1', self.registration.scope).href, 303)
   })())
 })

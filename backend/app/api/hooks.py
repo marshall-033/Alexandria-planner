@@ -248,3 +248,28 @@ async def delete_mail(db: DB, _: AdminUser) -> None:
 
     await mailin.save(db, None)
     await db.commit()
+
+
+# ---------------------------------------------------------------- backup
+
+
+@router.get("/admin/backup")
+async def download_backup(db: DB, _: AdminUser):
+    from fastapi.responses import Response
+
+    from .. import backup
+
+    data = await backup.make(db)
+    name = f"alexandria-planner-{utcnow().strftime('%Y%m%d-%H%M')}.zip"
+    return Response(data, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+
+@router.post("/admin/restore")
+async def restore_backup(request: Request, db: DB, _: AdminUser) -> dict:
+    """The body is the .zip itself. Replaces everything; everybody signs in again afterwards."""
+    from .. import backup
+
+    data = await request.body()
+    if len(data) > 2 * 1024 * 1024 * 1024:
+        raise HTTPException(413, "backup.too_large")
+    return await backup.restore(db, data)

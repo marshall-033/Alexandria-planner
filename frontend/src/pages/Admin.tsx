@@ -8,6 +8,7 @@ import { Avatar } from '../Shell'
 import AdminTelegram from './AdminTelegram'
 import AdminChannels from './AdminChannels'
 import AdminIntegrations from './AdminIntegrations'
+import AdminBackup from './AdminBackup'
 import AdminUpdateNotice from '../components/AdminUpdateNotice'
 import { stamp } from '../dates'
 import { REGION_GROUPS } from '../regions'
@@ -27,6 +28,7 @@ export default function AdminPage({ me }: { me: User }) {
         <NavLink to="/admin/integrations">{t('integ.tab')}</NavLink>
         <NavLink to="/admin/telegram">Telegram</NavLink>
         <NavLink to="/admin/updates">{t('ch.tab')}</NavLink>
+        <NavLink to="/admin/backup">{t('backup.tab')}</NavLink>
       </div>
       <Routes>
         <Route index element={solo ? <ModePanel /> : <Users me={me} />} />
@@ -36,6 +38,7 @@ export default function AdminPage({ me }: { me: User }) {
         <Route path="integrations" element={<AdminIntegrations />} />
         <Route path="telegram" element={<AdminTelegram />} />
         <Route path="updates" element={<AdminChannels />} />
+        <Route path="backup" element={<AdminBackup />} />
       </Routes>
     </>
   )

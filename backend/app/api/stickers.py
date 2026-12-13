@@ -310,6 +310,27 @@ async def archive(db: DB, user: CurrentUser, q: str = "", limit: int = 100, befo
     return await listing(db, user, list(await db.scalars(stmt)))
 
 
+@router.get("/search", response_model=list[StickerOut])
+async def search(q: str, db: DB, user: CurrentUser) -> list[dict]:
+    """Every sticker I can see (written, received, delegated, shared, archived) whose number, title or text matches."""
+    q = q.strip()[:100]
+    if not q:
+        return []
+    mine = select(Placement.sticker_id).where(Placement.user_id == user.id)
+    cond = or_(Sticker.author_id == user.id, Sticker.id.in_(mine))
+    num = q.lstrip("№#")
+    if num.isdigit():
+        match = Sticker.id == int(num)
+    else:
+        like = f"%{q.lower()}%"
+        # SQLite lower() knows only ASCII: compare both ways so Cyrillic and other scripts match too
+        match = or_(func.lower(Sticker.title).like(like), func.lower(Sticker.body).like(like),
+                    Sticker.title.like(f"%{q}%"), Sticker.body.like(f"%{q}%"),
+                    Sticker.title.like(f"%{q[:1].upper() + q[1:]}%"))
+    rows = list(await db.scalars(select(Sticker).where(cond, match).order_by(Sticker.updated_at.desc()).limit(20)))
+    return await listing(db, user, rows)
+
+
 @router.get("/stickers/{sticker_id}", response_model=StickerDetail)
 async def get_sticker(sticker_id: int, db: DB, user: CurrentUser) -> dict:
     s = await load(db, sticker_id, user)

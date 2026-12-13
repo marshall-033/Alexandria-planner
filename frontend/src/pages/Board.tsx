@@ -12,6 +12,8 @@ import StickerSheet from '../components/StickerSheet'
 import Compose from '../components/Compose'
 import Triage from '../components/Triage'
 import Focus from '../components/Focus'
+import { takeShared, type Shared } from '../share'
+import Review, { useReview } from '../components/Review'
 import { useSolo } from '../session'
 import { QUADRANTS, useBoard, useMove, type Quadrant, type Streak, type StickerSummary } from '../stickers'
 
@@ -137,7 +139,21 @@ export default function BoardPage({ user }: { user: User }) {
   openRef.current = open
   const openSticker = useCallback((id: number) => openRef.current(id), [])
   const [compose, setCompose] = useState(false)
+  const [shared, setShared] = useState<Shared | null>(null)
+  // links from the Ctrl+K palette: ?new=1 starts a sticker, ?review=1 opens the weekly review
+  useEffect(() => {
+    if (params.has('new')) { setCompose(true); setParams((p) => { p.delete('new'); return p }, { replace: true }) }
+    if (params.has('review')) { setReviewing(true); setParams((p) => { p.delete('review'); return p }, { replace: true }) }
+  }, [params, setParams])
+  // opened from the phone's Share menu: start a sticker with what was shared
+  useEffect(() => {
+    if (!new URLSearchParams(location.search).has('share')) return
+    history.replaceState(null, '', location.pathname)
+    takeShared().then((sh) => { if (sh) { setShared(sh); setCompose(true) } })
+  }, [])
   const [triage, setTriage] = useState(false)
+  const [reviewing, setReviewing] = useState(false)
+  const review = useReview()
   const [query, setQuery] = useState('')
   const [dragId, setDragId] = useState<number | null>(null)
   const [focus, setFocus] = useState(false)
@@ -232,6 +248,10 @@ export default function BoardPage({ user }: { user: User }) {
           <kbd aria-hidden>/</kbd>
         </label>
 
+        <button className="btn rv-open" type="button" onClick={() => setReviewing(true)} title={t('review.title')}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4" y="5" width="16" height="15" rx="2.5" /><path d="M8 3v4M16 3v4M8 12l2.5 2.5L16 10" /></svg>
+          <span>{t('review.short')}</span>
+        </button>
         <button className="create" type="button" onClick={() => setCompose(true)} title={`${t('board.create')} (N)`}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M12 5v14M5 12h14" /></svg>
           {t('board.create')}
@@ -266,6 +286,13 @@ export default function BoardPage({ user }: { user: User }) {
             )
           })}
         </section>
+      )}
+
+      {review.data?.due && !reviewing && (
+        <div className="rv-banner">
+          <span><b>{t('review.bannerTitle')}</b><small>{t('review.bannerText', { count: review.data.stale.length })}</small></span>
+          <button type="button" className="btn primary" onClick={() => setReviewing(true)}>{t('review.start')}</button>
+        </div>
       )}
 
       <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDragId(null)}>
@@ -307,7 +334,8 @@ export default function BoardPage({ user }: { user: User }) {
 
       {triage && <Triage inbox={inbox} paused={openId !== null} onOpen={openSticker} onClose={() => setTriage(false)} />}
       {openId !== null && <StickerSheet id={openId} onClose={() => open(null)} />}
-      {compose && <Compose user={user} onClose={() => setCompose(false)} onCreated={(id) => { setCompose(false); if (id) open(id) }} />}
+      {compose && <Compose user={user} initial={shared ?? undefined} onClose={() => { setCompose(false); setShared(null) }} onCreated={(id) => { setCompose(false); setShared(null); if (id) open(id) }} />}
+      {reviewing && <Review paused={openId !== null} onOpen={openSticker} onClose={() => setReviewing(false)} />}
       {focus && <Focus items={byQ.do} onOpen={openSticker} onClose={() => setFocus(false)} />}
       {cheer && (
         <div className="cheer" role="status" onClick={() => setCheer(null)}>

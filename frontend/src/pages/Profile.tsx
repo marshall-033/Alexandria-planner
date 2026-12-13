@@ -10,6 +10,7 @@ import { isoDate, shortDate, useDirectory } from '../stickers'
 import { LANGS, type Lang } from '../i18n'
 import { langGroups, zoneGroups } from '../regions'
 import ZoneSelect from '../components/ZoneSelect'
+import ImportTasks from '../components/ImportTasks'
 import { intlLang, weekdays } from '../dates'
 import { SIDE_MODES, setSideMode, useSideMode } from '../sidebar'
 import { disablePush, enablePush, pushState, type PushState } from '../notifications'
@@ -486,6 +487,9 @@ export default function ProfilePage({ me }: { me: Me }) {
         )}
         <Section id="p-cal" title={t('profile.cal.section')} hint={t('profile.cal.hint')}>
           <CalendarFeed />
+        </Section>
+        <Section id="p-import" title={t('import.title')} hint={t('import.hint')}>
+          <ImportTasks />
         </Section>
         <Section id="p-digest" title={t('profile.digest.title')} hint={t('profile.digest.hint')}>
           <Digest me={me} save={save} />

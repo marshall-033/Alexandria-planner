@@ -751,3 +751,42 @@ button.kpi { border: 0; font: inherit; text-align: left; cursor: pointer; color:
 .wdays { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); }
 .wdays.late { color: var(--late); font-weight: 600; }
 @media (max-width: 640px) { .wrow { grid-template-columns: 1fr auto; } .wrow .wtag, .wrow .muted { display: none; } }
+/* ---------- weekly review */
+.rv-banner { display: flex; align-items: center; gap: 16px; margin: -6px 0 22px; padding: 14px 18px; border-radius: 16px;
+  background: color-mix(in srgb, var(--q-plan) 40%, var(--surface)); box-shadow: inset 0 0 0 1px var(--line); }
+.rv-banner span { display: grid; gap: 2px; flex: 1; }
+.rv-banner small { color: var(--muted); }
+.rv-open { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; }
+@media (max-width: 760px) { .rv-open span { display: none; } }
+.review .rv-lead { margin: 10px 24px 0; color: var(--muted); font-size: 14px; }
+.rv-sum { padding: 20px 24px 0; }
+.rv-sum h2 { margin: 0 0 14px; font-size: 20px; }
+.rv-sum h3 { margin: 16px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.rv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rv-list { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.rv-list.due { list-style: none; padding: 0; }
+.rv-list.due li { display: flex; justify-content: space-between; gap: 10px; }
+.rv-list.due span { color: var(--muted); font-size: 13px; }
+/* ---------- Ctrl+K palette */
+.palette-scrim { z-index: 60; align-items: start; padding-top: 12vh; }
+.palette { width: min(600px, calc(100% - 24px)); margin: 0 auto; border-radius: 18px; background: var(--surface); box-shadow: var(--lift); overflow: hidden;
+  animation: pop .22s cubic-bezier(.2, 1.2, .4, 1); }
+.pal-in { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.pal-in input { flex: 1; border: 0; background: none; box-shadow: none; padding: 4px 0; font-size: 17px; color: var(--ink); outline: none; }
+.pal-in kbd, .palette small { font: 600 11.5px var(--font); color: var(--muted); }
+.palette ul { list-style: none; margin: 0; padding: 6px; max-height: 52vh; overflow: auto; }
+.palette li button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 10px; background: none;
+  text-align: left; font: inherit; font-size: 14.5px; color: var(--ink); cursor: pointer; }
+.palette li button span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette li button.on { background: color-mix(in srgb, var(--q-plan) 40%, transparent); }
+.pal-sec { padding: 10px 12px 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pal-empty { padding: 10px 12px; color: var(--muted); font-size: 14px; }
+.side nav .pal-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin-top: 8px; padding: 0 12px; border: 0; border-radius: 12px;
+  background: none; color: var(--muted); font: inherit; font-weight: 500; cursor: pointer; text-align: left; }
+.side nav .pal-link:hover { background: var(--btn); color: var(--ink); }
+.side nav .pal-link kbd { margin-left: auto; font: 600 11px var(--font); padding: 2px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.imp-pre { display: grid; gap: 10px; padding: 12px 14px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.imp-pre ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.imp-pre li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.imp-pre li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imp-pre small { color: var(--muted); white-space: nowrap; }

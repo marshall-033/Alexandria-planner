@@ -28,7 +28,7 @@ function daysUntil(iso: string) {
 // ISO weekday 1..7 (Monday first); own names for be/ka/kk, which Chrome's ICU lacks
 const weekdayName = (iso: string, lang: string) => weekdays(lang)[Number(iso) - 1]
 
-export default function Compose({ user, onClose, onCreated }: { user: User; onClose: () => void; onCreated: (id: number | null) => void }) {
+export default function Compose({ user, onClose, onCreated, initial }: { user: User; onClose: () => void; onCreated: (id: number | null) => void; initial?: { title: string; body: string; files: File[] } }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const people = useDirectory()
@@ -40,13 +40,13 @@ export default function Compose({ user, onClose, onCreated }: { user: User; onCl
   const myDept = depts.data?.find((d) => d.id === user.department_id)
   const defaultTo = myDept?.manager_id && myDept.manager_id !== user.id ? myDept.manager_id : null
 
-  const [title, setTitle] = useState('')
-  const [body, setBody] = useState('')
+  const [title, setTitle] = useState(initial?.title ?? '')
+  const [body, setBody] = useState(initial?.body ?? '')
   const [urgent, setUrgent] = useState(false)
   const [important, setImportant] = useState(false)
   const [deadline, setDeadline] = useState('')
   const [to, setTo] = useState<number | 'me' | null>(null) // null = department manager
-  const [files, setFiles] = useState<File[]>([])
+  const [files, setFiles] = useState<File[]>(initial?.files ?? [])
   const [steps, setSteps] = useState<string[]>([])
   const [step, setStep] = useState('')
   const [freq, setFreq] = useState<Freq | ''>('')
