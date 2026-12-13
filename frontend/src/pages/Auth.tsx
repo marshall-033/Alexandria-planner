@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { QRCodeSVG } from 'qrcode.react'
@@ -6,6 +6,9 @@ import { api, ApiError, type Me } from '../api'
 import { errorText, useSetMe } from '../session'
 import { AuthorLinks } from '../Shell'
 import { baseLogin } from '../names'
+import { setLanguage, type Lang } from '../i18n'
+import { REGION_GROUPS, REGION_MARK, browserZone, defaultZone, guessRegion, langGroups, zoneGroups } from '../regions'
+import ZoneSelect from '../components/ZoneSelect'
 
 const DECO = [
   { q: 'plan', cls: 'd1', mount: 'tape' },
@@ -63,13 +66,39 @@ function useSubmit<T>(fn: () => Promise<T>, done: (r: T) => void) {
   return { submit, error, busy }
 }
 
+type Step = 'region' | 'lang' | 'mode' | 'form'
+const STEPS: Step[] = ['region', 'lang', 'mode', 'form']
+
+/** Where we are in the wizard; earlier steps are links back. */
+function Steps({ step, go }: { step: Step; go: (s: Step) => void }) {
+  const { t } = useTranslation()
+  const at = STEPS.indexOf(step)
+  return (
+    <ol className="wsteps">
+      {STEPS.map((s, i) => (
+        <li key={s} className={i === at ? 'on' : i < at ? 'done' : ''}>
+          {i < at
+            ? <button type="button" title={t(`setup.steps.${s}`)} onClick={() => go(s)}><i>{i + 1}</i><span className="wl">{t(`setup.steps.${s}`)}</span></button>
+            : <span><i>{i + 1}</i><span className="wl">{t(`setup.steps.${s}`)}</span></span>}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 export function SetupPage() {
   const { t, i18n } = useTranslation()
   const qc = useQueryClient()
   const setMe = useSetMe()
+  const [step, setStep] = useState<Step>('region')
+  const [reg, setReg] = useState<string>('')
+  const [zone, setZone] = useState(browserZone())
   const [mode, setMode] = useState<'team' | 'solo' | null>(null)
   const [f, setF] = useState({ department: '', login: '', first_name: '', last_name: '', password: '', password2: '', is_manager: true })
   const [loginTouched, setLoginTouched] = useState(false)
+  const suggested = useMemo(guessRegion, [])
+  // The wizard always opens in English; the language step switches it.
+  useEffect(() => { i18n.changeLanguage('en'); document.documentElement.lang = 'en' }, [i18n])
   const login = loginTouched ? f.login : baseLogin(f.first_name, f.last_name)
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
@@ -78,22 +107,76 @@ export function SetupPage() {
       if (f.password !== f.password2) return Promise.reject(new ApiError(0, 'error.mismatch'))
       const { password2, ...body } = f
       void password2
-      return api<Me>('setup', {
-        body: { ...body, mode, login, locale: i18n.language, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },
-      })
+      return api<Me>('setup', { body: { ...body, region: reg, mode, login, locale: i18n.language, timezone: zone } })
     },
     (me) => {
       setMe(me)
       qc.setQueryData(['setup'], { needed: false })
     },
   )
+  const pickRegion = (code: string) => {
+    setReg(code)
+    setZone(defaultZone(code))
+    setStep('lang')
+  }
+  const pickLang = (code: Lang) => {
+    setLanguage(code)
+    setStep('mode')
+  }
+  const langs = langGroups(reg)
+  const zones = zoneGroups(reg, zone)
+  const lead = { region: t('setup.regionLead'), lang: t('setup.langLead'), mode: t('setup.modeLead'), form: t('setup.lead') }[step]
 
   return (
-    <AuthCard title={t('setup.title')} lead={mode ? t('setup.lead') : t('setup.modeLead')}>
-      {!mode ? (
+    <AuthCard title={t('setup.title')} lead={lead}>
+      <Steps step={step} go={setStep} />
+      {step === 'region' && (
+        <div className="regions" role="radiogroup" aria-label={t('setup.regionLead')}>
+          {REGION_GROUPS.map((g) => (
+            <section key={g.key}>
+              <h3>{t(`region.group.${g.key}`)}</h3>
+              <div className="rgrid">
+                {g.codes.map((c) => (
+                  <button key={c} type="button" role="radio" aria-checked={reg === c}
+                    className={`rcard ${reg === c ? 'on' : ''} ${suggested === c ? 'sug' : ''}`} onClick={() => pickRegion(c)}>
+                    <i aria-hidden>{REGION_MARK[c]}</i>
+                    <span>{t(`region.${c}`)}{suggested === c && <small>{t('setup.suggested')}</small>}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          ))}
+          <p className="small muted">{t('setup.regionLater')}</p>
+        </div>
+      )}
+      {step === 'lang' && (
+        <div className="langpick" role="radiogroup" aria-label={t('setup.langLead')}>
+          <div className="lgrid">
+            {langs.own.map((l) => (
+              <button key={l.code} type="button" role="radio" lang={l.code} aria-checked={i18n.language === l.code}
+                className={`lcard ${i18n.language === l.code ? 'on' : ''}`} onClick={() => pickLang(l.code)}>
+                <b>{l.name}</b>
+              </button>
+            ))}
+          </div>
+          {langs.rest.length > 0 && (
+            <>
+              <h3>{t('setup.otherLangs')}</h3>
+              <div className="lrest">
+                {langs.rest.map((l) => (
+                  <button key={l.code} type="button" role="radio" lang={l.code} aria-checked={i18n.language === l.code}
+                    className={i18n.language === l.code ? 'on' : ''} onClick={() => pickLang(l.code)}>{l.name}</button>
+                ))}
+              </div>
+            </>
+          )}
+          <p className="small muted">{t('setup.langLater')}</p>
+        </div>
+      )}
+      {step === 'mode' && (
         <div className="modes" role="radiogroup" aria-label={t('setup.modeLead')}>
           {(['team', 'solo'] as const).map((m) => (
-            <button key={m} type="button" role="radio" aria-checked={false} className={`modecard m-${m}`} onClick={() => setMode(m)}>
+            <button key={m} type="button" role="radio" aria-checked={mode === m} className={`modecard m-${m}`} onClick={() => { setMode(m); setStep('form') }}>
               <span className="mi" aria-hidden>
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   {m === 'team'
@@ -107,9 +190,9 @@ export function SetupPage() {
           ))}
           <p className="small muted">{t('setup.modeLater')}</p>
         </div>
-      ) : (
+      )}
+      {step === 'form' && mode && (
       <form className="stack" onSubmit={submit}>
-        <button type="button" className="linkish" onClick={() => setMode(null)}>← {t(`setup.mode.${mode}`)} · {t('setup.modeChange')}</button>
         {mode === 'team' && <label className="field">{t('setup.department')}<input required value={f.department} onChange={set('department')} /></label>}
         <div className="grid2">
           <label className="field">{t('admin.firstName')}<input required value={f.first_name} onChange={set('first_name')} /></label>
@@ -123,6 +206,9 @@ export function SetupPage() {
         <label className="field">{t('setup.password')}<input required type="password" autoComplete="new-password" value={f.password} onChange={set('password')} /></label>
         <label className="field">{t('setup.password2')}<input required type="password" autoComplete="new-password" value={f.password2} onChange={set('password2')} /></label>
         <span className="muted small">{t('password.hint')}</span>
+        <label className="field">{t('profile.timezone')}
+          <ZoneSelect groups={zones} value={zone} region={reg} onChange={setZone} />
+        </label>
         {mode === 'team' && <label className="check"><input type="checkbox" checked={f.is_manager} onChange={set('is_manager')} />{t('setup.isManager')}</label>}
         {error && <div className="error">{error}</div>}
         <button className="primary big" disabled={busy}>{t('setup.submit')}</button>

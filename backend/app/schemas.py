@@ -1,9 +1,12 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from zoneinfo import ZoneInfo
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .locales import LOCALE_PATTERN
+from .regions import REGION_PATTERN
 from .models import Role
 
 
@@ -68,9 +71,15 @@ class MeOut(BaseModel):
     pending: str | None
     channel: str
     mode: Literal["team", "solo"] = "team"
+    region: str | None = None  # None: installed before regions existed
+
+
+class RegionIn(BaseModel):
+    region: str = Field(pattern=REGION_PATTERN)
 
 
 class SetupIn(BaseModel):
+    region: str = Field(default="world", pattern=REGION_PATTERN)
     mode: Literal["team", "solo"] = "team"
     department: str = Field(default="", max_length=120)  # the team's name; required for a team
     login: str | None = Field(default=None, min_length=2, max_length=64, pattern=r"^[A-Za-z0-9._-]+$")  # None = generate
@@ -79,7 +88,16 @@ class SetupIn(BaseModel):
     password: str = Field(max_length=256)
     is_manager: bool = True  # small company: admin is also the department manager
     locale: str = Field(default="ru", pattern=LOCALE_PATTERN)
-    timezone: str = "Europe/Moscow"
+    timezone: str = Field(default="Europe/Moscow", max_length=64)
+
+    @field_validator("timezone")
+    @classmethod
+    def known_zone(cls, v: str) -> str:
+        try:
+            ZoneInfo(v)
+        except (ValueError, KeyError, OSError):
+            raise ValueError("unknown time zone") from None
+        return v
 
 
 class LoginIn(BaseModel):

@@ -9,6 +9,7 @@ import AdminTelegram from './AdminTelegram'
 import AdminChannels from './AdminChannels'
 import AdminUpdateNotice from '../components/AdminUpdateNotice'
 import { stamp } from '../dates'
+import { REGION_GROUPS } from '../regions'
 
 export default function AdminPage({ me }: { me: User }) {
   const { t } = useTranslation()
@@ -328,6 +329,41 @@ function ModePanel() {
           <div><button className="btn" type="button" disabled={busy} onClick={() => change()}>{t('mode.toSoloBtn')}</button></div>
         </div>
       )}
+      {err && <p className="error">{err}</p>}
+      <RegionRow />
+    </div>
+  )
+}
+
+/** Where the installation is used: puts the region's languages and time zones first for everyone. */
+function RegionRow() {
+  const { t } = useTranslation()
+  const qc = useQueryClient()
+  const region = useMe().data?.region ?? ''
+  const [err, setErr] = useState('')
+  const change = async (code: string) => {
+    setErr('')
+    try {
+      await api('admin/region', { body: { region: code } })
+      await qc.invalidateQueries({ queryKey: ['me'] })
+    } catch (x) {
+      setErr(errorText(t, x))
+    }
+  }
+  return (
+    <div className="stack">
+      <h2>{t('mode.region')}</h2>
+      <p className="muted">{t('mode.regionHint')}</p>
+      <div>
+        <select aria-label={t('mode.region')} value={region} onChange={(e) => change(e.target.value)}>
+          {!region && <option value="" disabled>{t('mode.regionNone')}</option>}
+          {REGION_GROUPS.map((g) => (
+            <optgroup key={g.key} label={t(`region.group.${g.key}`)}>
+              {g.codes.map((c) => <option key={c} value={c}>{t(`region.${c}`)}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
       {err && <p className="error">{err}</p>}
     </div>
   )

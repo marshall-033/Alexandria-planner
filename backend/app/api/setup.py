@@ -9,6 +9,7 @@ from ..deps import DB
 from ..models import AppSetting, Department, Role, User
 from ..schemas import MeOut, SetupIn
 from ..mode import set_mode
+from ..regions import set_region
 from ..names import base_login, full_name
 from ..security import hash_password, password_problems
 from .auth import me_out, start_session
@@ -47,6 +48,7 @@ async def run_setup(data: SetupIn, request: Request, response: Response, db: DB)
     except IntegrityError:
         raise HTTPException(409, "setup.already_done") from None
     await set_mode(db, data.mode)
+    await set_region(db, data.region)
     dept = None
     if team:
         dept = Department(name=data.department.strip())

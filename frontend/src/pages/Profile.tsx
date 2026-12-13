@@ -8,25 +8,11 @@ import { api, type Department, type Me, type User } from '../api'
 import { errorText, useSetMe, useSolo } from '../session'
 import { isoDate, shortDate, useDirectory } from '../stickers'
 import { LANGS, type Lang } from '../i18n'
+import { langGroups, zoneGroups } from '../regions'
+import ZoneSelect from '../components/ZoneSelect'
 import { intlLang, weekdays } from '../dates'
 import { SIDE_MODES, setSideMode, useSideMode } from '../sidebar'
 import { disablePush, enablePush, pushState, type PushState } from '../notifications'
-
-const ZONES = (() => {
-  try {
-    return (Intl as unknown as { supportedValuesOf(k: string): string[] }).supportedValuesOf('timeZone')
-  } catch {
-    return ['Europe/Moscow', 'UTC']
-  }
-})()
-
-function zoneLabel(z: string, lang: string) {
-  let off = ''
-  try {
-    off = new Intl.DateTimeFormat(intlLang(lang), { timeZone: z, timeZoneName: 'shortOffset' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName')?.value ?? ''
-  } catch { /* unknown zone */ }
-  return `${z.split('/').pop()!.replace(/_/g, ' ')} (${off})`
-}
 
 /** PATCH /profile and update the session; returns a status line for the section. */
 function useSaveProfile(me: Me) {
@@ -429,10 +415,8 @@ export default function ProfilePage({ me }: { me: Me }) {
   const side = useSideMode()
   const { save, status } = useSaveProfile(me)
   const solo = useSolo()
-  const zones = useMemo(() => {
-    const list = ZONES.includes(u.timezone) ? ZONES : [u.timezone, ...ZONES]
-    return list.map((z) => ({ z, label: zoneLabel(z, i18n.language) }))
-  }, [u.timezone, i18n.language])
+  const zones = useMemo(() => zoneGroups(me.region, u.timezone), [me.region, u.timezone])
+  const langs = langGroups(me.region)
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 30_000)
@@ -466,7 +450,12 @@ export default function ProfilePage({ me }: { me: Me }) {
           <div className="row">
             <span className="rl">{t('profile.language')}</span>
             <select id="lang" aria-label={t('profile.language')} value={u.locale} onChange={(e) => save({ locale: e.target.value as Lang })}>
-              {LANGS.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}
+              {langs.own.length > 0 && langs.rest.length > 0
+                ? <>
+                    <optgroup label={t(`region.${me.region}`)}>{langs.own.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}</optgroup>
+                    <optgroup label={t('region.otherLangs')}>{langs.rest.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}</optgroup>
+                  </>
+                : LANGS.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}
             </select>
           </div>
           <div className="row side-row">
@@ -482,9 +471,7 @@ export default function ProfilePage({ me }: { me: Me }) {
         <Section id="p-time" title={t('profile.timeTitle')} hint={t('profile.timeHint')}>
           <div className="row">
             <label htmlFor="tz" className="sr">{t('profile.timezone')}</label>
-            <select id="tz" value={u.timezone} onChange={(e) => save({ timezone: e.target.value })}>
-              {zones.map(({ z, label }) => <option key={z} value={z}>{label}</option>)}
-            </select>
+            <ZoneSelect id="tz" groups={zones} value={u.timezone} region={me.region} onChange={(z) => save({ timezone: z })} />
             <span className="muted">{t('profile.nowAt', { time })}</span>
           </div>
         </Section>

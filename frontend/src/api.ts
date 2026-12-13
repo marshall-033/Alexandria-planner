@@ -70,6 +70,7 @@ export interface Me {
   pending: null | 'totp' | 'totp_setup'
   channel: string
   mode: 'team' | 'solo'
+  region: string | null
 }
 
 export interface Department {

@@ -11,7 +11,8 @@ from ..locales import texts
 from ..models import (Attachment, AuditEvent, AuthSession, Comment, Department, LoginEvent, Notification, Placement,
                       PushSubscription, Role, Sticker, User, utcnow, UserAvatar)
 from ..mode import get_mode, set_mode
-from ..schemas import ModeIn, DepartmentIn, DepartmentOut, LoginEventOut, UserCreateIn, UserOut, UserUpdateIn
+from ..regions import set_region
+from ..schemas import ModeIn, RegionIn, DepartmentIn, DepartmentOut, LoginEventOut, UserCreateIn, UserOut, UserUpdateIn
 from ..names import free_login, set_names
 from ..security import hash_password, password_problems
 
@@ -68,6 +69,14 @@ async def change_mode(data: ModeIn, db: DB, admin: AdminUser) -> dict:
     await set_mode(db, data.mode)
     await db.commit()
     return {"mode": data.mode}
+
+
+@router.post("/region")
+async def change_region(data: RegionIn, db: DB, _: AdminUser) -> dict:
+    """Only reorders the languages and time zones people are offered; nobody's own settings change."""
+    await set_region(db, data.region)
+    await db.commit()
+    return {"region": data.region}
 
 
 @router.post("/users", response_model=UserOut, status_code=201)

@@ -34,7 +34,19 @@
     },
     "modeLater": "You can change this later in the admin area.",
     "modeChange": "change",
-    "team_name_required": "Enter the team name."
+    "team_name_required": "Enter the team name.",
+    "steps": {
+      "region": "Region",
+      "lang": "Language",
+      "mode": "Mode",
+      "form": "Account"
+    },
+    "regionLead": "Where will the Planner be used? The region puts its languages and time zones first.",
+    "regionLater": "You can change the region later in the admin area.",
+    "suggested": "your time zone",
+    "langLead": "Choose the interface language. Everyone can change it later in their profile.",
+    "otherLangs": "Other languages",
+    "langLater": "Each person picks their own language in the profile."
   },
   "login": {
     "title": "Sign in",
@@ -735,7 +747,7 @@
   },
   "mode": {
     "solo": "Diary",
-    "tab": "Mode",
+    "tab": "Mode and region",
     "current": "Now",
     "toTeam": "Switch to team mode",
     "toTeamHint": "You become the lead of the first team and can add people. Your personal stickers stay yours only.",
@@ -744,7 +756,10 @@
     "toSoloHint": "Only possible when nobody else uses the Planner: deactivate the other users first.",
     "toSoloBtn": "Make it a diary",
     "has_people": "There are other active users. Deactivate them to switch to a diary.",
-    "solo_no_people": "A diary has no colleagues. Switch to team mode to add people."
+    "solo_no_people": "A diary has no colleagues. Switch to team mode to add people.",
+    "region": "Region",
+    "regionHint": "Its languages and time zones are offered first in the profile. Nobody's own settings change.",
+    "regionNone": "Not chosen"
   },
   "wallpaper": {
     "credit": "Photo of the day: place, author and licence"
@@ -879,5 +894,24 @@
     "too_big": "The file is too big.",
     "bad_type": "This does not look like a photo. JPG, PNG and WebP work.",
     "none": "No photo."
+  },
+  "region": {
+    "poland": "Poland",
+    "czechia": "Czech Republic",
+    "dach": "Germany, Austria, Switzerland",
+    "europe": "Other Europe",
+    "russia": "Russia",
+    "belarus": "Belarus",
+    "kazakhstan": "Kazakhstan",
+    "georgia": "Georgia",
+    "north_america": "USA and Canada",
+    "world": "Other countries",
+    "group": {
+      "europe": "Europe",
+      "east": "Eastern Europe and Central Asia",
+      "other": "Rest of the world"
+    },
+    "otherZones": "Other time zones",
+    "otherLangs": "Other languages"
   }
 }

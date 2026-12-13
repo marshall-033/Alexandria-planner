@@ -34,7 +34,19 @@
     },
     "modeLater": "Režim lze později změnit v administraci.",
     "modeChange": "změnit",
-    "team_name_required": "Zadejte název týmu."
+    "team_name_required": "Zadejte název týmu.",
+    "steps": {
+      "region": "Region",
+      "lang": "Jazyk",
+      "mode": "Režim",
+      "form": "Účet"
+    },
+    "regionLead": "Kde se bude Plánovač používat? Jazyky a časová pásma regionu budou v seznamech první.",
+    "regionLater": "Region lze později změnit v administraci.",
+    "suggested": "vaše časové pásmo",
+    "langLead": "Vyberte jazyk rozhraní. Každý si ho může později změnit v profilu.",
+    "otherLangs": "Další jazyky",
+    "langLater": "Každý si jazyk vybírá ve svém profilu."
   },
   "login": {
     "title": "Přihlášení",
@@ -735,7 +747,7 @@
   },
   "mode": {
     "solo": "Diář",
-    "tab": "Režim",
+    "tab": "Režim a region",
     "current": "Nyní",
     "toTeam": "Přejít na týmový režim",
     "toTeamHint": "Stanete se vedoucím prvního týmu a budete moci přidávat lidi. Vaše osobní štítky zůstanou jen vaše.",
@@ -744,7 +756,10 @@
     "toSoloHint": "Jde jen tehdy, když Plánovač nikdo jiný nepoužívá: nejdřív deaktivujte ostatní uživatele.",
     "toSoloBtn": "Udělat diář",
     "has_people": "Jsou tu další aktivní uživatelé. Deaktivujte je, abyste mohli přejít na diář.",
-    "solo_no_people": "Diář nemá kolegy. Pro přidávání lidí přejděte na týmový režim."
+    "solo_no_people": "Diář nemá kolegy. Pro přidávání lidí přejděte na týmový režim.",
+    "region": "Region",
+    "regionHint": "Jeho jazyky a časová pásma se v profilu nabízejí jako první. Osobní nastavení lidí se nemění.",
+    "regionNone": "Nevybráno"
   },
   "wallpaper": {
     "credit": "Fotka dne: místo, autor a licence"
@@ -879,5 +894,24 @@
     "too_big": "Soubor je příliš velký.",
     "bad_type": "Tohle nevypadá jako fotka. Hodí se JPG, PNG a WebP.",
     "none": "Žádná fotka."
+  },
+  "region": {
+    "poland": "Polsko",
+    "czechia": "Česko",
+    "dach": "Německo, Rakousko, Švýcarsko",
+    "europe": "Ostatní Evropa",
+    "russia": "Rusko",
+    "belarus": "Bělorusko",
+    "kazakhstan": "Kazachstán",
+    "georgia": "Gruzie",
+    "north_america": "USA a Kanada",
+    "world": "Ostatní země",
+    "group": {
+      "europe": "Evropa",
+      "east": "Východní Evropa a Střední Asie",
+      "other": "Zbytek světa"
+    },
+    "otherZones": "Další časová pásma",
+    "otherLangs": "Další jazyky"
   }
 }

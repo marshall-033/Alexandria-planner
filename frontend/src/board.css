@@ -543,6 +543,43 @@ button.modecard:hover { box-shadow: inset 0 0 0 2px var(--ink); transform: trans
 .modepanel h2 { margin: 0; font-size: 17px; }
 .modepanel p { margin: 0; }
 
+/* ---------- setup wizard: steps, region, language */
+.wsteps { display: flex; align-items: center; gap: 4px; margin: -6px 0 18px; padding: 0; list-style: none; font-size: 12px; font-weight: 600; color: var(--muted); }
+.wsteps li:not(.on) .wl { display: none; }
+.wsteps li + li::before { content: ''; display: inline-block; width: 14px; height: 1px; margin-right: 4px; vertical-align: middle; background: var(--line); }
+.wsteps li { display: flex; align-items: center; }
+.wsteps li > * { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; border: 0; background: none; font: inherit; color: inherit; }
+.wsteps li:not(.on) > * { padding: 2px; }
+.wsteps i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-style: normal; font-size: 11px; box-shadow: inset 0 0 0 1px var(--line); }
+.wsteps li.on > * { color: var(--ink); background: color-mix(in srgb, var(--q-plan) 30%, transparent); }
+.wsteps li.on i { background: var(--ink); color: var(--paper); box-shadow: none; }
+.wsteps li.done button { cursor: pointer; }
+.wsteps li.done button:hover { color: var(--ink); }
+.wsteps li.done i { background: var(--q-plan); box-shadow: none; }
+.regions, .langpick { display: grid; gap: 14px; }
+.regions h3, .langpick h3 { margin: 0 0 7px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rcard { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; text-align: left; border: 0; border-radius: 14px; cursor: pointer;
+  background: var(--raised, var(--surface)); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2;
+  transition: box-shadow .15s, transform .15s; }
+.rcard:hover { box-shadow: inset 0 0 0 2px var(--ink); transform: translateY(-1px); }
+.rcard i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-style: normal; font-size: 11.5px; font-weight: 800; letter-spacing: .03em;
+  background: color-mix(in srgb, var(--ink) 7%, var(--surface)); }
+.rcard span { display: grid; gap: 2px; }
+.rcard small { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.rcard.sug { box-shadow: inset 0 0 0 1.5px var(--q-plan); background: color-mix(in srgb, var(--q-plan) 14%, var(--raised, var(--surface))); }
+.rcard.sug i { background: var(--q-plan); }
+.rcard.on { box-shadow: inset 0 0 0 2px var(--ink); }
+.lgrid { display: grid; gap: 8px; }
+.lcard { padding: 14px 16px; text-align: left; border: 0; border-radius: 14px; cursor: pointer; background: var(--raised, var(--surface)); box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink); font: inherit; font-size: 16px; transition: box-shadow .15s, transform .15s; }
+.lcard:hover, .lcard.on { box-shadow: inset 0 0 0 2px var(--ink); }
+.lcard:hover { transform: translateY(-1px); }
+.lrest { display: flex; flex-wrap: wrap; gap: 6px; }
+.lrest button { padding: 6px 12px; border: 0; border-radius: 999px; cursor: pointer; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: inherit; font-size: 13.5px; }
+.lrest button:hover, .lrest button.on { box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (max-width: 420px) { .rgrid { grid-template-columns: 1fr; } }
+
 /* ---------- checklist inside a sticker */
 .check { margin: 4px 0 6px; }
 .check-head { display: flex; align-items: baseline; gap: 10px; }

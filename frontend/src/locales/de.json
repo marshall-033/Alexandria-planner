@@ -34,7 +34,19 @@
     },
     "modeLater": "Der Modus lässt sich später in der Verwaltung ändern.",
     "modeChange": "ändern",
-    "team_name_required": "Geben Sie den Namen des Teams ein."
+    "team_name_required": "Geben Sie den Namen des Teams ein.",
+    "steps": {
+      "region": "Region",
+      "lang": "Sprache",
+      "mode": "Modus",
+      "form": "Konto"
+    },
+    "regionLead": "Wo wird der Planer genutzt? Sprachen und Zeitzonen der Region stehen dann oben in den Listen.",
+    "regionLater": "Die Region lässt sich später im Adminbereich ändern.",
+    "suggested": "Ihre Zeitzone",
+    "langLead": "Wählen Sie die Sprache der Oberfläche. Jeder kann sie später im Profil ändern.",
+    "otherLangs": "Weitere Sprachen",
+    "langLater": "Jede Person wählt ihre Sprache im eigenen Profil."
   },
   "login": {
     "title": "Anmeldung",
@@ -735,7 +747,7 @@
   },
   "mode": {
     "solo": "Tagebuch",
-    "tab": "Modus",
+    "tab": "Modus und Region",
     "current": "Aktuell",
     "toTeam": "Zum Team-Modus wechseln",
     "toTeamHint": "Sie leiten dann das erste Team und können Personen hinzufügen. Ihre persönlichen Sticker bleiben nur Ihre.",
@@ -744,7 +756,10 @@
     "toSoloHint": "Nur möglich, wenn niemand sonst den Planer nutzt: deaktivieren Sie zuerst die anderen Benutzer.",
     "toSoloBtn": "Zum Tagebuch machen",
     "has_people": "Es gibt andere aktive Benutzer. Deaktivieren Sie sie, um zum Tagebuch zu wechseln.",
-    "solo_no_people": "Ein Tagebuch hat keine Kollegen. Wechseln Sie zum Team-Modus, um Personen hinzuzufügen."
+    "solo_no_people": "Ein Tagebuch hat keine Kollegen. Wechseln Sie zum Team-Modus, um Personen hinzuzufügen.",
+    "region": "Region",
+    "regionHint": "Ihre Sprachen und Zeitzonen werden im Profil zuerst angeboten. Persönliche Einstellungen bleiben unverändert.",
+    "regionNone": "Nicht gewählt"
   },
   "wallpaper": {
     "credit": "Foto des Tages: Ort, Autor und Lizenz"
@@ -879,5 +894,24 @@
     "too_big": "Die Datei ist zu groß.",
     "bad_type": "Das sieht nicht nach einem Foto aus. JPG, PNG und WebP gehen.",
     "none": "Kein Foto."
+  },
+  "region": {
+    "poland": "Polen",
+    "czechia": "Tschechien",
+    "dach": "Deutschland, Österreich, Schweiz",
+    "europe": "Übriges Europa",
+    "russia": "Russland",
+    "belarus": "Belarus",
+    "kazakhstan": "Kasachstan",
+    "georgia": "Georgien",
+    "north_america": "USA und Kanada",
+    "world": "Andere Länder",
+    "group": {
+      "europe": "Europa",
+      "east": "Osteuropa und Zentralasien",
+      "other": "Übrige Welt"
+    },
+    "otherZones": "Weitere Zeitzonen",
+    "otherLangs": "Weitere Sprachen"
   }
 }
