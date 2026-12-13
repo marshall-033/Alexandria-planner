@@ -1,3 +1,4 @@
+import { guideHref } from '../i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -55,7 +56,7 @@ export default function Palette({ me }: { me: Me }) {
       { key: 'integ', label: `${t('nav.admin')} · ${t('integ.tab')}`, run: go('/admin/integrations') },
       { key: 'backup', label: `${t('nav.admin')} · ${t('backup.tab')}`, run: go('/admin/backup') },
     ] : []),
-    { key: 'guide', label: t('profile.guide'), run: () => { setOpen(false); window.open(`guide/${document.documentElement.lang}/`, '_blank') } },
+    { key: 'guide', label: t('profile.guide'), run: () => { setOpen(false); window.open(guideHref(document.documentElement.lang), '_blank') } },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t, solo, me.user.is_admin])
 

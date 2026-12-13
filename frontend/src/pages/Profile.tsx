@@ -1,3 +1,4 @@
+import { guideHref } from '../i18n'
 import { RepeatsList, TemplatesList } from '../components/RoutinesSection'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
@@ -430,7 +431,7 @@ export default function ProfilePage({ me }: { me: Me }) {
       <div className="tagcol">
         <NameTag me={me} />
         <p className="auto">{status ? <span className={status.ok ? 'notice' : 'error'}>{status.text}</span> : t('profile.autosave')}</p>
-        <a className="guide-card" href={`guide/${i18n.language}/`} target="_blank" rel="noreferrer">
+        <a className="guide-card" href={guideHref(i18n.language)} target="_blank" rel="noreferrer">
           <span className="gi" aria-hidden>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /><path d="M9 8h7M9 11.5h5" /></svg>
           </span>

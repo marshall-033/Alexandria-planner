@@ -1,4 +1,4 @@
-"""Interface languages. Russian is the source text; every other table falls back to it key by key."""
+"""Interface languages. Russian is the source text; Belarusian and Kazakh fall back to it key by key, the rest to English."""
 
 import json
 from functools import cache
@@ -6,7 +6,8 @@ from pathlib import Path
 
 _DIR = Path(__file__).parent / "i18n"
 
-LOCALES = ("ru", "en", "be", "kk", "ka", "cs", "de")
+LOCALES = ("ru", "en", "be", "kk", "ka", "cs", "de", "pl", "uk", "es", "pt", "fr", "it", "tr", "zh", "ja", "ko")
+SLAVIC_RU_FALLBACK = ("be", "kk")
 LOCALE_PATTERN = "^(" + "|".join(LOCALES) + ")$"
 
 
@@ -17,8 +18,8 @@ def from_client(code: str | None, default: str = "ru") -> str:
 
 
 def decimal(locale: str, value: str) -> str:
-    """English writes 1.5; every other supported language writes 1,5."""
-    return value if locale == "en" else value.replace(".", ",")
+    """English and the East Asian languages write 1.5; the rest write 1,5."""
+    return value if locale in ("en", "zh", "ja", "ko") else value.replace(".", ",")
 
 
 def _merge(base: dict, over: dict) -> dict:
@@ -32,9 +33,10 @@ def _merge(base: dict, over: dict) -> dict:
 def texts(section: str) -> dict[str, dict]:
     """{locale: table} for one section of app/i18n/<locale>.json; missing keys fall back to Russian."""
     ru = json.loads((_DIR / "ru.json").read_text(encoding="utf-8"))[section]
-    out = {"ru": ru}
-    for loc in LOCALES[1:]:
+    en = _merge(ru, json.loads((_DIR / "en.json").read_text(encoding="utf-8")).get(section, {}))
+    out = {"ru": ru, "en": en}
+    for loc in LOCALES[2:]:
         f = _DIR / f"{loc}.json"
-        if f.exists():
-            out[loc] = _merge(ru, json.loads(f.read_text(encoding="utf-8")).get(section, {}))
+        base = ru if loc in SLAVIC_RU_FALLBACK else en  # a missing key reads best in the language people also know
+        out[loc] = _merge(base, json.loads(f.read_text(encoding="utf-8")).get(section, {})) if f.exists() else base
     return out

@@ -913,11 +913,29 @@
     "world": "Ostatní země",
     "group": {
       "europe": "Evropa",
-      "east": "Východní Evropa a Střední Asie",
-      "other": "Zbytek světa"
+      "east": "Eastern Europe, Caucasus and Central Asia",
+      "other": "Americas, Oceania and the rest",
+      "asia": "Asia"
     },
     "otherZones": "Další časová pásma",
-    "otherLangs": "Další jazyky"
+    "otherLangs": "Další jazyky",
+    "france": "France, Belgium, Luxembourg",
+    "spain": "Spain",
+    "portugal": "Portugal",
+    "italy": "Italy",
+    "uk_ie": "United Kingdom and Ireland",
+    "baltics": "Lithuania, Latvia, Estonia",
+    "ukraine": "Ukraine",
+    "central_asia": "Uzbekistan, Kyrgyzstan, Tajikistan, Turkmenistan",
+    "caucasus": "Armenia, Azerbaijan",
+    "turkey": "Türkiye",
+    "china": "China",
+    "japan": "Japan",
+    "korea": "South Korea",
+    "india": "India",
+    "latam": "Latin America",
+    "brazil": "Brazil",
+    "australia": "Australia and New Zealand"
   },
   "intro": {
     "start": "Začít",

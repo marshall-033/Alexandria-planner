@@ -913,11 +913,29 @@
     "world": "Басқа елдер",
     "group": {
       "europe": "Еуропа",
-      "east": "Шығыс Еуропа және Орталық Азия",
-      "other": "Әлемнің қалған бөлігі"
+      "east": "Eastern Europe, Caucasus and Central Asia",
+      "other": "Americas, Oceania and the rest",
+      "asia": "Asia"
     },
     "otherZones": "Басқа уақыт белдеулері",
-    "otherLangs": "Басқа тілдер"
+    "otherLangs": "Басқа тілдер",
+    "france": "France, Belgium, Luxembourg",
+    "spain": "Spain",
+    "portugal": "Portugal",
+    "italy": "Italy",
+    "uk_ie": "United Kingdom and Ireland",
+    "baltics": "Lithuania, Latvia, Estonia",
+    "ukraine": "Ukraine",
+    "central_asia": "Uzbekistan, Kyrgyzstan, Tajikistan, Turkmenistan",
+    "caucasus": "Armenia, Azerbaijan",
+    "turkey": "Türkiye",
+    "china": "China",
+    "japan": "Japan",
+    "korea": "South Korea",
+    "india": "India",
+    "latam": "Latin America",
+    "brazil": "Brazil",
+    "australia": "Australia and New Zealand"
   },
   "intro": {
     "start": "Бастау",

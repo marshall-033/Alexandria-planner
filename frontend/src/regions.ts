@@ -8,21 +8,39 @@ import { intlLang } from './dates'
 export type Region = { code: string; langs: Lang[]; zones: string[] }
 
 export const REGION_GROUPS = [
-  { key: 'europe', codes: ['poland', 'czechia', 'dach', 'europe'] },
-  { key: 'east', codes: ['russia', 'belarus', 'kazakhstan', 'georgia'] },
-  { key: 'other', codes: ['north_america', 'world'] },
+  { key: 'europe', codes: ['poland', 'czechia', 'dach', 'france', 'spain', 'portugal', 'italy', 'uk_ie', 'baltics', 'europe'] },
+  { key: 'east', codes: ['ukraine', 'russia', 'belarus', 'kazakhstan', 'central_asia', 'georgia', 'caucasus', 'turkey'] },
+  { key: 'asia', codes: ['china', 'japan', 'korea', 'india'] },
+  { key: 'other', codes: ['north_america', 'latam', 'brazil', 'australia', 'world'] },
 ] as const
 
 export const REGIONS: Region[] = [
-  { code: 'poland', langs: ['en'], zones: ['Europe/Warsaw'] },
+  { code: 'poland', langs: ['pl', 'en'], zones: ['Europe/Warsaw'] },
   { code: 'czechia', langs: ['cs', 'en'], zones: ['Europe/Prague'] },
   { code: 'dach', langs: ['de', 'en'], zones: ['Europe/Berlin', 'Europe/Vienna', 'Europe/Zurich'] },
-  { code: 'europe', langs: ['en', 'de', 'cs'], zones: ['Europe/London', 'Europe/Dublin', 'Europe/Lisbon', 'Europe/Paris', 'Europe/Madrid', 'Europe/Rome', 'Europe/Amsterdam', 'Europe/Brussels', 'Europe/Luxembourg', 'Europe/Copenhagen', 'Europe/Oslo', 'Europe/Stockholm', 'Europe/Helsinki', 'Europe/Tallinn', 'Europe/Riga', 'Europe/Vilnius', 'Europe/Bratislava', 'Europe/Budapest', 'Europe/Ljubljana', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Bucharest', 'Europe/Sofia', 'Europe/Athens', 'Europe/Kyiv', 'Europe/Chisinau', 'Europe/Istanbul'] },
+  { code: 'france', langs: ['fr', 'en'], zones: ['Europe/Paris', 'Europe/Brussels', 'Europe/Luxembourg', 'Europe/Monaco'] },
+  { code: 'spain', langs: ['es', 'en'], zones: ['Europe/Madrid', 'Atlantic/Canary'] },
+  { code: 'portugal', langs: ['pt', 'en'], zones: ['Europe/Lisbon', 'Atlantic/Madeira', 'Atlantic/Azores'] },
+  { code: 'italy', langs: ['it', 'en'], zones: ['Europe/Rome'] },
+  { code: 'uk_ie', langs: ['en'], zones: ['Europe/London', 'Europe/Dublin'] },
+  { code: 'baltics', langs: ['en', 'ru'], zones: ['Europe/Vilnius', 'Europe/Riga', 'Europe/Tallinn'] },
+  { code: 'europe', langs: ['en', 'de', 'fr', 'es', 'it', 'pl', 'cs'], zones: ['Europe/Amsterdam', 'Europe/Copenhagen', 'Europe/Oslo', 'Europe/Stockholm', 'Europe/Helsinki', 'Europe/Bratislava', 'Europe/Budapest', 'Europe/Ljubljana', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Sarajevo', 'Europe/Skopje', 'Europe/Tirane', 'Europe/Podgorica', 'Europe/Bucharest', 'Europe/Sofia', 'Europe/Athens', 'Europe/Chisinau', 'Asia/Nicosia', 'Europe/Malta', 'Atlantic/Reykjavik'] },
+  { code: 'ukraine', langs: ['uk', 'en'], zones: ['Europe/Kyiv'] },
   { code: 'russia', langs: ['ru', 'en'], zones: ['Europe/Moscow', 'Europe/Kaliningrad', 'Europe/Samara', 'Asia/Yekaterinburg', 'Asia/Omsk', 'Asia/Novosibirsk', 'Asia/Krasnoyarsk', 'Asia/Irkutsk', 'Asia/Yakutsk', 'Asia/Vladivostok', 'Asia/Magadan', 'Asia/Kamchatka'] },
   { code: 'belarus', langs: ['be', 'ru', 'en'], zones: ['Europe/Minsk'] },
   { code: 'kazakhstan', langs: ['kk', 'ru', 'en'], zones: ['Asia/Almaty', 'Asia/Aqtau'] },
+  { code: 'central_asia', langs: ['ru', 'en'], zones: ['Asia/Tashkent', 'Asia/Samarkand', 'Asia/Bishkek', 'Asia/Dushanbe', 'Asia/Ashgabat'] },
   { code: 'georgia', langs: ['ka', 'en', 'ru'], zones: ['Asia/Tbilisi'] },
-  { code: 'north_america', langs: ['en'], zones: ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Phoenix', 'America/Los_Angeles', 'America/Anchorage', 'Pacific/Honolulu', 'America/Toronto', 'America/Vancouver', 'America/Edmonton', 'America/Winnipeg', 'America/Halifax', 'America/St_Johns'] },
+  { code: 'caucasus', langs: ['ru', 'en'], zones: ['Asia/Yerevan', 'Asia/Baku'] },
+  { code: 'turkey', langs: ['tr', 'en'], zones: ['Europe/Istanbul'] },
+  { code: 'china', langs: ['zh', 'en'], zones: ['Asia/Shanghai', 'Asia/Urumqi', 'Asia/Hong_Kong', 'Asia/Macau'] },
+  { code: 'japan', langs: ['ja', 'en'], zones: ['Asia/Tokyo'] },
+  { code: 'korea', langs: ['ko', 'en'], zones: ['Asia/Seoul'] },
+  { code: 'india', langs: ['en'], zones: ['Asia/Kolkata'] },
+  { code: 'north_america', langs: ['en', 'es', 'fr'], zones: ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Phoenix', 'America/Los_Angeles', 'America/Anchorage', 'Pacific/Honolulu', 'America/Toronto', 'America/Vancouver', 'America/Edmonton', 'America/Winnipeg', 'America/Halifax', 'America/St_Johns'] },
+  { code: 'latam', langs: ['es', 'pt', 'en'], zones: ['America/Mexico_City', 'America/Bogota', 'America/Lima', 'America/Santiago', 'America/Argentina/Buenos_Aires', 'America/Caracas', 'America/Guayaquil', 'America/Montevideo', 'America/Asuncion', 'America/La_Paz', 'America/Panama', 'America/Costa_Rica', 'America/Guatemala', 'America/El_Salvador', 'America/Tegucigalpa', 'America/Managua', 'America/Havana', 'America/Santo_Domingo', 'America/Puerto_Rico', 'America/Tijuana', 'America/Cancun'] },
+  { code: 'brazil', langs: ['pt', 'en'], zones: ['America/Sao_Paulo', 'America/Manaus', 'America/Fortaleza', 'America/Recife', 'America/Bahia', 'America/Belem', 'America/Cuiaba', 'America/Campo_Grande', 'America/Porto_Velho', 'America/Boa_Vista', 'America/Rio_Branco', 'America/Noronha'] },
+  { code: 'australia', langs: ['en'], zones: ['Australia/Sydney', 'Australia/Melbourne', 'Australia/Brisbane', 'Australia/Adelaide', 'Australia/Perth', 'Australia/Darwin', 'Australia/Hobart', 'Pacific/Auckland'] },
   { code: 'world', langs: ['en'], zones: [] },
 ]
 

@@ -22,8 +22,7 @@ KEY = "holidays"
 BY_REGION = {"russia": "RU", "belarus": "BY", "kazakhstan": "KZ", "georgia": "GE", "poland": "PL", "czechia": "CZ",
              "dach": "DE", "north_america": "US", "ukraine": "UA", "spain": "ES", "portugal": "PT", "france": "FR",
              "italy": "IT", "turkey": "TR", "china": "CN", "japan": "JP", "korea": "KR", "brazil": "BR", "uk_ie": "GB",
-             "latam": "MX", "central_asia": "UZ", "caucasus": "AM", "benelux": "NL", "nordics": "SE", "baltics": "LT",
-             "india": "IN", "australia": "AU"}
+             "india": "IN", "australia": "AU"}  # multi-country regions start without holidays: the admin picks the country
 
 _cfg: dict = {"country": None, "subdiv": None}
 

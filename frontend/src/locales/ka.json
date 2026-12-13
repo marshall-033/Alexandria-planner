@@ -913,11 +913,29 @@
     "world": "სხვა ქვეყნები",
     "group": {
       "europe": "ევროპა",
-      "east": "აღმოსავლეთ ევროპა და ცენტრალური აზია",
-      "other": "დანარჩენი მსოფლიო"
+      "east": "Eastern Europe, Caucasus and Central Asia",
+      "other": "Americas, Oceania and the rest",
+      "asia": "Asia"
     },
     "otherZones": "სხვა სასაათო სარტყლები",
-    "otherLangs": "სხვა ენები"
+    "otherLangs": "სხვა ენები",
+    "france": "France, Belgium, Luxembourg",
+    "spain": "Spain",
+    "portugal": "Portugal",
+    "italy": "Italy",
+    "uk_ie": "United Kingdom and Ireland",
+    "baltics": "Lithuania, Latvia, Estonia",
+    "ukraine": "Ukraine",
+    "central_asia": "Uzbekistan, Kyrgyzstan, Tajikistan, Turkmenistan",
+    "caucasus": "Armenia, Azerbaijan",
+    "turkey": "Türkiye",
+    "china": "China",
+    "japan": "Japan",
+    "korea": "South Korea",
+    "india": "India",
+    "latam": "Latin America",
+    "brazil": "Brazil",
+    "australia": "Australia and New Zealand"
   },
   "intro": {
     "start": "დაწყება",

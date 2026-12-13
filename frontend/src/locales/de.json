@@ -913,11 +913,29 @@
     "world": "Andere Länder",
     "group": {
       "europe": "Europa",
-      "east": "Osteuropa und Zentralasien",
-      "other": "Übrige Welt"
+      "east": "Eastern Europe, Caucasus and Central Asia",
+      "other": "Americas, Oceania and the rest",
+      "asia": "Asia"
     },
     "otherZones": "Weitere Zeitzonen",
-    "otherLangs": "Weitere Sprachen"
+    "otherLangs": "Weitere Sprachen",
+    "france": "France, Belgium, Luxembourg",
+    "spain": "Spain",
+    "portugal": "Portugal",
+    "italy": "Italy",
+    "uk_ie": "United Kingdom and Ireland",
+    "baltics": "Lithuania, Latvia, Estonia",
+    "ukraine": "Ukraine",
+    "central_asia": "Uzbekistan, Kyrgyzstan, Tajikistan, Turkmenistan",
+    "caucasus": "Armenia, Azerbaijan",
+    "turkey": "Türkiye",
+    "china": "China",
+    "japan": "Japan",
+    "korea": "South Korea",
+    "india": "India",
+    "latam": "Latin America",
+    "brazil": "Brazil",
+    "australia": "Australia and New Zealand"
   },
   "intro": {
     "start": "Start",
