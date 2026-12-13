@@ -25,11 +25,22 @@ const OWN: Record<string, Table> = {
   },
 }
 
+// ---- regional conventions (set once from the organisation's region): week start and 12/24-hour clock
+let H12 = false
+let SUNDAY_FIRST = false
+export function setFormats(f: { hour12: boolean; sundayFirst: boolean }) {
+  H12 = f.hour12
+  SUNDAY_FIRST = f.sundayFirst
+}
+export const hour12 = () => H12
+/** ISO weekday numbers ('1' = Monday … '7' = Sunday) in the order a week is shown in this region. */
+export const weekOrder = () => (SUNDAY_FIRST ? ['7', '1', '2', '3', '4', '5', '6'] : ['1', '2', '3', '4', '5', '6', '7'])
+
 /** A locale Intl handles well: own-table languages borrow digits and offsets from English. */
 export const intlLang = (lang: string) => (OWN[lang] ? 'en-GB' : lang)
 
 const two = (n: number) => String(n).padStart(2, '0')
-const hm = (d: Date) => `${two(d.getHours())}:${two(d.getMinutes())}`
+const hm = (d: Date) => (H12 ? `${d.getHours() % 12 || 12}:${two(d.getMinutes())} ${d.getHours() < 12 ? 'AM' : 'PM'}` : `${two(d.getHours())}:${two(d.getMinutes())}`)
 const parse = (iso: string) => new Date(iso + (iso.length === 10 ? 'T00:00:00' : ''))
 
 /** "2 нояб.", "Nov 2", "2 ліст." */
@@ -42,7 +53,7 @@ export function shortDate(iso: string, lang: string) {
 /** "2 нояб., 10:45" */
 export function dateTime(iso: string, lang: string) {
   const d = parse(iso)
-  return OWN[lang] ? `${shortDate(iso, lang)}, ${hm(d)}` : d.toLocaleString(lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+  return OWN[lang] ? `${shortDate(iso, lang)}, ${hm(d)}` : d.toLocaleString(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hourCycle: H12 ? 'h12' : 'h23' })
 }
 
 /** "Ноябрь 2026" for archive piles; key is "2026-11". */
@@ -61,7 +72,7 @@ export function weekdays(lang: string) {
 /** "02.11.2026, 10:45:12" for the sign-in log. */
 export function stamp(iso: string, lang: string) {
   const d = new Date(iso)
-  if (!OWN[lang]) return new Intl.DateTimeFormat(lang, { dateStyle: 'short', timeStyle: 'medium' }).format(d)
+  if (!OWN[lang]) return new Intl.DateTimeFormat(lang, { dateStyle: 'short', timeStyle: 'medium', hourCycle: H12 ? 'h12' : 'h23' }).format(d)
   return `${two(d.getDate())}.${two(d.getMonth() + 1)}.${d.getFullYear()}, ${hm(d)}:${two(d.getSeconds())}`
 }
 

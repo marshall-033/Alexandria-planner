@@ -84,3 +84,10 @@ export function langGroups(code: string | null | undefined) {
  *  Installs set up before regions existed (null) keep seeing it. */
 export const TUNNEL_REGIONS = ['russia', 'belarus', 'kazakhstan', 'central_asia', 'caucasus']
 export const tunnelOffered = (code: string | null | undefined) => !code || TUNNEL_REGIONS.includes(code)
+
+/** Clock and calendar habits that differ by region: 12-hour time and Sunday-first weeks (US, Canada). */
+const H12_REGIONS = ['north_america']
+export const regionFormats = (code: string | null | undefined) => ({
+  hour12: H12_REGIONS.includes(code ?? ''),
+  sundayFirst: H12_REGIONS.includes(code ?? ''),
+})

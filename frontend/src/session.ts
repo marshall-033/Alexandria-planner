@@ -1,3 +1,5 @@
+import { setFormats } from './dates'
+import { regionFormats } from './regions'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { api, ApiError, type Me } from './api'
@@ -31,6 +33,7 @@ export function useSetMe() {
 export function usePreferences(me: Me | null | undefined) {
   const theme = me?.user.theme
   const locale = me?.user.locale
+  setFormats(regionFormats(me?.region))  // plain module state, idempotent: set before children format anything
   useEffect(() => {
     const root = document.documentElement
     if (!theme || theme === 'system') root.removeAttribute('data-theme')

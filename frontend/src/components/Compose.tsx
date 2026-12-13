@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api, type Department, type User } from '../api'
-import { weekdays } from '../dates'
+import { weekOrder, weekdays } from '../dates'
 import { findDate, stripDate } from '../quickdate'
 import { errorText, useMe, useSolo } from '../session'
 import { AiSuggest } from './Ai'
@@ -14,7 +14,6 @@ import {
 import { FileIcon } from './StickerSheet'
 import { RepeatIcon } from './Checklist'
 
-const WEEK = ['1', '2', '3', '4', '5', '6', '7']
 
 /** Local calendar arithmetic (never via UTC milliseconds: a date input value is a local day). */
 function daysFromToday(n: number) {
@@ -265,7 +264,7 @@ export default function Compose({ user, onClose, onCreated, initial }: { user: U
             </div>
             {freq === 'weekly' && (
               <div className="toggles days" role="group" aria-label={t('repeat.optWeekly')}>
-                {WEEK.map((d) => (
+                {weekOrder().map((d) => (
                   <button key={d} type="button" className={`tgl ${days.includes(d) ? 'on' : ''}`} aria-pressed={days.includes(d)}
                     onClick={() => setDays(days.includes(d) ? days.replace(d, '') : [...days, d].sort().join(''))}>{weekdayName(d, lang)}</button>
                 ))}

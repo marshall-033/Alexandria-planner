@@ -11,7 +11,7 @@ import { LANGS, type Lang } from '../i18n'
 import { langGroups, zoneGroups } from '../regions'
 import ZoneSelect from '../components/ZoneSelect'
 import ImportTasks from '../components/ImportTasks'
-import { intlLang, weekdays } from '../dates'
+import { hour12, intlLang, weekOrder, weekdays } from '../dates'
 import { SIDE_MODES, setSideMode, useSideMode } from '../sidebar'
 import { disablePush, enablePush, pushState, type PushState } from '../notifications'
 
@@ -300,8 +300,8 @@ function Digest({ me, save }: { me: Me; save: (p: Partial<User>) => Promise<void
       {u.digest_morning && (
         <div className="digest-more">
           <div className="days" role="group" aria-label={t('profile.digest.days')}>
-            {DAYS.map((d, i) => (
-              <button key={d} type="button" className={`day ${u.digest_days.includes(d) ? 'on' : ''}`} aria-pressed={u.digest_days.includes(d)} onClick={() => toggleDay(d)}>{names[i]}</button>
+            {weekOrder().map((d) => (
+              <button key={d} type="button" className={`day ${u.digest_days.includes(d) ? 'on' : ''}`} aria-pressed={u.digest_days.includes(d)} onClick={() => toggleDay(d)}>{names[Number(d) - 1]}</button>
             ))}
           </div>
           <label className="check"><input type="checkbox" checked={u.digest_skip_empty} onChange={(e) => save({ digest_skip_empty: e.target.checked })} />{t('profile.digest.skipEmpty')}</label>
@@ -423,7 +423,7 @@ export default function ProfilePage({ me }: { me: Me }) {
     const id = setInterval(() => setNow(new Date()), 30_000)
     return () => clearInterval(id)
   }, [])
-  const time = new Intl.DateTimeFormat(intlLang(i18n.language), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: u.timezone }).format(now)
+  const time = new Intl.DateTimeFormat(intlLang(i18n.language), { hour: 'numeric', minute: '2-digit', hourCycle: hour12() ? 'h12' : 'h23', timeZone: u.timezone }).format(now)
 
   return (
     <div className="profile">
