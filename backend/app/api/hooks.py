@@ -273,3 +273,61 @@ async def restore_backup(request: Request, db: DB, _: AdminUser) -> dict:
     if len(data) > 2 * 1024 * 1024 * 1024:
         raise HTTPException(413, "backup.too_large")
     return await backup.restore(db, data)
+
+
+# ---------------------------------------------------------------- sign-in with the company directory
+
+
+class LdapIn(BaseModel):
+    enabled: bool = True
+    url: str = Field(min_length=8, max_length=300, pattern=r"^ldaps?://")
+    starttls: bool = False
+    verify_cert: bool = True
+    bind_dn: str = Field(default="", max_length=300)
+    bind_password: str | None = Field(default=None, max_length=300)  # None = keep the saved one
+    base_dn: str = Field(min_length=1, max_length=300)
+    user_filter: str = Field(default="(&(objectClass=user)(sAMAccountName={login}))", max_length=300)
+    attr_first: str = Field(default="givenName", max_length=60)
+    attr_last: str = Field(default="sn", max_length=60)
+    attr_mail: str = Field(default="mail", max_length=60)
+    auto_create: bool = True
+    department_id: int | None = None
+    test_login: str | None = Field(default=None, max_length=100)
+
+
+@router.get("/admin/ldap")
+async def get_ldap(db: DB, _: AdminUser) -> dict:
+    from .. import ldapauth
+
+    return ldapauth.public(await ldapauth.load(db))
+
+
+@router.put("/admin/ldap")
+async def put_ldap(data: LdapIn, db: DB, _: AdminUser) -> dict:
+    """Saves only after the service account really binds (and the test login, if given, is found)."""
+    import asyncio
+
+    from .. import ldapauth
+
+    if "{login}" not in data.user_filter:
+        raise HTTPException(422, "ldap.filter_needs_login")
+    old = await ldapauth.load(db)
+    cfg = {**old, **data.model_dump(exclude={"bind_password", "test_login"})}
+    if data.bind_password:
+        cfg["bind_password"] = data.bind_password
+    try:
+        result = await asyncio.to_thread(ldapauth.test_sync, cfg, data.test_login)
+    except Exception as e:  # noqa: BLE001 - show the directory's own words
+        raise HTTPException(422, f"ldap.failed:{str(e)[:160]}") from None
+    await ldapauth.save(db, cfg)
+    await db.commit()
+    return {**ldapauth.public(cfg), "test": result}
+
+
+@router.delete("/admin/ldap", status_code=204)
+async def delete_ldap(db: DB, _: AdminUser) -> None:
+    """Switches directory sign-in off. Directory accounts stay but cannot sign in until the admin sets a password."""
+    from .. import ldapauth
+
+    await ldapauth.save(db, {**(await ldapauth.load(db)), "enabled": False})
+    await db.commit()

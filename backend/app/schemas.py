@@ -62,6 +62,7 @@ class UserOut(ORM):
     away_until: date | None
     deputy_id: int | None
     calendar_enabled: bool
+    auth_source: str = "local"
 
 
 class MeOut(BaseModel):

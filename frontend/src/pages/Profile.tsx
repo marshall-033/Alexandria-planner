@@ -501,7 +501,9 @@ export default function ProfilePage({ me }: { me: Me }) {
           <TemplatesList />
         </Section>
         <Section id="p-sec" title={t('profile.security')}>
-          <Password />
+          {me.user.auth_source === 'ldap'
+            ? <div className="pline"><div className="w"><b>{t('profile.passwordTitle')}</b><small>{t('ldap.profileNote')}</small></div></div>
+            : <Password />}
           <TwoFactor me={me} />
         </Section>
       </div>

@@ -6,7 +6,7 @@ from sqlalchemy import select
 
 from ..config import get_settings
 from ..deps import CHANNEL_COOKIE, COOKIE, DB, set_channel_cookie, CurrentUser, as_utc, client_ip, current_session, load_session
-from ..models import AuthSession, LoginEvent, User
+from ..models import AuthSession, LoginEvent, Role, User
 from ..schemas import CodeIn, LoginIn, MeOut, PasswordChangeIn, TotpSetupOut, UserOut
 from .. import throttle
 from ..security import (
@@ -98,6 +98,54 @@ def ensure_not_locked(user: User | None) -> None:
         raise HTTPException(429, "auth.locked")
 
 
+async def check_credentials(db, user: User | None, login: str, password: str) -> tuple[bool, User | None]:
+    """Local accounts check the argon2 hash; directory accounts (and unknown logins, when the directory may
+    add people) ask LDAP. A directory that is down never lets anyone in and never locks local accounts out."""
+    from .. import ldapauth
+
+    if user is not None and (user.auth_source != "ldap" or user.is_bot):
+        return verify_password(user.password_hash, password), user
+    cfg = await ldapauth.load(db)
+    if user is None and login != login.lower():  # directories ignore case: Ivan.Petrov and ivan.petrov are one person
+        found = await db.scalar(select(User).where(User.login == login.lower()))
+        if found is not None and found.auth_source == "ldap":
+            user = found
+    if user is not None and user.auth_source != "ldap":
+        return verify_password(user.password_hash, password), user
+    login = login.lower()
+    if not cfg.get("enabled") or (user is None and not cfg.get("auto_create")):
+        verify_password(None, password)  # same timing as a real check
+        return False, user
+    try:
+        entry = await ldapauth.authenticate(cfg, login, password)
+    except Exception:  # noqa: BLE001 - directory unreachable
+        return False, user
+    if entry is None:
+        return False, user
+    if entry["disabled"]:
+        if user is not None:
+            user.is_active = False
+        return False, user
+    from ..names import full_name
+
+    if user is None:
+        from ..models import Department
+
+        dept = cfg.get("department_id")
+        if dept is not None and await db.get(Department, dept) is None:
+            dept = None
+        user = User(login=login, password_hash="!", auth_source="ldap", role=Role.employee,
+                    department_id=dept, first_name="", last_name="", display_name=login)
+        db.add(user)
+    first, last = entry["first"] or login, entry["last"]
+    user.first_name, user.last_name, user.display_name = first[:60], last[:60], full_name(first, last)[:120]
+    if entry["mail"]:
+        user.email = entry["mail"][:254]
+    await db.flush()
+    await db.refresh(user, ["department"])  # a new account: load its team now, not lazily later
+    return True, user
+
+
 @router.post("/login", response_model=MeOut)
 async def login(data: LoginIn, request: Request, response: Response, db: DB) -> MeOut:
     throttle.check(client_ip(request))
@@ -108,7 +156,7 @@ async def login(data: LoginIn, request: Request, response: Response, db: DB) -> 
         log_event(db, request, data.login, user, False, "locked")
         await db.commit()
         raise
-    ok = verify_password(user.password_hash if user else None, data.password)
+    ok, user = await check_credentials(db, user, data.login.strip(), data.password)
     if not ok or not user.is_active:
         if user:
             register_failure(user)
@@ -200,6 +248,8 @@ async def logout(response: Response, db: DB, planner_session: Annotated[str | No
 async def change_password(data: PasswordChangeIn, request: Request, db: DB, user: CurrentUser,
                           s: Annotated[AuthSession, Depends(current_session)]) -> None:
     throttle.check(client_ip(request))
+    if user.auth_source == "ldap":
+        raise HTTPException(409, "auth.ldap_password")
     if not verify_password(user.password_hash, data.old_password):
         throttle.failed(client_ip(request))
         raise HTTPException(401, "auth.invalid")

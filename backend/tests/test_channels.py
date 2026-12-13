@@ -50,7 +50,7 @@ async def test_proxy_routes_beta_cookie(with_beta, tmp_path):
         await conn.run_sync(Base.metadata.create_all)
     app = create_app()
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as plain:
-        assert (await plain.get("/api/setup")).json() == {"needed": True}  # no cookie: stable serves
+        assert (await plain.get("/api/setup")).json()["needed"] is True  # no cookie: stable serves
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", cookies={"planner_channel": "beta"}) as c:
         r = await c.get("/api/setup")
         assert r.text == "beta:/api/setup:1" and r.headers["x-from"] == "beta"
@@ -71,4 +71,4 @@ async def test_proxy_falls_back_when_beta_down(monkeypatch, tmp_path):
     async with dbmod.get_engine().begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=create_app()), base_url="http://t", cookies={"planner_channel": "beta"}) as c:
-        assert (await c.get("/api/setup")).json() == {"needed": True}
+        assert (await c.get("/api/setup")).json()["needed"] is True

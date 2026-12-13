@@ -5,7 +5,7 @@ from .conftest import STRONG, new_client
 
 
 async def test_setup_only_once(client, admin):
-    assert (await client.get("/api/setup")).json() == {"needed": False}
+    assert (await client.get("/api/setup")).json()["needed"] is False
     r = await client.post(
         "/api/setup", json={"department": "X", "login": "evil", "first_name": "E", "last_name": "V", "password": STRONG}
     )

@@ -34,6 +34,7 @@ export type Role = 'employee' | 'manager'
 export interface User {
   id: number
   login: string
+  auth_source?: string
   display_name: string
   first_name: string
   last_name: string

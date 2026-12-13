@@ -121,6 +121,7 @@ async def update_user(user_id: int, data: UserUpdateIn, db: DB, admin: AdminUser
     if data.password:
         check_password(data.password, user.login)
         user.password_hash = hash_password(data.password)
+        user.auth_source = "local"  # a password set here wins over the directory
         user.failed_logins = 0
         user.locked_until = None
         kill_sessions = True

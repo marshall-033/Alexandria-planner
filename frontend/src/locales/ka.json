@@ -661,7 +661,8 @@
     "locked": "ძალიან ბევრი მცდელობა. შესვლა დროებით დაბლოკილია, სცადეთ 15 წუთში.",
     "bad_code": "არასწორი კოდი",
     "required": "საჭიროა შესვლა",
-    "totp_mandatory": "თქვენი როლისთვის 2FA სავალდებულოა"
+    "totp_mandatory": "თქვენი როლისთვის 2FA სავალდებულოა",
+    "ldap_password": "Your password lives in the company directory: change it there."
   },
   "password": {
     "too_short": "პაროლი ძალიან მოკლეა (მინიმუმ 10 სიმბოლო)",
@@ -1055,5 +1056,40 @@
     "empty": "No tasks found in this file.",
     "unknown": "This file format is not supported.",
     "too_large": "The file is too large."
+  },
+  "ldap": {
+    "tab": "Directory sign-in",
+    "title": "Sign in with the company directory",
+    "hint": "People sign in with their usual work login and password from Active Directory or another LDAP directory. The Planner never stores those passwords. Accounts you create here by hand keep their own passwords.",
+    "on": "Directory sign-in is on.",
+    "kind": "Directory type",
+    "preset": {
+      "ad": "Active Directory",
+      "openldap": "OpenLDAP and others"
+    },
+    "url": "Server address",
+    "bindDn": "Service account (DN)",
+    "bindPassword": "Service account password",
+    "baseDn": "Where to look for people (base DN)",
+    "more": "Search filter, attributes, encryption",
+    "filter": "Search filter ({login} is the typed login)",
+    "attrFirst": "First name attribute",
+    "attrLast": "Last name attribute",
+    "attrMail": "E-mail attribute",
+    "starttls": "Encrypt with StartTLS (for ldap:// addresses)",
+    "verify": "Check the server certificate",
+    "autoCreate": "Let new people in: create their account on first sign-in",
+    "team": "Team for new people",
+    "noTeam": "No team, the admin assigns one later",
+    "testLogin": "Check with a login (optional)",
+    "save": "Check and turn on",
+    "off": "Turn off",
+    "ok": "Connected. Directory sign-in is on.",
+    "okFound": "Connected, found: {{name}}. Directory sign-in is on.",
+    "okNotFound": "Connected, but this login was not found. Check the base DN and the filter. Sign-in is on.",
+    "isDisabled": "This account is disabled in the directory.",
+    "failed": "Could not connect. The server said:",
+    "profileNote": "You sign in with your work password from the company directory. Change it the usual way at work.",
+    "filter_needs_login": "The search filter must contain {login}."
   }
 }
