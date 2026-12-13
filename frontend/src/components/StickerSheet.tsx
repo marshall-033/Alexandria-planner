@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { api } from '../api'
 import { errorText, useMe } from '../session'
 import { AiSummary } from './Ai'
+import { useHolidays } from '../holidays'
 import {
   QUADRANTS, addDays, dateTime, avaStyle, avaText, looks, shortDate, uploadFile, useAction, useDirectory, useInvalidateStickers,
   useMove, useSticker, ruleText, type Attachment, type Outcome, type StickerDetail, type Status,
@@ -243,6 +244,7 @@ function RepeatLine({ s }: { s: StickerDetail }) {
 export default function StickerSheet({ id, onClose }: { id: number; onClose: () => void }) {
   const { t, i18n } = useTranslation()
   const aiOn = !!useMe().data?.ai
+  const hol = useHolidays()
   const q = useSticker(id)
   const move = useMove()
   const instantRun = useAction(id)
@@ -377,6 +379,7 @@ export default function StickerSheet({ id, onClose }: { id: number; onClose: () 
                 {s.deadline && <button type="button" className="btn" onClick={() => setDeadline('')}>{t('sheet.noDeadline')}</button>}
               </div>
             ) : <p className="est">{s.deadline ? shortDate(s.deadline, lang) : t('sheet.noDeadlineSet')}</p>}
+            {s.deadline && hol.get(s.deadline) && s.status !== 'resolved' && <p className="hint hol">{t('holidays.onDeadline', { name: hol.get(s.deadline) })}</p>}
           </div>
 
           {s.repeat && <RepeatLine s={s} />}

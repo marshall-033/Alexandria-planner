@@ -2,7 +2,7 @@
 
 Rules
   daily     every N days, counted from the start date
-  weekdays  Monday to Friday
+  weekdays  Monday to Friday, except public holidays of the organisation's country
   weekly    on the chosen ISO weekdays, every N weeks (weeks counted from the start date's week)
   monthly   on day D of every N-th month; D past the month's end means its last day (31 → 30 Apr, 28/29 Feb)
 
@@ -23,6 +23,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from . import holidays_cal
 from . import stickers as lc
 from .models import ChecklistItem, Recurrence, Status, Sticker, User
 
@@ -58,8 +59,8 @@ def matches(r: Recurrence, d: date) -> bool:
     every = max(1, r.every or 1)
     if r.freq == "daily":
         return (d - r.start_date).days % every == 0
-    if r.freq == "weekdays":
-        return d.isoweekday() <= 5
+    if r.freq == "weekdays":  # working days: Monday to Friday, public holidays excluded
+        return d.isoweekday() <= 5 and not holidays_cal.is_holiday(d)
     if r.freq == "weekly":
         if str(d.isoweekday()) not in (r.weekdays or ""):
             return False
@@ -101,6 +102,7 @@ async def make_sticker(db: AsyncSession, r: Recurrence, owner: User, day: date) 
 
 async def tick(db: AsyncSession, now: datetime | None = None) -> dict:
     stats = {"created": 0, "skipped_open": 0, "stopped": 0}
+    await holidays_cal.current(db)
     due = list(await db.scalars(select(Recurrence).where(Recurrence.active.is_(True))))
     for r in due:
         owner = await db.get(User, r.owner_id)

@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select, update
 
+from .. import holidays_cal
 from .. import repeat as rp
 from .. import stickers as lc
 from .. import streak as sk
@@ -177,6 +178,7 @@ async def create_repeat(data: RepeatIn, db: DB, user: CurrentUser) -> dict:
     )
     db.add(r)
     await db.flush()
+    await holidays_cal.current(db)
     sticker = None
     if rp.matches(r, today):
         sticker = await rp.make_sticker(db, r, user, today)  # raises before writing if the recipient is wrong
@@ -197,6 +199,7 @@ async def toggle_repeat(rid: int, data: RepeatPatch, db: DB, user: CurrentUser) 
     r = await own_repeat(db, rid, user)
     if data.active and not r.active:
         today = rp.local_today(user)
+        await holidays_cal.current(db)
         nxt = rp.next_after(r, today - timedelta(days=1))  # today itself still counts after a pause
         if nxt is None:
             raise HTTPException(422, "repeat.bad_rule")
@@ -327,3 +330,15 @@ async def import_tasks(request: Request, db: DB, user: CurrentUser, dry: bool = 
             db.add(ChecklistItem(sticker_id=s.id, text=text, position=n))
     await db.commit()
     return out
+
+
+# ---------------------------------------------------------------- public holidays
+
+
+@router.get("/holidays")
+async def list_holidays(db: DB, user: CurrentUser, start: date, end: date) -> list[dict]:
+    """Holidays in [start, end] (at most ~2 years), names in the person's language where the library has them."""
+    if (end - start).days > 800:
+        raise HTTPException(422, "holidays.range")
+    await holidays_cal.current(db)
+    return holidays_cal.between(start, end, user.locale)

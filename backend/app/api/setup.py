@@ -56,6 +56,9 @@ async def run_setup(data: SetupIn, request: Request, response: Response, db: DB)
         raise HTTPException(409, "setup.already_done") from None
     await set_mode(db, data.mode)
     await set_region(db, data.region)
+    from .. import holidays_cal
+
+    await holidays_cal.save(db, holidays_cal.BY_REGION.get(data.region))
     dept = None
     if team:
         dept = Department(name=data.department.strip())

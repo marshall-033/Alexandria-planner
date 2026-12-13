@@ -1124,5 +1124,15 @@
     "off": "Disconnect",
     "ok": "The model answered. The AI helper is on.",
     "failed": "The model did not answer:"
+  },
+  "holidays": {
+    "title": "Public holidays",
+    "hint": "A deadline on a public holiday gets a warning, and “working days” repeats skip holidays. Set automatically from the region.",
+    "country": "Country",
+    "subdiv": "Region of the country",
+    "none": "Do not take holidays into account",
+    "wholeCountry": "Whole country",
+    "onDeadline": "This is a public holiday: {{name}}",
+    "bad_country": "Unknown country."
   }
 }

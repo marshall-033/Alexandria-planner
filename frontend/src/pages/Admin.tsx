@@ -358,6 +358,8 @@ function RegionRow() {
     try {
       await api('admin/region', { body: { region: code } })
       await qc.invalidateQueries({ queryKey: ['me'] })
+      await qc.invalidateQueries({ queryKey: ['admin', 'holidays'] })
+      await qc.invalidateQueries({ queryKey: ['holidays'] })
     } catch (x) {
       setErr(errorText(t, x))
     }
@@ -377,6 +379,50 @@ function RegionRow() {
         </select>
       </div>
       {err && <p className="error">{err}</p>}
+      <HolidaysRow />
     </div>
+  )
+}
+
+/** Which country's public holidays count: deadlines on them get a warning, "working days" repeats skip them. */
+function HolidaysRow() {
+  const { t, i18n } = useTranslation()
+  const qc = useQueryClient()
+  const q = useQuery({ queryKey: ['admin', 'holidays'], queryFn: () => api<{ country: string | null; subdiv: string | null; countries: Record<string, string[]> }>('admin/holidays') })
+  const [err, setErr] = useState('')
+  const d = q.data
+  if (!d) return null
+  const names = new Intl.DisplayNames([i18n.language, 'en'], { type: 'region' })
+  const nameOf = (c: string) => { try { return names.of(c) ?? c } catch { return c } }
+  const list = Object.keys(d.countries).sort((a, b) => nameOf(a).localeCompare(nameOf(b), i18n.language))
+  const subs = d.country ? d.countries[d.country] ?? [] : []
+  const put = async (country: string | null, subdiv: string | null) => {
+    setErr('')
+    try {
+      await api('admin/holidays', { method: 'PUT', body: { country, subdiv } })
+      await qc.invalidateQueries({ queryKey: ['admin', 'holidays'] })
+      await qc.invalidateQueries({ queryKey: ['holidays'] })
+    } catch (x) {
+      setErr(errorText(t, x))
+    }
+  }
+  return (
+    <>
+      <h2 style={{ marginTop: 18 }}>{t('holidays.title')}</h2>
+      <p className="muted">{t('holidays.hint')}</p>
+      <div className="row wrap">
+        <select aria-label={t('holidays.country')} value={d.country ?? ''} onChange={(e) => put(e.target.value || null, null)}>
+          <option value="">{t('holidays.none')}</option>
+          {list.map((c) => <option key={c} value={c}>{nameOf(c)}</option>)}
+        </select>
+        {subs.length > 0 && (
+          <select aria-label={t('holidays.subdiv')} value={d.subdiv ?? ''} onChange={(e) => put(d.country, e.target.value || null)}>
+            <option value="">{t('holidays.wholeCountry')}</option>
+            {subs.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        )}
+      </div>
+      {err && <p className="error">{err}</p>}
+    </>
   )
 }

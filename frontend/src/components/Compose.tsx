@@ -6,6 +6,7 @@ import { weekdays } from '../dates'
 import { findDate, stripDate } from '../quickdate'
 import { errorText, useMe, useSolo } from '../session'
 import { AiSuggest } from './Ai'
+import { useHolidays } from '../holidays'
 import {
   isoDate, ruleText, shortDate, uploadFile, useDirectory, useInvalidateStickers,
   type Freq, type Rule, type StickerDetail, type Template,
@@ -57,6 +58,7 @@ export default function Compose({ user, onClose, onCreated, initial }: { user: U
   const [ignored, setIgnored] = useState<string | null>(null) // title for which the user dismissed the word date
   const [busy, setBusy] = useState(false)
   const aiOn = !!useMe().data?.ai
+  const hol = useHolidays()
   const [err, setErr] = useState<unknown>(null)
   const [saved, setSaved] = useState(false)
   const input = useRef<HTMLInputElement>(null)
@@ -229,6 +231,7 @@ export default function Compose({ user, onClose, onCreated, initial }: { user: U
             <div className="field">
               <label htmlFor="c-deadline">{t(rule ? 'repeat.deadline' : 'compose.deadline')}</label>
               <input id="c-deadline" type="date" value={deadline} min={isoDate(new Date())} onChange={(e) => setDeadline(e.target.value)} />
+              {hol.get(deadline || (found ? isoDate(found.date) : '')) && <p className="hint hol">{t('holidays.onDeadline', { name: hol.get(deadline || (found ? isoDate(found.date) : '')) })}</p>}
             </div>
             <div className="field">
               <label>{t('compose.files')}</label>

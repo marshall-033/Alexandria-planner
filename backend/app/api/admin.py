@@ -3,6 +3,7 @@
 import random
 
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
 from sqlalchemy import delete, exists, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
@@ -75,6 +76,9 @@ async def change_mode(data: ModeIn, db: DB, admin: AdminUser) -> dict:
 async def change_region(data: RegionIn, db: DB, _: AdminUser) -> dict:
     """Only reorders the languages and time zones people are offered; nobody's own settings change."""
     await set_region(db, data.region)
+    from .. import holidays_cal
+
+    await holidays_cal.save(db, holidays_cal.BY_REGION.get(data.region))  # a new region brings its calendar; adjustable below
     await db.commit()
     return {"region": data.region}
 
@@ -225,3 +229,34 @@ async def delete_user(user_id: int, db: DB, admin: AdminUser) -> dict:
     user.deleted_at = utcnow()
     await db.commit()
     return {"deleted": True, "kept_in_history": True}
+
+
+# ---------------------------------------------------------------- public holidays
+
+
+class HolidaysIn(BaseModel):
+    country: str | None = Field(default=None, max_length=3)
+    subdiv: str | None = Field(default=None, max_length=10)
+
+
+@router.get("/holidays")
+async def get_holidays(db: DB, _: AdminUser) -> dict:
+    import holidays as hlib
+
+    from .. import holidays_cal
+
+    cfg = await holidays_cal.current(db)
+    return {**cfg, "countries": {c: list(sub) for c, sub in sorted(hlib.list_supported_countries().items())}}
+
+
+@router.put("/holidays")
+async def put_holidays(data: HolidaysIn, db: DB, _: AdminUser) -> dict:
+    from .. import holidays_cal
+
+    country = data.country or None
+    subdiv = data.subdiv or None
+    if not holidays_cal.valid(country, subdiv):
+        raise HTTPException(422, "holidays.bad_country")
+    await holidays_cal.save(db, country, subdiv)
+    await db.commit()
+    return {"country": country, "subdiv": subdiv}
