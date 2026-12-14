@@ -966,7 +966,7 @@
   "mail": {
     "title": "Sticker aus E-Mails",
     "hint": "Der Planer liest alle zwei Minuten ein Postfach. Jede ungelesene E-Mail wird mit ihren Anhängen zu einem Sticker: Leiten Sie eine E-Mail dorthin weiter, und sie landet im Eingang.",
-    "how": "Stimmt die Absenderadresse mit der E-Mail einer Person im Planer überein, gehört der Sticker ihr; andere Absender erscheinen mit Namen. Verwenden Sie ein eigenes Postfach: E-Mails werden als gelesen markiert.",
+    "how": "Stimmt die Absenderadresse mit der E-Mail einer Person im Planer überein und bestätigt Ihr Mailserver sie (DKIM oder DMARC), gehört der Sticker ihr; andere E-Mails kommen von einem eigenen Absender mit dieser Adresse. Verwenden Sie ein eigenes Postfach: E-Mails werden als gelesen markiert.",
     "host": "IMAP-Server",
     "port": "Port",
     "folder": "Ordner",

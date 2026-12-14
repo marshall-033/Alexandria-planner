@@ -966,7 +966,7 @@
   "mail": {
     "title": "Stickers from mail",
     "hint": "The Planner reads a mailbox every two minutes. Each unread letter becomes a sticker with its attachments: forward a letter there and it lands in the inbox.",
-    "how": "If the sender's address matches someone's e-mail in the Planner, the sticker is theirs; other senders appear by name. Use a separate mailbox: letters are marked as read.",
+    "how": "If the sender's address matches someone's e-mail in the Planner and your mail server confirms it (DKIM or DMARC), the sticker is theirs; other letters come from a separate sender named after the address. Use a separate mailbox: letters are marked as read.",
     "host": "IMAP server",
     "port": "Port",
     "folder": "Folder",

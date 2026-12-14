@@ -76,5 +76,9 @@
   "Výsledky minulého týdne",
   "Úkoly na týden"
  ],
- "tpl": "Porada"
+ "tpl": "Porada",
+ "region": "czechia",
+ "ait": "Účetní server je od rána pomalý",
+ "aib": "Účtárna hlásí 10 minut na každou sestavu a dnes odevzdáváme čtvrtletní výkaz.",
+ "aiwhy": "Naléhavé a důležité: čtvrtletní výkaz je splatný dnes a závisí na tomto serveru. Termín: zítra."
 }

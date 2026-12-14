@@ -966,7 +966,7 @@
   "mail": {
     "title": "Karteczki z poczty",
     "hint": "Planer czyta skrzynkę pocztową co dwie minuty. Każdy nieprzeczytany list staje się karteczką z załącznikami: przekaż tam list, a trafi do skrzynki.",
-    "how": "Jeśli adres nadawcy zgadza się z czyimś e-mailem w Planerze, karteczka jest od tej osoby; inni nadawcy pojawiają się z nazwy. Użyj osobnej skrzynki: listy są oznaczane jako przeczytane.",
+    "how": "Jeśli adres nadawcy zgadza się z e-mailem kogoś w Planerze, a Twój serwer poczty go potwierdził (DKIM lub DMARC), karteczka jest od tej osoby; pozostałe listy przychodzą od osobnego nadawcy z tym adresem. Użyj osobnej skrzynki: listy są oznaczane jako przeczytane.",
     "host": "Serwer IMAP",
     "port": "Port",
     "folder": "Folder",

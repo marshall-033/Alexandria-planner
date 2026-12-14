@@ -966,7 +966,7 @@
   "mail": {
     "title": "Notes depuis le courrier",
     "hint": "Le Planner lit une boîte mail toutes les deux minutes. Chaque message non lu devient une note avec ses pièces jointes : transférez-y un message et il arrive dans la boîte de réception.",
-    "how": "Si l’adresse de l’expéditeur correspond à l’e-mail de quelqu’un dans le Planner, la note est à son nom ; les autres expéditeurs apparaissent par leur nom. Utilisez une boîte dédiée : les messages sont marqués comme lus.",
+    "how": "Si l’adresse de l’expéditeur correspond à l’e-mail de quelqu’un dans le Planner et que votre serveur de messagerie la confirme (DKIM ou DMARC), la note est à son nom ; les autres messages viennent d’un expéditeur distinct portant cette adresse. Utilisez une boîte dédiée : les messages sont marqués comme lus.",
     "host": "Serveur IMAP",
     "port": "Port",
     "folder": "Dossier",

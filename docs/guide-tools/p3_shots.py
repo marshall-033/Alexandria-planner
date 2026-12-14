@@ -123,6 +123,38 @@ with sync_playwright() as p:
         pg.evaluate("localStorage.removeItem('planner.sidebar'); localStorage.removeItem('planner.focus')")
         pg.evaluate("fetch('api/profile',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme:'light'})})")
         ctx.close()
+    if not only or "v04" in only:
+        # 0.4: Ctrl+K, weekly review, import, AI hint, integrations, directory sign-in, AI setup, region + holidays, backup
+        ctx, pg = new(b); login(pg, "boss")
+        pg.keyboard.press("Control+k"); pg.wait_for_selector(".palette")
+        pg.keyboard.type(C["a"].split()[-1][:5]); pg.wait_for_timeout(1200); shot(pg, "70-palette")
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+        pg.click("button.rv-open"); pg.wait_for_selector(".triage"); shot(pg, "71-review")
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+        csv = OUT.parent / "tasks.csv"
+        csv.write_text("title,deadline,urgent,important\n" + "".join(f"{C[k]},{(NOW + dt.timedelta(days=d)).date().isoformat()},{u},yes\n"
+                       for k, d, u in (("b", 6, "no"), ("g", 1, "yes"), ("j", 9, "no"))), encoding="utf-8")
+        go(pg, "/profile"); pg.locator("#p-import").scroll_into_view_if_needed()
+        pg.locator("section:has(#p-import) input[type=file]").set_input_files(str(csv)); pg.wait_for_selector(".imp-pre")
+        pg.evaluate("document.querySelector('#p-import').closest('section').scrollIntoView({block: 'center'})"); shot(pg, "72-import")
+        # AI hint: this throwaway instance has no model, so the two AI calls are answered here
+        import json as _json
+
+        def me_with_ai(route):
+            r = route.fetch(); d = r.json(); d["ai"] = True
+            route.fulfill(response=r, body=_json.dumps(d))
+        pg.route("**/api/auth/me", me_with_ai)
+        pg.route("**/api/ai/suggest", lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(
+            {"quadrant": "do", "deadline": (NOW + dt.timedelta(days=1)).date().isoformat(), "reason": C["aiwhy"]})))
+        go(pg, "/"); pg.click("button.create"); pg.wait_for_selector(".sheet.narrow")
+        pg.select_option("#c-to", "me"); pg.fill("#c-title", C["ait"]); pg.fill("#c-body", C["aib"])
+        pg.click("button.ai-btn"); pg.wait_for_selector(".ai-out"); shot(pg, "73-ai-hint")
+        pg.unroute("**/api/auth/me"); pg.unroute("**/api/ai/suggest"); pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+        for path, n in [("/admin/integrations", "74-admin-integrations"), ("/admin/ldap", "75-admin-ldap"), ("/admin/ai", "76-admin-ai"),
+                        ("/admin/backup", "78-admin-backup")]:
+            go(pg, path); shot(pg, n)
+        go(pg, "/admin/mode"); pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); shot(pg, "77-admin-holidays")
+        ctx.close()
     if not only or "dark" in only:
         ctx, pg = new(b, "dark"); login(pg, "boss"); shot(pg, "11-board-dark"); ctx.close()
     if not only or "ma" in only:

@@ -966,7 +966,7 @@
   "mail": {
     "title": "Note dalla posta",
     "hint": "Il Planner legge una casella di posta ogni due minuti. Ogni messaggio non letto diventa una nota con i suoi allegati: inoltra lì un messaggio e finisce nella posta in arrivo.",
-    "how": "Se l’indirizzo del mittente corrisponde all’email di qualcuno nel Planner, la nota è sua; gli altri mittenti compaiono per nome. Usa una casella separata: i messaggi vengono segnati come letti.",
+    "how": "Se l’indirizzo del mittente corrisponde all’e-mail di qualcuno nel Planner e il tuo server di posta lo conferma (DKIM o DMARC), la nota è sua; le altre e-mail arrivano da un mittente a parte con quell’indirizzo. Usa una casella separata: i messaggi vengono segnati come letti.",
     "host": "Server IMAP",
     "port": "Porta",
     "folder": "Cartella",

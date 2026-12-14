@@ -1,5 +1,66 @@
 # Changelog
 
+## 0.4.0 - 2026-12-14
+
+### English
+
+- **Regions**: the first-run wizard starts in English and asks for the region (27 of them), then the language, then the mode.
+  The region puts its languages and time zones first, sets the public holiday calendar and date formats
+  (12-hour clock and Sunday-first week in the USA and Canada). Changeable in Administration → Mode and region.
+- **17 languages**: Ukrainian, Polish, Spanish, Portuguese, French, Italian, Turkish, Chinese, Japanese and Korean joined
+  English, Russian, German, Czech, Belarusian, Kazakh and Georgian: the interface, Telegram messages, the Excel report
+  and the example company. Telegram users who are not linked yet get their own language or the region's.
+- **First launch**: a short intro film about the lighthouse (skippable), dropdowns for region and language, animated steps,
+  and "Start with an example" to fill a new install with fictional colleagues and stickers.
+- **Public holidays** by country and state: a warning for a deadline on a holiday; "working days" repeats skip holidays.
+- **Company directory sign-in** (Active Directory / LDAP) with presets, a test login, accounts created on first sign-in
+  and disabled AD accounts switched off.
+- **Stickers from other systems**: a secret address per system (JSON, form or plain text, 30 requests a minute),
+  renewable at any time; **stickers from mail** over IMAP with attachments.
+- **Delegate reminders** and a "Waiting on others" counter; **weekly review** of stale stickers with the week in numbers.
+- **Ctrl+K** search across stickers, pages and commands.
+- **Import** from Trello, Todoist and CSV tables (column names understood in all 17 languages, day-first dates outside North America).
+- **Backup and restore** of everything in one .zip from the admin panel; works across SQLite and PostgreSQL.
+- **Share → Planner** on Android phones.
+- **Optional AI helper** (Ollama, LM Studio, any OpenAI-compatible API): quadrant and deadline hint, discussion summary.
+- **Public demo mode** (`PLANNER_DEMO=true`) and a one-command installer (`install.sh`).
+- The WireGuard fallback for Telegram is shown only in the Russia, Belarus and CIS regions.
+- Security: a mail letter is attributed to a colleague only when the mail server confirms the sender (DKIM / DMARC);
+  the shared demo account cannot be locked, renamed or removed; directory sign-in never shadows a local login that differs
+  only in case; AI requests are limited to 10 a minute per person; imports to 2000 tasks per file; the installer creates `.env`
+  readable only by its owner; i18next updated (GHSA-6jcc-5g8w-32mx).
+- Fixed: restoring a backup on PostgreSQL.
+
+### Русский
+
+- **Регионы**: мастер первого запуска начинается на английском и спрашивает регион (их 27), потом язык, потом режим.
+  Регион ставит свои языки и часовые пояса первыми, задаёт календарь праздников и форматы дат
+  (12-часовое время и неделя с воскресенья в США и Канаде). Меняется в «Администрирование → Режим и регион».
+- **17 языков**: к русскому, английскому, немецкому, чешскому, белорусскому, казахскому и грузинскому добавились украинский,
+  польский, испанский, португальский, французский, итальянский, турецкий, китайский, японский и корейский: интерфейс,
+  сообщения Telegram, отчёт Excel и пример компании. Ещё не привязанные пользователи Telegram получают ответ на своём
+  языке или на языке региона.
+- **Первый запуск**: короткий фильм про маяк (можно пропустить), выпадающие списки региона и языка, анимация шагов
+  и «Начать с примера» — новая установка заполняется вымышленными коллегами и стикерами.
+- **Праздники** по стране и региону: предупреждение о сроке в праздник; повторы «по рабочим дням» праздники пропускают.
+- **Вход через каталог компании** (Active Directory / LDAP): готовые шаблоны, проверка на логине, учётные записи создаются
+  при первом входе, отключённые в AD выключаются.
+- **Стикеры из других систем**: секретный адрес для каждой системы (JSON, форма или простой текст, 30 запросов в минуту),
+  его можно сменить в любой момент; **стикеры из почты** по IMAP вместе с вложениями.
+- **Напоминания исполнителям** и счётчик «Жду ответа»; **разбор недели** с застоявшимися стикерами и неделей в цифрах.
+- Поиск **Ctrl+K** по стикерам, разделам и командам.
+- **Перенос** из Trello, Todoist и CSV-таблиц (названия столбцов понимаются на всех 17 языках, даты день/месяц везде, кроме США и Канады).
+- **Резервная копия и восстановление** всего в одном .zip из админки; работает между SQLite и PostgreSQL.
+- **«Поделиться → Планер»** на телефонах Android.
+- **ИИ-помощник по желанию** (Ollama, LM Studio, любой OpenAI-совместимый API): подсказка квадранта и срока, пересказ обсуждения.
+- **Публичное демо** (`PLANNER_DEMO=true`) и установка одной командой (`install.sh`).
+- Резервная связь с Telegram через WireGuard показывается только в регионах Россия, Беларусь и СНГ.
+- Безопасность: письмо засчитывается сотруднику, только если почтовый сервер подтвердил отправителя (DKIM / DMARC);
+  общий демо-аккаунт нельзя заблокировать, переименовать или удалить; вход через каталог не подменяет местный логин,
+  отличающийся только регистром; запросы к ИИ ограничены 10 в минуту на человека, перенос — 2000 задач за файл;
+  установщик создаёт `.env`, доступный только владельцу; обновлён i18next (GHSA-6jcc-5g8w-32mx).
+- Исправлено: восстановление резервной копии на PostgreSQL.
+
 ## 0.3.0 - 2026-11-24
 
 ### English

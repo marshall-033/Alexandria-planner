@@ -966,7 +966,7 @@
   "mail": {
     "title": "E-postadan notlar",
     "hint": "Planlayıcı bir posta kutusunu iki dakikada bir okur. Okunmamış her e-posta ekleriyle birlikte not olur: oraya bir e-posta iletin, gelen kutusuna düşsün.",
-    "how": "Gönderen adresi Planlayıcıdaki birinin e-postasıyla eşleşirse not onundur; diğer gönderenler adlarıyla görünür. Ayrı bir posta kutusu kullanın: e-postalar okundu olarak işaretlenir.",
+    "how": "Gönderen adresi Planlayıcıdaki birinin e-postasıyla eşleşir ve posta sunucunuz bunu doğrularsa (DKIM veya DMARC) not onundur; diğer e-postalar bu adla ayrı bir gönderenden gelir. Ayrı bir posta kutusu kullanın: e-postalar okundu olarak işaretlenir.",
     "host": "IMAP sunucusu",
     "port": "Bağlantı noktası",
     "folder": "Klasör",

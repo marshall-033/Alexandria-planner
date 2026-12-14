@@ -966,7 +966,7 @@
   "mail": {
     "title": "Notas a partir do e-mail",
     "hint": "O Planeador lê uma caixa de correio a cada dois minutos. Cada e-mail não lido torna-se uma nota com os anexos: reencaminhe um e-mail para lá e ele chega à entrada.",
-    "how": "Se o endereço do remetente coincidir com o e-mail de alguém no Planeador, a nota é dessa pessoa; os outros remetentes aparecem pelo nome. Use uma caixa à parte: os e-mails são marcados como lidos.",
+    "how": "Se o endereço do remetente coincidir com o e-mail de alguém no Planejador e o seu servidor de e-mail o confirmar (DKIM ou DMARC), a nota é dessa pessoa; as outras mensagens chegam de um remetente separado com esse endereço. Use uma caixa à parte: os e-mails são marcados como lidos.",
     "host": "Servidor IMAP",
     "port": "Porta",
     "folder": "Pasta",

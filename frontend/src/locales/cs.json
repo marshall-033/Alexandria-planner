@@ -966,7 +966,7 @@
   "mail": {
     "title": "Štítky z pošty",
     "hint": "Plánovač každé dvě minuty čte poštovní schránku. Každý nepřečtený e-mail se stane štítkem i s přílohami: přepošlete tam e-mail a dorazí do doručených.",
-    "how": "Pokud se adresa odesílatele shoduje s něčím e-mailem v Plánovači, štítek je od něj; ostatní odesílatelé se zobrazí jménem. Použijte samostatnou schránku: e-maily se označují jako přečtené.",
+    "how": "Pokud se adresa odesílatele shoduje s e-mailem někoho v Plánovači a váš poštovní server ji potvrdí (DKIM nebo DMARC), štítek je od něj; ostatní e-maily přijdou od samostatného odesílatele s touto adresou. Použijte samostatnou schránku: e-maily se označují jako přečtené.",
     "host": "Server IMAP",
     "port": "Port",
     "folder": "Složka",

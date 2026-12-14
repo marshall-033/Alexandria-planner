@@ -76,5 +76,9 @@
   "Last week's results",
   "Tasks for the week"
  ],
- "tpl": "Team meeting"
+ "tpl": "Team meeting",
+ "region": "uk_ie",
+ "ait": "The accounting server is slow since morning",
+ "aib": "Accounts say reports take 10 minutes each, and the quarterly return is due today.",
+ "aiwhy": "Urgent and important: the quarterly return is due today and depends on this server. Deadline: tomorrow."
 }

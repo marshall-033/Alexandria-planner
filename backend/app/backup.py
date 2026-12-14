@@ -58,7 +58,8 @@ def _dec(v):
 
 async def revision(db: AsyncSession) -> str | None:
     try:
-        return await db.scalar(text("SELECT version_num FROM alembic_version"))
+        async with db.begin_nested():  # on PostgreSQL a failed query must not abort the whole transaction
+            return await db.scalar(text("SELECT version_num FROM alembic_version"))
     except Exception:  # noqa: BLE001 - tests create tables without alembic
         return None
 

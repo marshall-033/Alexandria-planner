@@ -76,5 +76,9 @@
   "Ergebnisse der Vorwoche",
   "Aufgaben der Woche"
  ],
- "tpl": "Teamrunde"
+ "tpl": "Teamrunde",
+ "region": "dach",
+ "ait": "Der Buchhaltungsserver ist seit heute früh langsam",
+ "aib": "Die Buchhaltung meldet 10 Minuten pro Bericht, und heute ist die Quartalsmeldung fällig.",
+ "aiwhy": "Dringend und wichtig: Die Quartalsmeldung ist heute fällig und hängt an diesem Server. Frist: morgen."
 }

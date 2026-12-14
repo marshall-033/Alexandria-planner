@@ -38,16 +38,27 @@ confirmed by the author. Nothing gets lost in chats and nobody has to ask "did y
 - **Telegram bot, your own**: notifications with buttons, a main menu, writing stickers to a manager,
   team or colleague, Done / Not done right from the chat, `/stiker` in a group chat.
 - **Backup route to Telegram through WireGuard** for servers where Telegram is blocked: upload a `.conf`
-  in the admin panel; only Telegram traffic uses it.
+  in the admin panel; only Telegram traffic uses it. Shown only in the Russia, Belarus and CIS regions.
 - **Statistics** with Excel export: per quadrant, per person, response times, author vs manager estimates.
 - **Security**: mandatory 2FA (TOTP) for managers and admins, password rules, login throttling,
   sign-in log, httpOnly sessions.
-- **Seven languages**: English, Russian, German, Czech, Belarusian, Kazakh, Georgian.
+- **17 languages and 27 regions**: English, Russian, Ukrainian, Belarusian, Kazakh, Georgian, German, Czech, Polish,
+  French, Spanish, Portuguese, Italian, Turkish, Chinese, Japanese, Korean. The region chosen on first launch orders
+  languages and time zones, sets the public holiday calendar and date formats (12-hour clock in the USA and Canada).
+- **Public holidays** by country and state: a warning for deadlines on a holiday, "working days" repeats skip them.
+- **Company directory sign-in** (Active Directory / LDAP): people use their work login; accounts are created on first sign-in.
+- **Stickers from other systems and mail**: a secret address per system (monitoring, website forms, scripts)
+  and an IMAP mailbox; a letter counts as a colleague's only when your mail server confirms the sender (DKIM / DMARC).
+- **Ctrl+K search**, a **weekly review** of stale stickers, **reminders to delegates** and a "Waiting on others" counter.
+- **Import** from Trello (JSON), Todoist (CSV) or any CSV table; **backup and restore** of everything in one .zip
+  from the admin panel (also moves an install between SQLite and PostgreSQL).
+- **Optional AI helper** (Ollama, LM Studio or any OpenAI-compatible API): suggests a quadrant and deadline,
+  summarizes long discussions. Off until an administrator connects a model.
 - **Updates without downtime**: stable and beta channels on one database, per user or team.
 - **Team or diary**: on first launch choose a personal diary for one person; it can grow into a team later.
 - **Sort one by one, calendar, time off**: sort the inbox with keys 1–4, see deadlines in your phone calendar (ICS), a deputy gets new stickers while you are away.
 - **Light**: one app container plus PostgreSQL, the whole stack idles under 512 MB RAM. amd64 and arm64.
-- **Phone-ready**: responsive PWA, browser push notifications.
+- **Phone-ready**: responsive PWA, browser push notifications, "Share → Planner" from any app on Android.
 
 <table>
   <tr>
@@ -62,7 +73,15 @@ confirmed by the author. Nothing gets lost in chats and nobody has to ask "did y
 
 ## Install
 
-You need Docker with Compose v2.
+You need Docker with Compose v2. One command on a Linux server:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/marshall-033/Alexandria-planner/main/install.sh | sh
+```
+
+It creates `./alexandria-planner` with `docker-compose.yml` and a `.env` holding a fresh database password
+(readable only by you), pulls the images and starts the stack. Run it again in the same folder to update.
+Options: `PLANNER_DIR`, `PLANNER_PORT` (default 8000), `PLANNER_BASE_URL`. Or by hand:
 
 ```sh
 mkdir alexandria-planner && cd alexandria-planner
@@ -72,8 +91,9 @@ curl -fsSL https://raw.githubusercontent.com/marshall-033/alexandria-planner/mai
 docker compose up -d
 ```
 
-Open `http://<server>:8000` (or your `PLANNER_BASE_URL`). The first-run wizard asks for the mode (team or diary), creates the team and the
-administrator and asks to set up 2FA. There are no default passwords.
+Open `http://<server>:8000` (or your `PLANNER_BASE_URL`). A short intro plays (it can be skipped), then the first-run wizard
+asks for the region, the interface language and the mode (team or diary), creates the team and the administrator and asks
+to set up 2FA. Tick "Start with an example" to try everything on fictional colleagues. There are no default passwords.
 
 **Synology NAS**: use [`deploy/synology/compose.yaml`](deploy/synology/compose.yaml) as a Container Manager
 project; the comments at the top of the file list the steps.
@@ -100,6 +120,8 @@ All settings are environment variables with the `PLANNER_` prefix:
 | `PLANNER_UPDATE_REPO` | `marshall-033/Alexandria-planner` | Repository to check for releases |
 | `PLANNER_UPDATE_CHECK_HOURS` | `6` | Hours between automatic update checks |
 | `PLANNER_UPDATER_DIR` | `/updater` | Shared directory for app ↔ updater request/status/heartbeat files |
+| `PLANNER_DEMO` | `false` | Public demo: a made-up company that starts over, shared sign-in shown on the login page, outside-reaching settings locked |
+| `PLANNER_DEMO_RESET_HOURS` | `24` | How often the public demo starts over |
 
 ### Telegram
 
@@ -160,6 +182,11 @@ Before you open the app to the internet:
 - **Serve it over HTTPS only**, through a reverse proxy; do not publish port 8000 to the internet directly.
 - Keep `.env` private and use a long random `POSTGRES_PASSWORD`. The database port is not published by default; keep it so.
 - Update regularly: `docker compose pull && docker compose up -d`.
+- **Backups** downloaded from Administration → Backup contain everything, password hashes included: store them off the server.
+- **Mail integration**: use a separate mailbox. A letter is attributed to a colleague only when your mail server's
+  `Authentication-Results` header shows DMARC or DKIM passing for the sender's domain; otherwise it comes from a separate sender.
+- **AI helper** with an external service sends the text of the sticker someone asks about to that service; use a local model
+  (Ollama, LM Studio) to keep everything inside your network.
 
 ## Author
 

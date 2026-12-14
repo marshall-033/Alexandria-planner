@@ -966,7 +966,7 @@
   "mail": {
     "title": "Notas desde el correo",
     "hint": "El Planificador lee un buzón cada dos minutos. Cada correo sin leer se convierte en una nota con sus adjuntos: reenvía allí un correo y llegará a la entrada.",
-    "how": "Si la dirección del remitente coincide con el correo de alguien en el Planificador, la nota es suya; los demás remitentes aparecen por su nombre. Usa un buzón aparte: los correos se marcan como leídos.",
+    "how": "Si la dirección del remitente coincide con el correo de alguien en el Planificador y tu servidor de correo la confirma (DKIM o DMARC), la nota es suya; las demás cartas llegan de un remitente aparte con esa dirección. Usa un buzón aparte: los correos se marcan como leídos.",
     "host": "Servidor IMAP",
     "port": "Puerto",
     "folder": "Carpeta",
