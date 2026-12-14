@@ -646,7 +646,8 @@
   "feed": {
     "title": "Notifications",
     "readAll": "Tout marquer comme lu",
-    "empty": "Rien de nouveau pour l’instant."
+    "empty": "Rien de nouveau pour l’instant.",
+    "clear": "Tout effacer"
   },
   "footer": {
     "author": "Auteur du projet"

@@ -30,6 +30,10 @@ export default function Bell() {
     await api('notifications/read', { body: { ids: ids ?? null } })
     qc.invalidateQueries({ queryKey: ['notifications'] })
   }
+  const clear = async () => {
+    await api('notifications', { method: 'DELETE' })
+    qc.invalidateQueries({ queryKey: ['notifications'] })
+  }
   const go = (n: NotificationItem) => {
     if (!n.read) markRead([n.id])
     setOpen(false)
@@ -49,6 +53,7 @@ export default function Bell() {
           <div className="feed-head">
             <h2>{t('feed.title')}</h2>
             {unread > 0 && <button type="button" className="linkish" onClick={() => markRead()}>{t('feed.readAll')}</button>}
+            {!!feed.data?.items.length && <button type="button" className="linkish" onClick={clear}>{t('feed.clear')}</button>}
           </div>
           {!feed.data?.items.length ? <p className="feed-empty">{t('feed.empty')}</p> : (
             <ul>

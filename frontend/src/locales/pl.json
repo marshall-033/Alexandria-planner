@@ -646,7 +646,8 @@
   "feed": {
     "title": "Powiadomienia",
     "readAll": "Oznacz wszystkie jako przeczytane",
-    "empty": "Na razie nic nowego."
+    "empty": "Na razie nic nowego.",
+    "clear": "Wyczyść"
   },
   "footer": {
     "author": "Autor projektu"

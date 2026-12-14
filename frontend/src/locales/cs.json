@@ -646,7 +646,8 @@
   "feed": {
     "title": "Oznámení",
     "readAll": "Označit vše jako přečtené",
-    "empty": "Zatím nic nového."
+    "empty": "Zatím nic nového.",
+    "clear": "Vymazat"
   },
   "footer": {
     "author": "Autor projektu"

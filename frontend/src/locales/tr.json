@@ -646,7 +646,8 @@
   "feed": {
     "title": "Bildirimler",
     "readAll": "Tümünü okundu say",
-    "empty": "Henüz yeni bir şey yok."
+    "empty": "Henüz yeni bir şey yok.",
+    "clear": "Temizle"
   },
   "footer": {
     "author": "Proje sahibi"

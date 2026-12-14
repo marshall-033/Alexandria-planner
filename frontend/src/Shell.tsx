@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Palette from './components/Palette'
 import { api, type Department, type Me } from './api'
@@ -97,7 +97,7 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
       {u.theme === 'emerald' && <Wallpaper />}
       <aside className="side" {...peek.bind}>
         <div className="brand">
-          <img src="alexandria-planner-logo.svg" alt="" />
+          <Link to="/" className="brand-home" aria-label={t('nav.board')} title={t('nav.board')}><img src="alexandria-planner-logo.svg" alt="" /></Link>
           <div>
             <b>{t('app.brand')}</b>
             <span>{t('app.name')}</span>

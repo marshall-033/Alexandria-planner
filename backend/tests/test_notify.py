@@ -48,6 +48,19 @@ async def test_personal_is_silent_and_read_marks(client, team):  # noqa: F811
     assert (await feed(client))["unread"] == 0
 
 
+async def test_clear_empties_only_my_feed(client, team):  # noqa: F811
+    petr_id, petr = team["petr"]
+    _, ivan = team["ivan"]
+    sid = (await ivan.post("/api/stickers", json={"title": "A"})).json()["id"]
+    await client.put(f"/api/stickers/{sid}/place", json={"quadrant": "plan"})
+    await act(client, sid, "delegate", user_id=petr_id)
+    assert len((await feed(client))["items"]) >= 1 and len((await feed(ivan))["items"]) >= 1
+    assert (await client.delete("/api/notifications")).status_code == 204
+    assert (await feed(client)) == {"unread": 0, "items": []}
+    assert len((await feed(ivan))["items"]) >= 1 and len((await feed(petr))["items"]) >= 1  # others keep theirs
+    assert (await client.get(f"/api/stickers/{sid}")).status_code == 200  # the sticker itself stays
+
+
 async def test_dispatch_push(client, team, monkeypatch):  # noqa: F811
     _, ivan = team["ivan"]
     sent = []

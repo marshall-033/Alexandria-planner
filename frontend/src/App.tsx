@@ -10,10 +10,23 @@ import AdminPage from './pages/Admin'
 import ProfilePage from './pages/Profile'
 import { ArchivePage, SentPage } from './pages/Lists'
 import StatsPage from './pages/Stats'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Intro, { introWanted } from './components/Intro'
+import Splash from './components/Splash'
 
 export default function App() {
+  return <><LogoOnLoad /><Main /></>
+}
+
+/** The short logo screen on every page load. Decided once per load: before the first launch the full intro plays instead. */
+function LogoOnLoad() {
+  const setup = useQuery({ queryKey: ['setup'], queryFn: () => api<{ needed: boolean }>('setup') })
+  const [show, setShow] = useState<boolean | null>(() => (introWanted() ? null : true))
+  useEffect(() => { if (show === null && setup.data) setShow(!setup.data.needed) }, [show, setup.data])
+  return show ? <Splash /> : null
+}
+
+function Main() {
   const setup = useQuery({ queryKey: ['setup'], queryFn: () => api<{ needed: boolean }>('setup') })
   const me = useMe()
   usePreferences(me.data)

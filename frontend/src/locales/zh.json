@@ -646,7 +646,8 @@
   "feed": {
     "title": "通知",
     "readAll": "全部标为已读",
-    "empty": "暂时没有新消息。"
+    "empty": "暂时没有新消息。",
+    "clear": "清空"
   },
   "footer": {
     "author": "项目作者"

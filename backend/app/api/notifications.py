@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Cookie, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, update
 
 from .. import live, push
 from ..db import sessionmaker
@@ -64,6 +64,13 @@ async def mark_read(data: ReadIn, db: DB, user: CurrentUser) -> None:
     if data.ids is not None:
         q = q.where(Notification.id.in_(data.ids))
     await db.execute(q.values(read_at=utcnow()))
+    await db.commit()
+
+
+@router.delete("/notifications", status_code=204)
+async def clear(db: DB, user: CurrentUser) -> None:
+    """Empty my feed. Only the feed: stickers, their history and other people's notifications stay."""
+    await db.execute(delete(Notification).where(Notification.user_id == user.id))
     await db.commit()
 
 

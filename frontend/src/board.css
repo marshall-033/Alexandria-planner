@@ -804,3 +804,16 @@ button.kpi { border: 0; font: inherit; text-align: left; cursor: pointer; color:
 .ai-act { display: flex; gap: 8px; margin-top: 8px; }
 .hint.hol { color: color-mix(in srgb, var(--warn, #b45309) 85%, var(--ink)); }
 .hint.hol::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+
+/* ---------- logo on every page load: the intro's title screen for ~2 s, then the page shows through */
+.splash { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; cursor: default;
+  background: radial-gradient(900px 520px at 50% 62%, rgba(255, 170, 120, .28), transparent 70%), linear-gradient(180deg, #1a1236 0%, #3a1f4e 55%, #6b3459 100%);
+  transition: opacity .6s ease; }
+.splash.out { opacity: 0; pointer-events: none; }
+.splash-mark { display: grid; justify-items: center; gap: 6px; text-align: center; color: #fff; animation: splash-in .7s cubic-bezier(.22, .9, .24, 1) both;
+  transition: transform .6s ease; }
+.splash.out .splash-mark { transform: scale(1.05); }
+.splash-mark img { width: 104px; height: 104px; margin-bottom: 14px; border-radius: 50%; animation: intro-glow 2.6s ease-in-out infinite; }
+.splash-mark b { font: 600 clamp(30px, 4.4vw, 52px)/1.1 var(--display); letter-spacing: -.01em; }
+.splash-mark span { font-size: clamp(15px, 1.6vw, 19px); color: #ffd9a8; animation: splash-in .7s .25s cubic-bezier(.22, .9, .24, 1) both; }
+@keyframes splash-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
