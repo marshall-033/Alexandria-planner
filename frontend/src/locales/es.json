@@ -1073,7 +1073,8 @@
     "done_other": "Listo: {{count}} notas están en tu tablero.",
     "empty": "No se encontraron tareas en este archivo.",
     "unknown": "Este formato de archivo no es compatible.",
-    "too_large": "El archivo es demasiado grande."
+    "too_large": "El archivo es demasiado grande.",
+    "too_many": "El archivo tiene más de 2000 tareas. Divídelo en partes más pequeñas."
   },
   "ldap": {
     "tab": "Acceso con directorio",
@@ -1120,7 +1121,8 @@
     "hide": "Ocultar",
     "failed": "El asistente de IA no respondió. Inténtalo más tarde o consulta al administrador.",
     "off": "El asistente de IA no está conectado.",
-    "nothing": "Aquí aún no hay conversación."
+    "nothing": "Aquí aún no hay conversación.",
+    "too_many": "Demasiadas solicitudes al asistente. Inténtalo dentro de un minuto."
   },
   "aiAdmin": {
     "tab": "IA",

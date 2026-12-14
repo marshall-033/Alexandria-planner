@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+from collections import defaultdict, deque
 from datetime import date
 
 from fastapi import APIRouter, HTTPException
@@ -48,10 +50,27 @@ async def delete_ai(db: DB, _: AdminUser) -> None:
     await db.commit()
 
 
-async def ready(db) -> dict:
+PER_MINUTE = 10
+_calls: dict[int, deque] = defaultdict(deque)
+
+
+def throttle(user_id: int) -> None:
+    """A paid model bills every call: one person clicking in a loop must not run up the bill."""
+    now = time.monotonic()
+    q = _calls[user_id]
+    while q and now - q[0] > 60:
+        q.popleft()
+    if len(q) >= PER_MINUTE:
+        raise HTTPException(429, "ai.too_many")
+    q.append(now)
+
+
+async def ready(db, user=None) -> dict:
     cfg = await ai.load(db)
     if not cfg["enabled"]:
         raise HTTPException(409, "ai.off")
+    if user is not None:
+        throttle(user.id)
     return cfg
 
 
@@ -63,7 +82,7 @@ class SuggestIn(BaseModel):
 
 @router.post("/ai/suggest")
 async def suggest(data: SuggestIn, db: DB, user: CurrentUser) -> dict:
-    cfg = await ready(db)
+    cfg = await ready(db, user)
     try:
         return await ai.suggest(cfg, data.title, data.body, user.locale, data.today or date.today())
     except ai.AIError as e:
@@ -72,7 +91,7 @@ async def suggest(data: SuggestIn, db: DB, user: CurrentUser) -> dict:
 
 @router.post("/ai/summary/{sticker_id}")
 async def summary(sticker_id: int, db: DB, user: CurrentUser) -> dict:
-    cfg = await ready(db)
+    cfg = await ready(db, user)
     s = await load(db, sticker_id, user)
     rows = (await db.scalars(select(Comment).where(Comment.sticker_id == s.id).order_by(Comment.id))).all()
     msgs = [(c.author.display_name, c.body) for c in rows if c.body]

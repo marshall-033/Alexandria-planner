@@ -1,7 +1,8 @@
 """Stickers from mail: the Planner reads a mailbox over IMAP and turns every unread letter into a sticker.
 
 The admin sets the mailbox in Admin → Integrations (AppSetting "mail"). People forward letters there:
-* the sender is a Planner user (their e-mail in the profile matches) → the sticker is theirs, to the target person;
+* the sender is a Planner user (their e-mail in the profile matches, and our mail server confirmed the address
+*   with DMARC or DKIM) → the sticker is theirs, to the target person;
   a letter the target sends to themselves becomes a personal sticker;
 * anyone else → a sender account named after the address (one per address, reused).
 Subject = title, the plain-text part = body (quoted history trimmed), attachments are kept.
@@ -153,14 +154,43 @@ def parse(raw: bytes) -> dict:
         if data and len(data) <= lc.MAX_UPLOAD:
             files.append((part.get_filename() or "file", part.get_content_type(), data))
     body = text_of(msg)
-    return {"name": name.strip(), "addr": addr.strip().lower(), "subject": subject, "body": body, "files": files}
+    addr = addr.strip().lower()
+    return {"name": name.strip(), "addr": addr, "subject": subject, "body": body, "files": files,
+            "verified": verified(msg, addr)}
+
+
+def _domain_ok(d: str, frm: str) -> bool:
+    d, frm = d.strip().strip(";").lower().rsplit("@", 1)[-1], frm.lower()
+    return bool(d) and (frm == d or frm.endswith("." + d) or d.endswith("." + frm))
+
+
+def verified(msg: EmailMessage, addr: str) -> bool:
+    """True only when the receiving mail server vouches for the From address.
+
+    Anyone can write any From: line. The topmost Authentication-Results header is the one our own mail
+    server added on receipt; it is trusted when DMARC passed, or DKIM passed for the From domain.
+    Without it a letter still becomes a sticker, but from a separate e-mail sender, never from a colleague."""
+    if "@" not in addr:
+        return False
+    dom = addr.rsplit("@", 1)[1]
+    ar = msg.get_all("Authentication-Results") or []
+    if not ar:
+        return False
+    top = str(ar[0]).lower()
+    if re.search(r"\bdmarc=pass\b", top):
+        m = re.search(r"header\.from=([^\s;]+)", top)
+        return m is None or _domain_ok(m.group(1), dom)
+    for m in re.finditer(r"\bdkim=pass\b[^;]*?header\.(?:d|i)=@?([^\s;]+)", top):
+        if _domain_ok(m.group(1), dom):
+            return True
+    return False
 
 
 # ---------------------------------------------------------------- stickers
 
 
-async def sender_for(db: AsyncSession, name: str, addr: str) -> User:
-    if addr:
+async def sender_for(db: AsyncSession, name: str, addr: str, verified: bool = False) -> User:
+    if addr and verified:
         u = await db.scalar(select(User).where(func.lower(User.email) == addr, User.is_bot.is_(False),
                                                User.is_active.is_(True), User.deleted_at.is_(None)))
         if u is not None:
@@ -176,7 +206,7 @@ async def sender_for(db: AsyncSession, name: str, addr: str) -> User:
 
 async def to_sticker(db: AsyncSession, cfg: dict, letter: dict) -> int:
     target = await lc.active_user(db, cfg["user_id"])
-    author = await sender_for(db, letter["name"], letter["addr"])
+    author = await sender_for(db, letter["name"], letter["addr"], letter.get("verified", False))
     title = letter["subject"] or (letter["body"].split("\n", 1)[0] if letter["body"] else "") or "(no subject)"
     own = author.id == target.id
     s = await lc.create(db, author, title=title[:200], body=letter["body"][:20000], personal=own,

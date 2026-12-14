@@ -113,6 +113,9 @@ async def update_user(user_id: int, data: UserUpdateIn, db: DB, admin: AdminUser
     user = await db.get(User, user_id)
     if user is None:
         raise HTTPException(404, "user.not_found")
+    from ..demo import protect
+
+    protect(user)
     fields = data.model_dump(exclude_unset=True, exclude={"password", "reset_2fa", "telegram_unlink", "first_name", "last_name"})
     set_names(user, data.first_name, data.last_name)
     if user.id == admin.id and (fields.get("is_admin") is False or fields.get("is_active") is False):
@@ -199,6 +202,9 @@ async def delete_user(user_id: int, db: DB, admin: AdminUser) -> dict:
         raise HTTPException(404, "user.not_found")
     if user.id == admin.id:
         raise HTTPException(400, "user.cannot_delete_self")
+    from ..demo import protect
+
+    protect(user)
     await db.execute(update(Department).where(Department.manager_id == user.id).values(manager_id=None))
     for model in (AuthSession, PushSubscription, Notification):
         await db.execute(delete(model).where(model.user_id == user.id))

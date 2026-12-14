@@ -1073,7 +1073,8 @@
     "done_other": "Pronto: {{count}} notas estão no seu quadro.",
     "empty": "Não foram encontradas tarefas neste ficheiro.",
     "unknown": "Este formato de ficheiro não é suportado.",
-    "too_large": "O ficheiro é demasiado grande."
+    "too_large": "O ficheiro é demasiado grande.",
+    "too_many": "O arquivo tem mais de 2000 tarefas. Divida-o em partes menores."
   },
   "ldap": {
     "tab": "Entrada pelo diretório",
@@ -1120,7 +1121,8 @@
     "hide": "Ocultar",
     "failed": "O assistente de IA não respondeu. Tente mais tarde ou fale com o administrador.",
     "off": "O assistente de IA não está ligado.",
-    "nothing": "Ainda não há conversa aqui."
+    "nothing": "Ainda não há conversa aqui.",
+    "too_many": "Pedidos demais ao assistente. Tente de novo daqui a um minuto."
   },
   "aiAdmin": {
     "tab": "IA",

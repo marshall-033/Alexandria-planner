@@ -311,6 +311,9 @@ async def streak(db: DB, user: CurrentUser) -> dict:
 # ---------------------------------------------------------------- import from other tools
 
 
+MAX_IMPORT = 2000  # one person's real task list; more is a mistake or abuse
+
+
 @router.post("/import")
 async def import_tasks(request: Request, db: DB, user: CurrentUser, dry: bool = False) -> dict:
     """The body is the exported file. dry=true only reads it and tells what would come in."""
@@ -320,6 +323,8 @@ async def import_tasks(request: Request, db: DB, user: CurrentUser, dry: bool = 
     if len(data) > 20 * 1024 * 1024:
         raise HTTPException(413, "import.too_large")
     kind, items = importer.parse(data, month_first=await get_region(db) == "north_america")
+    if len(items) > MAX_IMPORT:
+        raise HTTPException(413, "import.too_many")
     out = {"kind": kind, "count": len(items), "sample": [{"title": i["title"], "quadrant": lc.Quadrant.from_flags(i["urgent"], i["important"]).value,
                                                           "deadline": i["deadline"]} for i in items[:5]]}
     if dry:

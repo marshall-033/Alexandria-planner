@@ -112,6 +112,9 @@ async def check_credentials(db, user: User | None, login: str, password: str) ->
         found = await db.scalar(select(User).where(User.login == login.lower()))
         if found is not None and found.auth_source == "ldap":
             user = found
+        elif found is not None:  # a local account differs only in case: local logins are exact, and the directory
+            verify_password(None, password)  # must never get to create a second account with the same login
+            return False, None
     if user is not None and user.auth_source != "ldap":
         return verify_password(user.password_hash, password), user
     login = login.lower()

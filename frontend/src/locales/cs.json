@@ -1073,7 +1073,8 @@
     "done_other": "Hotovo: {{count}} štítků je na vaší nástěnce.",
     "empty": "V souboru se nenašly žádné úkoly.",
     "unknown": "Tento formát souboru není podporován.",
-    "too_large": "Soubor je příliš velký."
+    "too_large": "Soubor je příliš velký.",
+    "too_many": "Soubor obsahuje víc než 2000 úkolů. Rozdělte ho na menší části."
   },
   "ldap": {
     "tab": "Přihlášení přes adresář",
@@ -1120,7 +1121,8 @@
     "hide": "Skrýt",
     "failed": "Asistent AI neodpověděl. Zkuste to později nebo se obraťte na správce.",
     "off": "Asistent AI není připojen.",
-    "nothing": "Tady zatím žádná diskuse není."
+    "nothing": "Tady zatím žádná diskuse není.",
+    "too_many": "Příliš mnoho požadavků na asistenta. Zkuste to za minutu."
   },
   "aiAdmin": {
     "tab": "AI",

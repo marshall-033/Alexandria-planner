@@ -1073,7 +1073,8 @@
     "done_other": "Fertig: {{count}} Sticker sind auf Ihrem Board.",
     "empty": "In dieser Datei wurden keine Aufgaben gefunden.",
     "unknown": "Dieses Dateiformat wird nicht unterstützt.",
-    "too_large": "Die Datei ist zu groß."
+    "too_large": "Die Datei ist zu groß.",
+    "too_many": "Mehr als 2000 Aufgaben in einer Datei. Teilen Sie sie in kleinere Teile auf."
   },
   "ldap": {
     "tab": "Anmeldung per Verzeichnis",
@@ -1120,7 +1121,8 @@
     "hide": "Ausblenden",
     "failed": "Der KI-Assistent hat nicht geantwortet. Versuchen Sie es später erneut oder fragen Sie die Administration.",
     "off": "Der KI-Assistent ist nicht verbunden.",
-    "nothing": "Hier gibt es noch keine Diskussion."
+    "nothing": "Hier gibt es noch keine Diskussion.",
+    "too_many": "Zu viele Anfragen an den Assistenten. Versuchen Sie es in einer Minute erneut."
   },
   "aiAdmin": {
     "tab": "KI",

@@ -53,7 +53,6 @@ i18n.use(initReactI18next).init({
   lng: saved && CODES.includes(saved) ? saved : browser ?? 'en',
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
-  showSupportNotice: false,
 })
 document.documentElement.lang = i18n.language
 

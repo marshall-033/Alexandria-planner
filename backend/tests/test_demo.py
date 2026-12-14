@@ -15,6 +15,21 @@ async def test_public_demo(app, client, monkeypatch):
     assert len((await client.get("/api/board")).json()) >= 8
     assert demo.locked("POST", "/api/auth/password") and demo.locked("PUT", "/api/admin/mail")
     assert not demo.locked("GET", "/api/admin/mail") and not demo.locked("POST", "/api/stickers")
+    assert demo.locked("POST", "/api/auth/totp/setup") and demo.locked("POST", "/api/admin/hooks")
+    # a visitor cannot lock the others out: no new admin, password or switch-off can touch the shared account
+    me = (await client.get("/api/auth/me")).json()["user"]
+    r = await client.post("/api/admin/users", json={"first_name": "Eve", "last_name": "X", "password": "Strong-pass-12345", "is_admin": True})
+    assert r.status_code == 201
+    eve = r.json()["id"]
+    from httpx import ASGITransport, AsyncClient
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as other:
+        r = await other.post("/api/auth/login", json={"login": r.json()["login"], "password": "Strong-pass-12345"})
+        assert r.status_code == 200, r.text
+        assert (await other.patch(f"/api/admin/users/{me['id']}", json={"password": "Mine-now-12345678"})).status_code == 403
+        assert (await other.patch(f"/api/admin/users/{me['id']}", json={"is_active": False})).status_code == 403
+        assert (await other.delete(f"/api/admin/users/{me['id']}")).status_code == 403
+    assert (await client.patch(f"/api/admin/users/{eve}", json={"is_active": False})).status_code == 200
 
 
 async def test_example_content_every_language(app, client):  # noqa: ARG001

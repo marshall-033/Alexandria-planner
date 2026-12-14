@@ -97,12 +97,22 @@ async def seed(db: AsyncSession, admin: User, mode: str) -> None:
 DEMO_LOGIN = "demo"
 DEMO_PASSWORD = "demo-planner"
 # changing these from a shared demo would lock others out or make the server call strangers' hosts
-LOCKED = ("/api/auth/password", "/api/admin/telegram", "/api/admin/mail", "/api/admin/ldap", "/api/admin/ai",
+LOCKED = ("/api/auth/password", "/api/auth/totp", "/api/admin/hooks", "/api/admin/telegram", "/api/admin/mail", "/api/admin/ldap", "/api/admin/ai",
           "/api/admin/backup", "/api/admin/restore", "/api/admin/updates", "/api/admin/channels", "/api/telegram/link")
 
 
 def locked(method: str, path: str) -> bool:
     return method not in ("GET", "HEAD", "OPTIONS") and path.startswith(LOCKED)
+
+
+def protect(user) -> None:
+    """In the public demo nobody may change, switch off or remove the shared account (not even another admin)."""
+    from fastapi import HTTPException
+
+    from .config import get_settings
+
+    if get_settings().demo and user.login == DEMO_LOGIN:
+        raise HTTPException(403, "demo.locked")
 
 
 async def reset(db: AsyncSession) -> None:

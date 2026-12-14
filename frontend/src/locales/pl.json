@@ -1073,7 +1073,8 @@
     "done_other": "Gotowe: {{count}} karteczki jest na Twojej tablicy.",
     "empty": "W pliku nie znaleziono zadań.",
     "unknown": "Ten format pliku nie jest obsługiwany.",
-    "too_large": "Plik jest za duży."
+    "too_large": "Plik jest za duży.",
+    "too_many": "W pliku jest ponad 2000 zadań. Podziel go na mniejsze części."
   },
   "ldap": {
     "tab": "Logowanie przez katalog",
@@ -1120,7 +1121,8 @@
     "hide": "Ukryj",
     "failed": "Asystent AI nie odpowiedział. Spróbuj później lub zapytaj administratora.",
     "off": "Asystent AI nie jest podłączony.",
-    "nothing": "Nie ma tu jeszcze dyskusji."
+    "nothing": "Nie ma tu jeszcze dyskusji.",
+    "too_many": "Za dużo zapytań do asystenta. Spróbuj za minutę."
   },
   "aiAdmin": {
     "tab": "AI",

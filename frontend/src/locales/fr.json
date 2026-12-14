@@ -1073,7 +1073,8 @@
     "done_other": "C’est fait : {{count}} notes sont sur votre tableau.",
     "empty": "Aucune tâche trouvée dans ce fichier.",
     "unknown": "Ce format de fichier n’est pas pris en charge.",
-    "too_large": "Le fichier est trop gros."
+    "too_large": "Le fichier est trop gros.",
+    "too_many": "Plus de 2000 tâches dans un seul fichier. Divisez-le en parties plus petites."
   },
   "ldap": {
     "tab": "Connexion par annuaire",
@@ -1120,7 +1121,8 @@
     "hide": "Masquer",
     "failed": "L’assistant IA n’a pas répondu. Réessayez plus tard ou contactez l’administrateur.",
     "off": "L’assistant IA n’est pas connecté.",
-    "nothing": "Il n’y a pas encore de discussion ici."
+    "nothing": "Il n’y a pas encore de discussion ici.",
+    "too_many": "Trop de demandes à l’assistant. Réessayez dans une minute."
   },
   "aiAdmin": {
     "tab": "IA",

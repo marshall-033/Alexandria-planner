@@ -18,8 +18,8 @@ die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 command -v docker >/dev/null 2>&1 || die "Docker is not installed. Get it at https://docs.docker.com/engine/install/ and run this again."
 docker compose version >/dev/null 2>&1 || die "Docker Compose v2 is missing (the 'docker compose' command)."
 docker info >/dev/null 2>&1 || die "Cannot talk to Docker. Run as a user in the 'docker' group, or with sudo."
-if command -v curl >/dev/null 2>&1; then get() { curl -fsSL "$1" -o "$2"; }
-elif command -v wget >/dev/null 2>&1; then get() { wget -qO "$2" "$1"; }
+if command -v curl >/dev/null 2>&1; then get() { curl -fsSL "$1" -o "$2"; }; ping_app() { curl -fsS "$1" >/dev/null 2>&1; }
+elif command -v wget >/dev/null 2>&1; then get() { wget -qO "$2" "$1"; }; ping_app() { wget -qO /dev/null "$1"; }
 else die "Need curl or wget."; fi
 
 say "Installing Alexandria Planner into $DIR"
@@ -35,6 +35,7 @@ if [ ! -f .env ]; then
   else PW=$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 40); fi
   HOST=$(hostname -I 2>/dev/null | awk '{print $1}')
   [ -n "$HOST" ] || HOST=localhost
+  (umask 077 && : > .env)  # the database password is never readable by others, not even for a moment
   cat > .env <<EOF
 # Created by install.sh. Keep this file: it holds the database password.
 POSTGRES_PASSWORD=$PW
@@ -54,7 +55,7 @@ docker compose up -d app db updater
 URL=$(sed -n 's/^PLANNER_BASE_URL=//p' .env)
 printf 'Waiting for the Planner to start'
 i=0
-until curl -fsS "http://127.0.0.1:$(sed -n 's/^PLANNER_PORT=//p' .env)/api/setup" >/dev/null 2>&1; do
+until ping_app "http://127.0.0.1:$(sed -n 's/^PLANNER_PORT=//p' .env)/api/setup"; do
   i=$((i + 1)); [ $i -gt 60 ] && { echo; die "it did not answer in 2 minutes. See: docker compose logs app"; }
   printf '.'; sleep 2
 done

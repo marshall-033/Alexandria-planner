@@ -1073,7 +1073,8 @@
     "done_other": "Fatto: {{count}} note sono sulla tua bacheca.",
     "empty": "Nessuna attività trovata in questo file.",
     "unknown": "Questo formato di file non è supportato.",
-    "too_large": "Il file è troppo grande."
+    "too_large": "Il file è troppo grande.",
+    "too_many": "Più di 2000 attività in un solo file. Dividilo in parti più piccole."
   },
   "ldap": {
     "tab": "Accesso con directory",
@@ -1120,7 +1121,8 @@
     "hide": "Nascondi",
     "failed": "L’assistente IA non ha risposto. Riprova più tardi o chiedi all’amministratore.",
     "off": "L’assistente IA non è collegato.",
-    "nothing": "Qui non c’è ancora una discussione."
+    "nothing": "Qui non c’è ancora una discussione.",
+    "too_many": "Troppe richieste all’assistente. Riprova tra un minuto."
   },
   "aiAdmin": {
     "tab": "IA",

@@ -56,6 +56,13 @@ async def test_directory_sign_in(app, client, admin, monkeypatch):
     assert (await new_client(app)).post is not None
     c3 = await new_client(app)
     assert (await c3.post("/api/auth/login", json={"login": "old.guy", "password": "Old-pass"})).status_code == 401
+    # a directory entry whose login matches a local account in another case never becomes a second account
+    me = (await client.get("/api/auth/me")).json()["user"]["login"]
+    DIR["cn=Twin,ou=people,dc=corp,dc=local"] = {
+        "userPassword": "Twin-pass", "sAMAccountName": me, "objectClass": "user", "givenName": "Twin", "userAccountControl": "512"}
+    c5 = await new_client(app)
+    r = await c5.post("/api/auth/login", json={"login": me.upper(), "password": "Twin-pass"})
+    assert r.status_code == 401, r.text
     # local accounts are untouched by the directory
     assert (await client.delete("/api/admin/ldap")).status_code == 204
     c4 = await new_client(app)

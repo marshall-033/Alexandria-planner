@@ -1073,7 +1073,8 @@
     "done_other": "Tamam: {{count}} not panonuzda.",
     "empty": "Bu dosyada iş bulunamadı.",
     "unknown": "Bu dosya biçimi desteklenmiyor.",
-    "too_large": "Dosya çok büyük."
+    "too_large": "Dosya çok büyük.",
+    "too_many": "Dosyada 2000’den fazla görev var. Daha küçük parçalara bölün."
   },
   "ldap": {
     "tab": "Dizinle giriş",
@@ -1120,7 +1121,8 @@
     "hide": "Gizle",
     "failed": "Yapay zekâ yardımcısı yanıt vermedi. Daha sonra deneyin veya yöneticiye sorun.",
     "off": "Yapay zekâ yardımcısı bağlı değil.",
-    "nothing": "Burada henüz yazışma yok."
+    "nothing": "Burada henüz yazışma yok.",
+    "too_many": "Asistana çok fazla istek gönderildi. Bir dakika sonra tekrar deneyin."
   },
   "aiAdmin": {
     "tab": "Yapay zekâ",

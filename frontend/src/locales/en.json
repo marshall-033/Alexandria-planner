@@ -1073,7 +1073,8 @@
     "done_other": "Done: {{count}} stickers are on your board.",
     "empty": "No tasks found in this file.",
     "unknown": "This file format is not supported.",
-    "too_large": "The file is too large."
+    "too_large": "The file is too large.",
+    "too_many": "More than 2000 tasks in one file. Split it into smaller parts."
   },
   "ldap": {
     "tab": "Directory sign-in",
@@ -1120,7 +1121,8 @@
     "hide": "Hide",
     "failed": "The AI helper did not answer. Try again later or ask the admin.",
     "off": "The AI helper is not connected.",
-    "nothing": "There is no discussion here yet."
+    "nothing": "There is no discussion here yet.",
+    "too_many": "Too many requests to the assistant. Try again in a minute."
   },
   "aiAdmin": {
     "tab": "AI",
