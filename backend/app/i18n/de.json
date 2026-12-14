@@ -32,7 +32,7 @@
     "o.done": "erledigt",
     "o.fyi": "zur Kenntnis",
     "none": "ohne Frist",
-    "nudge": "Waiting for your report for {days} days"
+    "nudge": "Wartet seit {days} Tagen auf Ihren Bericht"
   },
   "report": {
     "brand": "ALEXANDRIA · PLANER",

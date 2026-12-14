@@ -12,6 +12,7 @@ from sqlalchemy import select
 
 from .. import stickers as lc
 from ..locales import from_client
+from ..regions import REGIONS, get_region
 from ..config import get_settings
 from ..models import Comment, CommentKind, Department, Kind, Notification, Outcome, Placement, PlacementRole, Quadrant, Status, Sticker, User
 from .api import TelegramAPI, TelegramError
@@ -173,7 +174,7 @@ class Bot:
                 return
             user = await self.linked(db, sender.get("id"))
             if user is None:
-                lang = from_client(sender.get("language_code"))
+                lang = await self.stranger_lang(db, sender)
                 await self.say(chat["id"], t(lang, "start_unlinked"))
                 return
             loc = user.locale
@@ -281,12 +282,17 @@ class Bot:
                   {"text": t(loc, "btn.important"), "callback_data": f"f:{s.id}:i"}]]
         await self.say(chat_id, msg, reply_markup={"inline_keyboard": flags})
 
+    async def stranger_lang(self, db, sender: dict | None) -> str:
+        """Someone not linked yet: their Telegram language if we have it, else the install's region language, else English."""
+        region = await get_region(db)
+        return from_client((sender or {}).get("language_code"), REGIONS[region][0][0] if region else "en")
+
     async def group_sticker(self, m: dict, text: str) -> None:
         chat_id = m["chat"]["id"]
         async with self.sm() as db:
             user = await self.linked(db, (m.get("from") or {}).get("id"))
             if user is None:
-                await self.say(chat_id, t("ru", "not_linked"), reply_to_message_id=m.get("message_id"))
+                await self.say(chat_id, t(await self.stranger_lang(db, m.get("from")), "not_linked"), reply_to_message_id=m.get("message_id"))
                 return
             if not text:
                 await self.say(chat_id, t(user.locale, "need_title"), reply_to_message_id=m.get("message_id"))
@@ -348,7 +354,7 @@ class Bot:
         async with self.sm() as db:
             user = await self.linked(db, (cq.get("from") or {}).get("id"))
             if user is None:
-                await self.api.call("answerCallbackQuery", callback_query_id=cq["id"], text=t("ru", "not_linked"), show_alert=True)
+                await self.api.call("answerCallbackQuery", callback_query_id=cq["id"], text=t(await self.stranger_lang(db, cq.get("from")), "not_linked"), show_alert=True)
                 return
             loc = user.locale
             kind, _, rest = data.partition(":")

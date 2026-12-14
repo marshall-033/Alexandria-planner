@@ -32,7 +32,7 @@
     "o.done": "შესრულებულია",
     "o.fyi": "საინფორმაციოდ",
     "none": "ვადის გარეშე",
-    "nudge": "Waiting for your report for {days} days"
+    "nudge": "თქვენს ანგარიშს უკვე {days} დღეა ელოდება"
   },
   "report": {
     "brand": "ALEXANDRIA · პლანერი",

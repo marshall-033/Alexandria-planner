@@ -32,7 +32,7 @@
     "o.done": "splněno",
     "o.fyi": "na vědomí",
     "none": "bez termínu",
-    "nudge": "Waiting for your report for {days} days"
+    "nudge": "Čeká na vaši zprávu už {days} dní"
   },
   "report": {
     "brand": "ALEXANDRIA · PLÁNOVAČ",

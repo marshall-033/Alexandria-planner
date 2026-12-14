@@ -11,7 +11,7 @@ SLAVIC_RU_FALLBACK = ("be", "kk")
 LOCALE_PATTERN = "^(" + "|".join(LOCALES) + ")$"
 
 
-def from_client(code: str | None, default: str = "ru") -> str:
+def from_client(code: str | None, default: str = "en") -> str:
     """Telegram/browser language code ("de-AT", "kk") → one of LOCALES."""
     short = (code or "").lower()[:2]
     return short if short in LOCALES else default

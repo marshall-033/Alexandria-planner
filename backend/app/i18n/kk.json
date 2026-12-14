@@ -32,7 +32,7 @@
     "o.done": "орындалды",
     "o.fyi": "мәлімет үшін",
     "none": "мерзімсіз",
-    "nudge": "Waiting for your report for {days} days"
+    "nudge": "Есебіңізді {days} күннен бері күтуде"
   },
   "report": {
     "brand": "ALEXANDRIA · ПЛАНЕР",

@@ -137,6 +137,10 @@ async def test_full_flow_from_telegram(client, team, tg):  # noqa: F811
 
 async def test_group_command_photo_and_strangers(client, team, tg):  # noqa: F811
     bot, api = tg
+    async with bot.sm() as db:
+        from app.regions import set_region
+        await set_region(db, "russia")
+        await db.commit()
     await bot.handle(msg(-500, "/stiker@planner_test_bot Сломался принтер", uid=111, kind="supergroup"))
     assert api.last(-500)["text"].startswith("Стикер №") and api.last(-500)["text"].endswith("создан")
     await bot.handle(msg(-500, "просто болтовня", uid=111, kind="supergroup"))
@@ -144,7 +148,17 @@ async def test_group_command_photo_and_strangers(client, team, tg):  # noqa: F81
     await bot.handle(msg(-500, "/stiker чужой", uid=999, kind="supergroup"))
     assert "привяжите" in api.last(-500)["text"]
     await bot.handle(msg(999, "привет"))
-    assert "Профиль" in api.last(999)["text"]
+    assert "Профиль" in api.last(999)["text"]  # the region is Russia
+    async with bot.sm() as db:  # a stranger anywhere else hears their own Telegram language, or English
+        from app.regions import set_region
+        await set_region(db, "world")
+        await db.commit()
+    await bot.handle(msg(998, "hi"))
+    assert "Profile" in api.last(998)["text"]
+    m = msg(997, "hallo")
+    m["message"]["from"]["language_code"] = "de-AT"
+    await bot.handle(m)
+    assert api.last(997)["text"] != api.last(998)["text"]
 
     await bot.handle(msg(111, None, caption="Счёт от поставщика", photo=[{"file_id": "small"}, {"file_id": "big"}]))
     sid = int(api.last(111)["text"].split("№")[1].split()[0])
