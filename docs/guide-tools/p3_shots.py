@@ -14,6 +14,8 @@ L = logins()
 
 def new(b, theme="light", w=1440, h=900):
     ctx = b.new_context(viewport={"width": w, "height": h}, locale=C["browser"], timezone_id=C["tz"], color_scheme=theme, device_scale_factor=2 if w < 500 else 1)
+    # the logo splash on page load would cover every shot
+    ctx.add_init_script("document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), {textContent: '.splash{display:none!important}'})))")
     ctx.clock.install(time=NOW)
     pg = ctx.new_page()
     pg.on("pageerror", lambda e: print("pageerror", e))

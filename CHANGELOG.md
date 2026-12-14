@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.4.1 - 2026-12-14
+
+### English
+
+- **Logo on load**: the lighthouse and the name for about two seconds when the page opens, then a soft fade into the page
+  (only on a full page load, not when moving inside the planner; a click or any key skips it; off with reduced motion).
+- **The lighthouse leads home**: clicking the logo in the sidebar opens the sticker board from any page.
+- **Clear notifications**: a "Clear" button in the notifications list empties your own feed (stickers and other people's
+  notifications stay).
+- Fixed: with the sidebar folded to icons the notifications list was cut off at the sidebar's edge, and a click on its
+  right part landed on the board underneath.
+- Fixed: with the sidebar folded the highlight of the current page stuck out past the sidebar and did not follow it while
+  folding; the search button lost its icon.
+
+### Русский
+
+- **Логотип при загрузке**: маяк и название примерно на две секунды при открытии страницы, затем мягкий переход в страницу
+  (только при полной загрузке, не при переходах внутри планера; клик или любая клавиша пропускают; выключено при
+  «уменьшении движения» в системе).
+- **Маяк ведёт домой**: клик по логотипу в боковой панели открывает доску со стикерами с любой страницы.
+- **Очистка уведомлений**: кнопка «Очистить» в списке уведомлений удаляет ваши уведомления (стикеры и уведомления
+  других людей остаются).
+- Исправлено: при свёрнутой до иконок боковой панели список уведомлений обрезался по её краю, а клик по правой части
+  попадал в доску под ним.
+- Исправлено: при свёрнутой боковой панели подсветка текущего раздела вылезала за её край и не сжималась вместе с ней;
+  у кнопки поиска пропадала иконка.
+
 ## 0.4.0 - 2026-12-14
 
 ### English

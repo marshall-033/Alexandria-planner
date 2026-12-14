@@ -11,6 +11,8 @@ from common import C, LANG, OUT, PW, U, WORK, fresh_code
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True, args=[f"--lang={C['browser']}"], env={**os.environ, "LANGUAGE": C["browser"].replace("-", "_"), "LANG": C["browser"].replace("-", "_") + ".UTF-8"})
     ctx = b.new_context(viewport={"width": 1440, "height": 900}, locale=C["browser"], timezone_id=C["tz"], color_scheme="light")
+    # the logo splash on page load would cover every shot
+    ctx.add_init_script("document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), {textContent: '.splash{display:none!important}'})))")
     pg = ctx.new_page()
     pg.goto(U); pg.wait_for_selector(".intro-start", timeout=15000); pg.wait_for_timeout(1500)
     pg.screenshot(path=f"{OUT}/06-intro.png")
