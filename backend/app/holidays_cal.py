@@ -28,7 +28,7 @@ _cfg: dict = {"country": None, "subdiv": None}
 
 
 def countries() -> list[str]:
-    return sorted(hlib.list_supported_countries())
+    return sorted(c for c in hlib.list_supported_countries() if len(c) == 2)  # the lib also lists ISO alpha-3 aliases
 
 
 @lru_cache(maxsize=64)

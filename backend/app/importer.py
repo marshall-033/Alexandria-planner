@@ -20,10 +20,24 @@ from fastapi import HTTPException
 from .models import Quadrant
 
 MAX_ITEMS = 1000
-URGENT_WORDS = ("urgent", "срочно", "asap", "dringend", "naléhavé", "pilne", "urgente")
+URGENT_WORDS = ("urgent", "срочно", "asap", "dringend", "naléhavé", "pilne", "urgente", "терміново", "acil", "紧急", "緊急", "긴급")
+
+# Column headers people use in a hand-made table, in every interface language.
+TITLE_COLS = ("title", "name", "task", "subject", "задача", "название", "заголовок", "titel", "název", "úkol", "tytuł", "zadanie",
+              "назва", "завдання", "título", "tarea", "tarefa", "titre", "tâche", "titolo", "attività", "compito", "başlık", "görev",
+              "标题", "任务", "タイトル", "タスク", "件名", "제목", "할 일", "작업", "სათაური", "დავალება", "тапсырма", "атауы", "назва задачы")
+BODY_COLS = ("body", "description", "notes", "описание", "текст", "beschreibung", "popis", "opis", "notatki", "опис", "descripción",
+             "notas", "descrição", "notes", "commentaire", "descrizione", "note", "açıklama", "notlar", "描述", "备注", "説明", "メモ",
+             "설명", "메모", "აღწერა", "сипаттама", "апісанне")
+DUE_COLS = ("deadline", "due", "due date", "срок", "дата", "frist", "fällig", "termín", "termin", "термін", "fecha límite",
+            "vencimiento", "prazo", "échéance", "scadenza", "son tarih", "截止日期", "期限", "마감", "마감일", "기한", "ვადა", "мерзім", "тэрмін")
+QUAD_COLS = ("quadrant", "квадрант", "quadrant", "kvadrant", "kwadrant", "ćwiartka", "cuadrante", "quadrante", "çeyrek", "象限", "사분면", "კვადრანტი")
+URGENT_COLS = ("urgent", "срочно", "dringend", "naléhavé", "pilne", "терміново", "urgente", "acil", "紧急", "緊急", "긴급", "სასწრაფო", "шұғыл", "тэрмінова")
+IMPORTANT_COLS = ("important", "важно", "wichtig", "důležité", "ważne", "важливо", "importante", "önemli", "重要", "중요", "მნიშვნელოვანი", "маңызды", "важна")
 
 
-def _date(v) -> date | None:
+def _date(v, month_first: bool = False) -> date | None:
+    """ISO first; 05/01/2027 is 5 January everywhere except North America, where it is May 1."""
     if not v:
         return None
     s = str(v).strip()
@@ -32,7 +46,8 @@ def _date(v) -> date | None:
             return parse(s[:25] if "T" in s else s[:10])
         except ValueError:
             pass
-    for fmt in ("%d.%m.%Y", "%m/%d/%Y", "%d/%m/%Y", "%Y/%m/%d"):
+    slash = ("%m/%d/%Y", "%d/%m/%Y") if month_first else ("%d/%m/%Y", "%m/%d/%Y")
+    for fmt in ("%d.%m.%Y", *slash, "%Y/%m/%d"):
         try:
             return datetime.strptime(s[:10], fmt).date()
         except ValueError:
@@ -41,7 +56,7 @@ def _date(v) -> date | None:
 
 
 def _flag(v) -> bool:
-    return str(v).strip().lower() in ("1", "true", "yes", "y", "да", "x", "+", "ja", "ano", "tak")
+    return str(v).strip().lower() in ("1", "true", "yes", "y", "да", "x", "+", "ja", "ano", "tak", "так", "sí", "si", "sim", "oui", "evet", "是", "はい", "예", "კი", "иә", "✓", "✔")
 
 
 def item(title: str, body: str = "", q: Quadrant = Quadrant.plan, deadline: date | None = None, checklist=None) -> dict:
@@ -65,17 +80,17 @@ def from_trello(d: dict) -> list[dict]:
     return out
 
 
-def from_todoist(rows: list[dict]) -> list[dict]:
+def from_todoist(rows: list[dict], month_first: bool = False) -> list[dict]:
     pq = {"4": Quadrant.do, "3": Quadrant.plan, "2": Quadrant.delegate, "1": Quadrant.drop}
     out = []
     for r in rows:
         if (r.get("TYPE") or "").lower() != "task":
             continue
-        out.append(item(r.get("CONTENT", ""), r.get("DESCRIPTION", ""), pq.get(str(r.get("PRIORITY", "")).strip(), Quadrant.plan), _date(r.get("DATE"))))
+        out.append(item(r.get("CONTENT", ""), r.get("DESCRIPTION", ""), pq.get(str(r.get("PRIORITY", "")).strip(), Quadrant.plan), _date(r.get("DATE"), month_first)))
     return out
 
 
-def from_csv(rows: list[dict]) -> list[dict]:
+def from_csv(rows: list[dict], month_first: bool = False) -> list[dict]:
     def col(r: dict, *names: str) -> str:
         low = {k.strip().lower(): v for k, v in r.items() if k}
         for n in names:
@@ -85,19 +100,20 @@ def from_csv(rows: list[dict]) -> list[dict]:
 
     out = []
     for r in rows:
-        title = col(r, "title", "name", "task", "subject", "задача", "название", "заголовок", "titel", "název")
+        title = col(r, *TITLE_COLS)
         if not title.strip():
             continue
-        qv = col(r, "quadrant", "квадрант").strip().lower()
+        qv = col(r, *QUAD_COLS).strip().lower()
         try:
             q = Quadrant(qv)
         except ValueError:
-            q = Quadrant.from_flags(_flag(col(r, "urgent", "срочно", "dringend")), _flag(col(r, "important", "важно", "wichtig")) if col(r, "important", "важно", "wichtig") else True)
-        out.append(item(title, col(r, "body", "description", "notes", "описание", "текст"), q, _date(col(r, "deadline", "due", "due date", "срок", "дата"))))
+            imp = col(r, *IMPORTANT_COLS)
+            q = Quadrant.from_flags(_flag(col(r, *URGENT_COLS)), _flag(imp) if imp else True)
+        out.append(item(title, col(r, *BODY_COLS), q, _date(col(r, *DUE_COLS), month_first)))
     return out
 
 
-def parse(data: bytes) -> tuple[str, list[dict]]:
+def parse(data: bytes, month_first: bool = False) -> tuple[str, list[dict]]:
     text = data.decode("utf-8-sig", "replace").strip()
     if not text:
         raise HTTPException(422, "import.empty")
@@ -120,7 +136,7 @@ def parse(data: bytes) -> tuple[str, list[dict]]:
         if not rows:
             raise HTTPException(422, "import.empty")
         head = {k.strip().upper() for k in rows[0] if k}
-        kind, items = ("todoist", from_todoist(rows)) if {"TYPE", "CONTENT", "PRIORITY"} <= head else ("csv", from_csv(rows))
+        kind, items = ("todoist", from_todoist(rows, month_first)) if {"TYPE", "CONTENT", "PRIORITY"} <= head else ("csv", from_csv(rows, month_first))
     items = [i for i in items if i["title"]]
     if not items:
         raise HTTPException(422, "import.empty")

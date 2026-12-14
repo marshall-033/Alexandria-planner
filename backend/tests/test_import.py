@@ -33,3 +33,18 @@ async def test_import_formats(client, team):
     assert board["Call the bank"]["my_quadrant"] == "do" and board["Read a book"]["my_quadrant"] == "drop"
     assert board["Купить молоко"]["deadline"] == "2026-12-18" and board["Купить молоко"]["source"] == "import:csv"
     assert (await ivan.post("/api/import", content=b"just some text")).status_code == 422
+
+
+def test_headers_and_dates_in_other_languages():
+    from datetime import date
+
+    from app.importer import parse
+
+    _, pl = parse("Tytuł,Termin,Kwadrant\nZamówić toner,2027-01-04,do\n".encode())
+    assert pl[0]["title"] == "Zamówić toner" and pl[0]["urgent"] and pl[0]["deadline"] == date(2027, 1, 4)
+    _, ja = parse("タイトル,期限,緊急\n請求書を送る,2027/01/05,はい\n".encode())
+    assert ja[0]["urgent"] and ja[0]["deadline"] == date(2027, 1, 5)
+    es = "Título;Fecha límite;Urgente;Importante\nLlamar;05/01/2027;sí;no\n".encode()
+    assert parse(es)[1][0]["deadline"] == date(2027, 1, 5)  # day first, as in most of the world
+    assert parse(es, month_first=True)[1][0]["deadline"] == date(2027, 5, 1)  # North America
+    assert parse(es)[1][0]["important"] is False

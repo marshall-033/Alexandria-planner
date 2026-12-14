@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select, update
 
+from ..regions import get_region
 from .. import holidays_cal
 from .. import repeat as rp
 from .. import stickers as lc
@@ -318,7 +319,7 @@ async def import_tasks(request: Request, db: DB, user: CurrentUser, dry: bool = 
     data = await request.body()
     if len(data) > 20 * 1024 * 1024:
         raise HTTPException(413, "import.too_large")
-    kind, items = importer.parse(data)
+    kind, items = importer.parse(data, month_first=await get_region(db) == "north_america")
     out = {"kind": kind, "count": len(items), "sample": [{"title": i["title"], "quadrant": lc.Quadrant.from_flags(i["urgent"], i["important"]).value,
                                                           "deadline": i["deadline"]} for i in items[:5]]}
     if dry:

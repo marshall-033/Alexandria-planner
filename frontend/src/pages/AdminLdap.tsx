@@ -88,7 +88,7 @@ export default function AdminLdap() {
               </select>
             </label>
           )}
-          <label className="field">{t('ldap.testLogin')}<input placeholder="ivan.petrov" value={f.test_login ?? ''} onChange={(e) => set({ test_login: e.target.value })} /></label>
+          <label className="field">{t('ldap.testLogin')}<input placeholder="j.smith" value={f.test_login ?? ''} onChange={(e) => set({ test_login: e.target.value })} /></label>
           {msg && <p className={msg.ok ? 'notice' : 'error'}>{msg.text}</p>}
           <div className="hook-act">
             <button className="btn primary" disabled={busy}>{t('ldap.save')}</button>

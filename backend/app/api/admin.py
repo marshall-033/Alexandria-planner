@@ -246,7 +246,7 @@ async def get_holidays(db: DB, _: AdminUser) -> dict:
     from .. import holidays_cal
 
     cfg = await holidays_cal.current(db)
-    return {**cfg, "countries": {c: list(sub) for c, sub in sorted(hlib.list_supported_countries().items())}}
+    return {**cfg, "countries": {c: list(sub) for c, sub in sorted(hlib.list_supported_countries().items()) if len(c) == 2}}  # skip alpha-3 aliases
 
 
 @router.put("/holidays")
